@@ -5,8 +5,6 @@ import {
   Sparkles,
   ShieldCheck,
   Cpu,
-  Heart,
-  ExternalLink,
   Code2,
   BookOpen,
   ArrowRight,
@@ -15,6 +13,8 @@ import {
 import TeamInteractiveSection from '@/components/views/TeamInteractiveSection';
 import { SuperHoverList, type SuperHoverListItem } from '@/components/ui/super-hover-list';
 import { LogoCloud, type Logo } from '@/components/ui/logo-cloud';
+import Reveal from '@/components/animations/Reveal';
+import { LogoCloud as SponsorGrid } from '@/components/ui/logo-cloud-2';
 
 export const metadata: Metadata = {
   title: 'Kredit & Tentang Kita | Wayang Jawi',
@@ -415,6 +415,63 @@ const TECH_STACK = [
   },
 ];
 
+const PILLARS = [
+  { icon: Globe2, title: 'Warisan Dunia UNESCO', text: 'Mengangkat wayang kulit sebagai Mahakarya Warisan Kemanusiaan Lisan dan Takbenda Dunia ke dalam kanvas digital interaktif.' },
+  { icon: Cpu, title: 'Computer Vision AI', text: 'Memungkinkan siapapun menjadi dalang secara langsung menggunakan kamera dan pelacakan sendi tangan real-time tanpa perangkat khusus.' },
+  { icon: ShieldCheck, title: 'Wiracarita & Filosofi', text: 'Menyajikan ensiklopedia watak tokoh, pusaka sakti, dan ajaran moral pewayangan dalam format visual modern yang mudah dipahami.' },
+];
+
+/**
+ * Sponsors. `logo` is the official wordmark (from the sponsor's own site), `logoOnDark` its white
+ * version shown when the plate fills black on hover. Without a logo the plate shows a monogram.
+ */
+const SPONSORS: {
+  name: string;
+  kind: string;
+  monogram: string;
+  logo?: string;
+  logoOnDark?: string;
+  href?: string;
+  /** Logo box size/shape; square emblems need more height than wordmarks. */
+  logoClassName?: string;
+}[] = [
+  {
+    name: 'Sanggar Budaya Taruna Krida Rasa',
+    // the emblem's lettering is too small to read, so the caption carries the name
+    kind: 'Sanggar Taruna Krida Rasa · Malang',
+    monogram: 'TKR',
+    // the gold emblem keeps its own dark ground; it would wash out on the lime page
+    logo: '/images/sponsors/taruna-krida-rasa.png',
+    logoClassName: 'h-20 md:h-24 [&_img]:rounded-2xl [&_img]:shadow-[0_10px_24px_-12px_rgba(0,0,0,0.7)]',
+  },
+  {
+    name: 'PT Strategart',
+    kind: 'Mitra Korporasi',
+    monogram: 'SA',
+    logo: '/images/sponsors/strategart-logo.png',
+    logoOnDark: '/images/sponsors/strategart-logo-white.png',
+    href: 'https://strategart.com/',
+  },
+];
+
+/** Ticket-like card: the top-right corner is cut off. */
+const CUT_CORNER = { clipPath: 'polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%)' };
+
+/** Section title: small caps eyebrow, Playfair title with an italic accent. */
+function SectionHead({ eyebrow, title, accent, note }: { eyebrow: string; title: string; accent: string; note?: string }) {
+  return (
+    <div className="border-b border-black/20 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div>
+        <p className="text-xs font-sans font-bold tracking-[0.25em] uppercase text-black/70">{eyebrow}</p>
+        <h2 className="font-playfair text-3xl sm:text-4xl text-black font-normal mt-1">
+          {title} <span className="font-serif italic font-medium">{accent}</span>
+        </h2>
+      </div>
+      {note && <p className="text-xs text-black/70 font-sans">{note}</p>}
+    </div>
+  );
+}
+
 export default function KreditPage() {
   return (
     <div className="relative min-h-screen bg-[#dedf42] text-black overflow-x-clip selection:bg-black selection:text-[#dedf42] font-sans">
@@ -445,58 +502,38 @@ export default function KreditPage() {
 
         {/* ── INTERACTIVE TEAM SECTION (Reference Image #1, #2, #3 Design) ── */}
         <TeamInteractiveSection />
-        {/* 3. Three Pillars Section */}
+        {/* 3. Pillars: editorial columns; a black panel sweeps up on hover */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          <div className="p-6 sm:p-8 rounded-2xl border border-black/25 bg-black/[0.04] backdrop-blur-sm flex flex-col justify-between shadow-sm">
-            <div>
-              <div className="size-10 rounded-full border border-black/30 bg-black text-[#dedf42] flex items-center justify-center mb-5 shadow-sm">
-                <Globe2 className="size-5" />
-              </div>
-              <p className="text-[10px] font-sans font-bold tracking-[0.25em] text-black/60 uppercase mb-1">
-                PILAR 01
-              </p>
-              <h3 className="font-playfair text-xl sm:text-2xl font-normal text-black mb-3">
-                Warisan Dunia UNESCO
-              </h3>
-              <p className="text-xs sm:text-sm text-black/80 font-sans leading-relaxed">
-                Mengangkat wayang kulit sebagai Mahakarya Warisan Kemanusiaan Lisan dan Takbenda Dunia ke dalam kanvas digital interaktif.
-              </p>
-            </div>
-          </div>
-
-          <div className="p-6 sm:p-8 rounded-2xl border border-black/25 bg-black/[0.04] backdrop-blur-sm flex flex-col justify-between shadow-sm">
-            <div>
-              <div className="size-10 rounded-full border border-black/30 bg-black text-[#dedf42] flex items-center justify-center mb-5 shadow-sm">
-                <Cpu className="size-5" />
-              </div>
-              <p className="text-[10px] font-sans font-bold tracking-[0.25em] text-black/60 uppercase mb-1">
-                PILAR 02
-              </p>
-              <h3 className="font-playfair text-xl sm:text-2xl font-normal text-black mb-3">
-                Computer Vision AI
-              </h3>
-              <p className="text-xs sm:text-sm text-black/80 font-sans leading-relaxed">
-                Memungkinkan siapapun menjadi dalang secara langsung menggunakan kamera dan pelacakan sendi tangan real-time tanpa perangkat khusus.
-              </p>
-            </div>
-          </div>
-
-          <div className="p-6 sm:p-8 rounded-2xl border border-black/25 bg-black/[0.04] backdrop-blur-sm flex flex-col justify-between shadow-sm">
-            <div>
-              <div className="size-10 rounded-full border border-black/30 bg-black text-[#dedf42] flex items-center justify-center mb-5 shadow-sm">
-                <ShieldCheck className="size-5" />
-              </div>
-              <p className="text-[10px] font-sans font-bold tracking-[0.25em] text-black/60 uppercase mb-1">
-                PILAR 03
-              </p>
-              <h3 className="font-playfair text-xl sm:text-2xl font-normal text-black mb-3">
-                Wiracarita & Filosofi
-              </h3>
-              <p className="text-xs sm:text-sm text-black/80 font-sans leading-relaxed">
-                Menyajikan ensiklopedia watak tokoh, pusaka sakti, dan ajaran moral pewayangan dalam format visual modern yang mudah dipahami.
-              </p>
-            </div>
-          </div>
+          {PILLARS.map((p, i) => {
+            const Icon = p.icon;
+            return (
+              <Reveal key={p.title} delay={i * 0.1}>
+                <div className="group relative h-full overflow-hidden border-t-2 border-black px-5 pt-6 pb-8">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 origin-bottom scale-y-0 bg-black transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
+                  />
+                  <div className="relative flex items-start justify-between">
+                    <span className="font-playfair text-7xl leading-none text-transparent [-webkit-text-stroke:1.5px_black] transition-colors duration-500 group-hover:[-webkit-text-stroke-color:#dedf42]">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="size-10 rounded-full bg-black text-[#dedf42] flex items-center justify-center transition-all duration-500 group-hover:bg-[#dedf42] group-hover:text-black group-hover:rotate-[360deg]">
+                      <Icon className="size-5" />
+                    </span>
+                  </div>
+                  <p className="relative mt-6 text-[10px] font-sans font-bold tracking-[0.25em] text-black/60 uppercase transition-colors duration-500 group-hover:text-[#dedf42]/70">
+                    Pilar {String(i + 1).padStart(2, '0')}
+                  </p>
+                  <h3 className="relative font-playfair text-2xl font-normal text-black mt-1 mb-3 transition-colors duration-500 group-hover:text-[#dedf42]">
+                    {p.title}
+                  </h3>
+                  <p className="relative text-sm text-black/80 font-sans leading-relaxed transition-colors duration-500 group-hover:text-[#f4e7cd]/85">
+                    {p.text}
+                  </p>
+                </div>
+              </Reveal>
+            );
+          })}
         </section>
 
         {/* 3.5. Ekosistem & Jejaring Mitra (Logo Cloud Infinite Slider) */}
@@ -517,95 +554,95 @@ export default function KreditPage() {
 
           <div className="mx-auto h-[1.5px] max-w-sm sm:max-w-md bg-black/20 [mask-image:linear-gradient(to_right,transparent,black,transparent)]" />
         </section>
-        {/* 4. Team Credits */}
-        <section className="space-y-8">
-          <div className="border-b border-black/20 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <p className="text-xs font-sans font-bold tracking-[0.25em] uppercase text-black/70">
-                DISIPLIN & TANGGUNG JAWAB KARYA
-              </p>
-              <h2 className="font-playfair text-3xl sm:text-4xl text-black font-normal mt-1">
-                Fokus Pengembangan
-              </h2>
-            </div>
-            <p className="text-xs text-black/70 font-sans">
-              Kolaborasi teknologi, seni grafis, dan pelestarian budaya
-            </p>
+        {/* Sponsors */}
+        <section className="space-y-8 overflow-x-clip">
+          <div className="text-center space-y-2">
+            <p className="text-[10px] sm:text-xs font-mono font-bold tracking-[0.25em] uppercase text-black/60">Sponsored By</p>
+            <h2 className="font-playfair text-2xl sm:text-3xl md:text-4xl text-black font-normal">
+              Disponsori <span className="font-serif italic font-medium">Oleh</span>
+            </h2>
           </div>
+          <Reveal className="mx-auto max-w-3xl">
+            <SponsorGrid
+              logos={SPONSORS.map((sp) => ({
+                alt: sp.name,
+                src: sp.logo,
+                srcOnHover: sp.logoOnDark,
+                imgClassName: sp.logoClassName,
+                href: sp.href,
+                caption: sp.kind,
+                fallback: (
+                  <div className="flex items-center gap-4">
+                    <span className="size-14 rounded-full bg-black text-[#dedf42] font-playfair text-lg flex items-center justify-center shrink-0 transition-colors duration-500 group-hover:bg-[#dedf42] group-hover:text-black">
+                      {sp.monogram}
+                    </span>
+                    <span className="font-playfair text-xl leading-snug text-black text-left transition-colors duration-500 group-hover:text-[#dedf42]">
+                      {sp.name}
+                    </span>
+                  </div>
+                ),
+              }))}
+            />
+          </Reveal>
+        </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* 4. Development focus: cut-corner cards */}
+        <section className="space-y-8">
+          <SectionHead eyebrow="Disiplin & Tanggung Jawab Karya" title="Fokus" accent="Pengembangan" note="Kolaborasi teknologi, seni grafis, dan pelestarian budaya" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {TEAM_CREDITS.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={idx}
-                  className="p-6 rounded-2xl border border-black/20 bg-black/[0.03] hover:bg-black/[0.06] transition-all flex items-start gap-4 shadow-sm"
-                >
-                  <div className="size-11 rounded-xl bg-black text-[#dedf42] flex items-center justify-center shrink-0 shadow-md">
-                    <Icon className="size-5" />
+                <Reveal key={item.name} delay={(idx % 2) * 0.1 + Math.floor(idx / 2) * 0.08}>
+                  <div
+                    style={CUT_CORNER}
+                    className="group relative h-full border-l-[3px] border-black bg-black/[0.05] p-6 sm:p-7 flex items-start gap-5 transition-colors duration-300 hover:bg-black"
+                  >
+                    <div className="size-12 rounded-xl bg-black text-[#dedf42] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[#dedf42] group-hover:text-black group-hover:-rotate-12 group-hover:scale-110">
+                      <Icon className="size-5" />
+                    </div>
+                    <div className="flex-1 pr-4">
+                      <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-black/60 block mb-0.5 transition-colors duration-300 group-hover:text-[#dedf42]/70">
+                        {String(idx + 1).padStart(2, '0')} — {item.role}
+                      </span>
+                      <h3 className="font-playfair text-xl text-black mb-1.5 transition-colors duration-300 group-hover:text-[#dedf42]">{item.name}</h3>
+                      <p className="text-sm text-black/80 font-sans leading-relaxed transition-colors duration-300 group-hover:text-[#f4e7cd]/85">
+                        {item.description}
+                      </p>
+                    </div>
+                    <ArrowRight className="absolute bottom-5 right-5 size-4 -rotate-45 text-[#dedf42] opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0" />
                   </div>
-                  <div className="flex-1">
-                    <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-black/60 block mb-0.5">
-                      {item.role}
-                    </span>
-                    <h3 className="font-serif font-bold text-lg text-black mb-1.5">
-                      {item.name}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-black/80 font-sans leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
+                </Reveal>
               );
             })}
           </div>
         </section>
 
-        {/* 5. Tech Stack */}
+        {/* 5. Tech stack: capsules */}
         <section className="space-y-6">
-          <div className="border-b border-black/20 pb-4">
-            <p className="text-xs font-sans font-bold tracking-[0.25em] uppercase text-black/70">
-              ARSITEKTUR & PERANGKAT LUNAK
-            </p>
-            <h2 className="font-playfair text-3xl sm:text-4xl text-black font-normal mt-1">
-              Teknologi Terbuka
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <SectionHead eyebrow="Arsitektur & Perangkat Lunak" title="Teknologi" accent="Terbuka" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {TECH_STACK.map((tech, idx) => (
-              <div
-                key={idx}
-                className="p-5 sm:p-6 rounded-2xl border border-black/20 bg-black/[0.03] hover:bg-black/[0.06] hover:border-black/35 hover:-translate-y-0.5 transition-all flex flex-col justify-between shadow-sm"
-              >
-                <div>
-                  <div className="flex items-center gap-3 mb-2.5">
-                    <div className="size-10 rounded-xl bg-black/[0.06] border border-black/15 flex items-center justify-center shrink-0 shadow-sm p-2">
-                      {tech.icon}
-                    </div>
-                    <h4 className="font-sans font-bold text-sm sm:text-base text-black">
-                      {tech.name}
-                    </h4>
+              <Reveal key={tech.name} delay={(idx % 3) * 0.08}>
+                <div className="group h-full rounded-full border-2 border-black pl-2.5 pr-6 py-2.5 flex items-center gap-3.5 transition-colors duration-300 hover:bg-black">
+                  <div className="size-12 rounded-full bg-white/70 border border-black/15 flex items-center justify-center shrink-0 p-2.5 transition-transform duration-700 group-hover:rotate-[360deg]">
+                    {tech.icon}
                   </div>
-                  <p className="text-xs sm:text-sm text-black/80 font-sans leading-relaxed">
-                    {tech.desc}
-                  </p>
+                  <div className="min-w-0">
+                    <h4 className="font-sans font-bold text-sm text-black transition-colors duration-300 group-hover:text-[#dedf42]">{tech.name}</h4>
+                    <p className="text-xs text-black/70 font-sans leading-snug transition-colors duration-300 group-hover:text-[#f4e7cd]/80">
+                      {tech.desc}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </section>
 
         {/* 6. Cultural Acknowledgements */}
         <section className="space-y-6">
-          <div className="border-b border-black/20 pb-4">
-            <p className="text-xs font-sans font-bold tracking-[0.25em] uppercase text-black/70">
-              REFERENSI & SUMBER ILMIAH
-            </p>
-            <h2 className="font-playfair text-3xl sm:text-4xl text-black font-normal mt-1">
-              Ucapan Terima Kasih & Rujukan Budaya
-            </h2>
-          </div>
+          <SectionHead eyebrow="Referensi & Sumber Ilmiah" title="Ucapan Terima Kasih &" accent="Rujukan Budaya" />
 
           <SuperHoverList
             items={SUPER_HOVER_ITEMS}

@@ -14,11 +14,10 @@
   [![MediaPipe](https://img.shields.io/badge/MediaPipe-Vision_AI-FF6F00?style=for-the-badge&logo=google)](https://developers.google.com/mediapipe)
   [![Three.js](https://img.shields.io/badge/Three.js-WebGL_3D-black?style=for-the-badge&logo=three.js)](https://threejs.org/)
   [![GSAP](https://img.shields.io/badge/GSAP-ScrollTrigger-88CE02?style=for-the-badge&logo=greensock)](https://greensock.com/)
-  [![Remotion](https://img.shields.io/badge/Remotion-Video_in_React-0B84F3?style=for-the-badge&logo=remotion)](https://www.remotion.dev/)
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
   <p align="center">
-    <em>"Menghidupkan seni wayang kulit lewat panggung digital interaktif, pelacakan gestur dalang AI berbasis kamera, eksplorasi 3D adiluhung, dan dialog kreasi sastra pewayangan nusantara."</em>
+    <em>"Menghidupkan seni wayang kulit lewat panggung digital interaktif, pelacakan gestur dalang AI berbasis kamera, dan majalah lakon 3D yang ditulis ulang dari sumber terverifikasi."</em>
   </p>
 
 </div>
@@ -36,7 +35,7 @@ Seni pertunjukan **Wayang Kulit** telah diakui oleh UNESCO sebagai *Masterpiece 
 **Wayang Jawi** hadir mentransformasikan peramban web menjadi panggung kelir virtual interaktif yang inklusif, modern, dan edukatif:
 1. **Menyinari Warisan (*Cultural Illumination*)**: Menghadirkan kembali filosofi karakter Pandawa & Punakawan, lakon spiritual agung (*Bima Suci*), serta direktori 16 gedung museum wayang nusantara dalam balutan desain editorial kelas dunia.
 2. **Kecerdasan Buatan Tanpa Hambatan (*Zero-Hardware AI Vision*)**: Cukup menggunakan kamera laptop atau ponsel biasa, siapapun dapat langsung menjadi dalang secara real-time menggerakkan dua tokoh wayang sekaligus dengan gestur tangan alami.
-3. **Pustaka Lakon & Glosarium Terbuka**: Menyediakan naskah wiracarita lengkap dengan kidung macapat, audio gamelan slendro-pelog, serta penjelajah istilah glosarium instan.
+3. **Majalah Lakon 3D Bersumber**: Sembilan lakon disajikan sebagai majalah 3D yang bisa dibalik halamannya. Setiap kisah ditulis ulang berdasarkan sumber yang bisa ditelusuri (jurnal, ensiklopedia lakon, Wikipedia), dan daftar sumbernya tercetak di dalam buku dan bisa diklik.
 
 ---
 
@@ -50,7 +49,9 @@ Seni pertunjukan **Wayang Kulit** telah diakui oleh UNESCO sebagai *Masterpiece 
   - *Kemiringan Tangan (Pitch/Roll)*: Mengatur sudut kemiringan dan dinamika gestur sabetan wayang.
   - *Z-Depth Estimation*: Menyesuaikan skala bayangan wayang pada kain kelir seperti mendekatkan wayang ke lampu blencong fisik.
   - *Jari Kelingking*: Memicu gestur tarian wayang khas (*Kiprahan*).
-- **Dukungan 6 Tokoh Panggung**: Raden Arjuna, Sang Gatotkaca, Kyai Semar, Kyai Petruk, Kyai Bagong, dan Raden Werkudara.
+- **5 Tokoh Panggung**: Arjuna, Gatotkaca, Kyai Semar, Petruk, dan Kyai Bagong.
+- **Tutorial Interaktif di Dalam Panggung (`/stage?tutorial=1`)**: Pengguna memilih cara mendalang (tangan & kamera, atau mouse/sentuh), lalu berlatih langkah demi langkah dengan mengikuti "tangan bayangan" di kelir: mengangkat tangan, menggambar lingkaran, maju-mundur, menjepit untuk menggerakkan lengan, dua tangan untuk dua wayang, hingga tari kiprah. Tutorial otomatis muncul pada kunjungan pertama.
+- **Pintasan Keyboard**: `1` satu wayang (solo), `D` tari kiprah, `G` balik hadap, `T` pilih tokoh, `H` sembunyikan UI, `C` kalibrasi, `V` pratinjau kamera, `P` pisah jendela kamera (`/camera`), `M` musik.
 - **Synthesizer Gamelan Web Audio API**: Audio tabuhan gamelan slendro dinamis dan tata cahaya api blencong yang bernapas mengikuti gerakan tokoh.
 - **Fallback Mouse & Touch Control**: Dilengkapi mode simulasi sentuhan jemari dan tetikus otomatis untuk perangkat tanpa webcam.
 
@@ -66,15 +67,19 @@ Seni pertunjukan **Wayang Kulit** telah diakui oleh UNESCO sebagai *Masterpiece 
   - Daftar pusaka sakti lengkap dengan ikonografi tematik.
   - Desain *follow-along* yang mengalir natural saat halaman digulir.
 
-### 📚 3. Pustaka Lakon & Pembaca Cerita Interaktif (`/kreasi` & `/story`)
-- **Katalog 15 Lakon Wiracarita Klasik**: *Dewa Ruci (Bima Suci)*, *Bharatayudha*, *Wisanggeni Gugat*, *Anoman Obong*, *Karna Tandhing*, *Gatotkaca Gugur*, *Petruk Dadi Ratu*, dll.
-- **Pembaca Lakon Teatrikal (*StoryReader*)**:
-  - **Audio Narasi Pedalangan**: Pemutar suara naratif terintegrasi dengan tombol pengatur kecepatan suara (`0.75x`, `1.0x`, `1.25x`), penanda babak, dan tombol bisu.
-  - **Efek Partikel Blencong (*FloatingEmbersOverlay*)**: Partikel bara api keemasan melayang lembut di atas naskah.
-  - **Babak Pedalangan Zig-Zag**: Pembagian babak cerita dengan transisi visual kanvas teatrikal.
-  - **Dialog Lakon & Drop Cap Klasik**: Format tipografi bernuansa naskah keraton dengan kutipan berbingkai emas.
-  - **Glosarium Interaktif Pedalangan (*GlossaryTooltip*)**: Kata kunci budaya (*Pancanaka*, *Blencong*, *Kelir*, *Cempala*, *Gandiwa*, *Suluk*, dll.) disorot dengan garis emas dan menampilkan pop-up penjelasan etimologi tanpa memicu hydration error.
-- **Sobekan Tirai Interaktif (*Tiger Tear Reveal*)**: Komposisi poster pembuka yang terbelah dua saat digulir, memperlihatkan kanvas 3D kepala Rahwana di baliknya.
+### 📚 3. Pustaka Lakon & Majalah 3D (`/kreasi` & `/kreasi/[slug]`)
+- **9 Lakon Pilihan**: *Dewa Ruci (Bima Suci)*, *Semar Mbangun Kayangan*, *Arjuna Wiwaha*, *Gatotkaca Gugur*, *Petruk Dadi Ratu*, *Lahirnya Bagong*, *Bambang Sukodadi (Asal-usul Nala Gareng)*, *Sirnaning Dasamuka*, dan *Durna Gugur*.
+- **Majalah 3D yang Bisa Dibalik (`StoryMagazine`)**:
+  - Halaman kertas dirender dengan Three.js dan melengkung secara diagonal saat dibalik, lengkap dengan bayangan halaman, tumpukan kertas, dan efek angkat halaman saat disorot.
+  - Teks dicetak besar di halaman sehingga tetap terbaca (sekitar 19px di desktop, 16px di ponsel).
+  - Susunan buku: Sampul, Pambuka, Para Pelaku, adegan per pathet (Nem, Sanga, Manyura) berpasangan ilustrasi dan teks, Pitutur Luhur, Makna Lakon, Sumber & Catatan Versi, dan Sampul Belakang berlogo gunungan.
+  - Ilustrasi hidup: video loop (dibuat dengan Gemini/Veo) atau gambar dengan zoom pelan, partikel cahaya, dan cahaya blencong yang mengikuti kursor.
+  - Tokoh timbul (*relief pop-up*) yang terangkat dari halaman pada beberapa adegan *Semar Mbangun Kayangan*.
+  - Halaman Para Pelaku menampilkan potongan wayang tanpa latar langsung di atas kertas.
+  - Navigasi: klik/ketuk halaman, tombol ‹ ›, tombol panah ← → di keyboard, dan seret untuk memutar buku. Di ponsel buku dibaca satu halaman per layar.
+- **Sumber yang Bisa Diklik**: Halaman "Sumber" di setiap buku berisi pustaka acuan yang membuka sumber aslinya di tab baru. Halaman "Catatan Versi" menjelaskan perbedaan *sanggit* antar-dalang dan bagian mana yang merupakan penceritaan ulang Wayang Jawi.
+- **Pentas Hidup Dewa Ruci (`/kreasi/pentas-dewa-ruci`)**: Panggung kanvas interaktif dengan suara ombak dan gamelan serta aksi Kuku Pancanaka. Panggung ini bisa dibuka dari sampul belakang majalah Dewa Ruci.
+- **Konfigurasi per Kisah**: Naskah dan sumber ada di `lib/wayang-stories.ts`, sedangkan gambar per adegan, video, pemeran, dan pop-up ada di `lib/story-magazine.ts`.
 
 ### 🏛️ 4. Beranda Teatrikal & Galeri Virtual (`/`)
 - **Hero Video Teatrikal**: Cuplikan video gerak dalang beresolusi tinggi dengan tombol aksi langsung ke panggung kelir.
@@ -89,23 +94,22 @@ Seni pertunjukan **Wayang Kulit** telah diakui oleh UNESCO sebagai *Masterpiece 
 - **Sorotan Artikel Utama**: Liputan mendalam penetapan Wayang Kulit oleh UNESCO ICH.
 - **Daftar Berita Editorial Terkurasi**: Dokumentasi warta dari Kompas.com, CNN Indonesia, Detikcom, Antara News, dan Tempo mengenai kiprah maestro dalang (Ki Manteb Soedarsono, Ki Seno Nugroho, Ki Anom Suroto) serta festival pewayangan.
 
-### 📜 6. Panduan & Tutorial Mendalang (`/panduan` & `/tutorial`)
-- **Panduan Gestur Kamera**: Diagram visual 4 gestur tangan utama (*Poros Gapit*, *Gerak Lengan Tuding*, *Tarian Kiprahan*, dan *Kedalaman Bayangan Z-Depth*).
-- **Tab Pemilihan Perangkat**: Panduan khusus untuk pengguna ponsel cerdas (*Mobile*) dan komputer/laptop (*Desktop*).
+### 📜 6. Panduan & Tutorial Mendalang (`/stage?tutorial=1`, `/panduan`, `/tutorial`)
+- **Tutorial di Dalam Panggung**: Menu "Panduan Mendalang" di navbar membuka tutorial interaktif langsung di panggung (lihat bagian 1).
+- **Halaman Referensi Gestur (`/panduan`, alias `/tutorial`)**: Diagram visual 4 gestur tangan utama (*Poros Gapit*, *Gerak Lengan Tuding*, *Tarian Kiprahan*, dan *Kedalaman Bayangan Z-Depth*) dengan tab khusus ponsel dan desktop.
 
 ### 👥 7. Kredit, Profil Pengembang, & Ekosistem Mitra (`/kredit`)
-- **Panggung Interaktif Tiga Siswa SMK Telkom Malang**:
-  - Penataan posisi proporsional ketiga kreator sesuai pose dokumentasi kelompok asli.
+- **Panggung Interaktif Empat Siswa SMK Telkom Malang**:
+  - Penataan posisi proporsional keempat kreator di atas panggung (foto Agnetha sementara berupa siluet sampai fotonya tersedia).
   - Efek bayangan siluet murni (*alpha-traced silhouette shadow*) yang mengikuti kontur fisik tubuh masing-masing orang.
   - Tombol magnetis dinamis (*dynamic cursor follower pill badge*) yang melayang mengikuti kursor pengguna.
   - Jendela pop-up modal detail profil dengan dudukan panggung emas (*exhibition pedestal plinth*) dan tombol sosial media resmi (GitHub, LinkedIn, Instagram).
 - **Marquee Ekosistem & Jejaring Mitra (*Logo Cloud Infinite Slider*)**:
   - Menampilkan logo resmi institusi dan teknologi pendukung: UNESCO ICH, SENAWANGI, Kemendikbudristek RI, SMK Telkom Malang Moklet, Next.js 16, Google MediaPipe, Tailwind CSS, Three.js, GSAP Motion, Framer Motion, Lucide Icons, dan GitHub.
+- **Disponsori Oleh**: Sanggar Budaya Taruna Krida Rasa dan PT Strategart.
+- **Kartu Beranimasi**: Pilar bergaya editorial dengan nomor besar, kartu fokus pengembangan bersudut potong, dan kapsul teknologi. Kartu muncul bertahap saat digulir dan terisi hitam ketika disorot.
 - **Katalog Rujukan Ilmiah Interaktif (*SuperHoverList*)**:
   - Daftar arsip sumber rujukan dengan kartu pratinjau melayang berkilau emas saat disorot kursor (*floating artwork preview*).
-
-### 🎬 8. Video Motion Graphics Terprogram (`remotion/`)
-- Komposisi video motion graphics berbasis React (`remotion/DalangShowcase.tsx`) yang dapat di-preview langsung melalui Remotion Studio dan di-render menjadi file video MP4 berkualitas siaran.
 
 ---
 
@@ -119,22 +123,28 @@ dalang-style/
 │   ├── (marketing)/                  # Marketing & Editorial Route Group
 │   │   ├── layout.tsx                # Marketing Layout dengan Navbar & SiteFrame
 │   │   ├── page.tsx                  # Beranda Utama (Hero, Lakon, Carousel, FAQ, dll.)
-│   │   ├── kreasi/page.tsx           # Pustaka Lakon & Pembaca Cerita Wayang
-│   │   ├── story/page.tsx            # Alias Rute Story
+│   │   ├── kreasi/
+│   │   │   ├── page.tsx              # Katalog 9 Lakon
+│   │   │   ├── [slug]/page.tsx       # Majalah 3D per Lakon
+│   │   │   └── pentas-dewa-ruci/     # Pentas Hidup Interaktif Dewa Ruci
+│   │   ├── story/page.tsx            # Pembaca Naskah Versi Lama (StoryReader)
 │   │   ├── katalog/page.tsx          # Katalog Tokoh Pewayangan
 │   │   ├── tokoh/[slug]/page.tsx     # Halaman Eksplorasi Detail Tokoh Wayang
 │   │   ├── berita/page.tsx           # Warta & Catatan Kebudayaan
-│   │   ├── panduan/page.tsx          # Panduan Gestur & Pengendalian Dalang
+│   │   ├── panduan/page.tsx          # Halaman Referensi Gestur Dalang
 │   │   ├── tutorial/page.tsx         # Alias Tutorial
 │   │   └── kredit/page.tsx           # Profil Tim Pengembang & Ekosistem Mitra
 │   ├── (stage)/                      # Panggung Virtual Fullscreen Route Group
 │   │   ├── layout.tsx                # Shell Layout Panggung Gelap
-│   │   └── stage/page.tsx            # Panggung Interaktif Dalang AI
+│   │   ├── stage/page.tsx            # Panggung Interaktif Dalang AI (+ tutorial)
+│   │   └── camera/page.tsx           # Jendela Pratinjau Kamera Terpisah
 │   ├── globals.css                   # Tailwind CSS v4 Global Styling
 │   ├── wayang.css                    # Keyframe Pencahayaan & Kanvas Panggung
 │   └── layout.tsx                    # Root Layout dengan Font & Viewport Definition
 ├── components/                       # Clean Modular Component Architecture
 │   ├── ui/                           # Primitif UI & Desain Interaktif Reusable
+│   │   ├── 3d-card.tsx               # Kartu Tokoh Tilt 3D
+│   │   ├── panggung-cta.tsx          # Tombol Ajakan ke Panggung
 │   │   ├── infinite-slider.tsx       # Mesin Marquee Loop Berkelanjutan
 │   │   ├── logo-cloud.tsx            # Marquee Logo Resmi Ekosistem Mitra
 │   │   ├── super-hover-list.tsx      # Daftar Arsip dengan Pratinjau Gambar Melayang
@@ -176,17 +186,22 @@ dalang-style/
 │   │   ├── ScrollReveal.tsx          # Efek Teks Pudar Berantai
 │   │   └── StrokeText.tsx            # Tipografi Garis Luar Tipis
 │   ├── views/                        # View Halaman Khusus
-│   │   ├── TeamInteractiveSection.tsx# Panggung Tiga Kreator & Dialog Profil
+│   │   ├── TeamInteractiveSection.tsx# Panggung Kreator & Dialog Profil
+│   │   ├── KatalogKelir.tsx          # Hero Kelir Katalog
 │   │   ├── KatalogTokohView.tsx      # Tampilan Katalog & Filter Tokoh
+│   │   ├── TokohDetailTabs.tsx       # Tab Detail Halaman Tokoh
 │   │   └── NewsEditorialView.tsx     # Tampilan Editorial Warta Budaya
 │   ├── stage/                        # Panggung Dalang & Pelacakan AI
 │   │   ├── WayangStage.tsx           # Kanvas 2D Fisika Boneka Wayang
+│   │   ├── StageTutorial.tsx         # Tutorial Interaktif di Dalam Panggung
 │   │   └── GestureVisuals.tsx        # Diagram Panduan Gestur Tangan
 │   ├── story/                        # Domain Modul Cerita Wayang
-│   │   ├── StoryReader.tsx           # Antarmuka Pembaca Naskah Teatrikal
+│   │   ├── StoryMagazine.tsx         # Majalah 3D Balik Halaman (Three.js)
 │   │   ├── StoryCatalog.tsx          # Katalog Kartu Lakon
-│   │   ├── StoryCard.tsx             # Kartu Lakon Individual
+│   │   ├── DewaRuciLivingStage.tsx   # Pentas Hidup Dewa Ruci
+│   │   ├── StoryReader.tsx           # Pembaca Naskah Versi Lama (/story)
 │   │   ├── GlossaryTooltip.tsx       # Glosarium Istilah Pedalangan
+│   │   ├── Glossed.tsx               # Penanda Istilah Glosarium dalam Teks
 │   │   ├── StoryGsapAnimations.tsx   # Animasi Babak Lakon
 │   │   └── WayangVisualAssets.tsx    # Ornamen Pembatas Wayang
 │   ├── mobile/                       # Modul Khusus Tampilan Ponsel
@@ -198,22 +213,20 @@ dalang-style/
 │   │   ├── tracking.ts               # Pemetaan Titik Landmark MediaPipe ke Wayang
 │   │   ├── render.ts                 # Double-Buffered Canvas 2D Pipeline 60 FPS
 │   │   ├── audio.ts                  # Web Audio API Synthesizer Gamelan Slendro
+│   │   ├── storm-audio.ts            # Efek Suara Badai & Ombak
 │   │   ├── controller.ts             # Strategi Input Pengendalian (Kamera/Mouse)
 │   │   ├── math.ts                   # Utilitas Vektor, Sudut, & Smoothing
 │   │   └── dance.ts                  # Algoritma Koreografi Tarian Kiprahan
-│   ├── wayang-stories.ts             # Basis Data Naskah Lakon Pewayangan
+│   ├── wayang-stories.ts             # Naskah 9 Lakon, Pitutur, & Daftar Sumber
+│   ├── story-magazine.ts             # Tata Letak Majalah per Lakon (gambar, video, pemeran)
 │   ├── tokoh-data.ts                 # Basis Data Karakter Tokoh & Pusaka
 │   ├── news-data.ts                  # Basis Data Artikel & Warta Kebudayaan
 │   └── utils.ts                      # Tailwind Merge & ClassName Helper
-├── remotion/                         # Framework Video Animasi di React
-│   ├── Root.tsx                      # Registrasi Komposisi Remotion
-│   ├── DalangShowcase.tsx            # Storyboard Motion Graphics 30 Detik
-│   └── scenes/                       # Adegan Video Terprogram
 ├── public/                           # Aset Statis Teroptimasi
 │   ├── assets/                       # Tekstur Sendi Boneka Wayang (Dilindungi)
-│   ├── images/                       # Aset Gambar WebP Terkompresi
+│   ├── images/                       # Aset Gambar (tokoh, potongan wayang, ilustrasi lakon)
 │   ├── models/                       # Model 3D GLTF (Petruk & Rahwana)
-│   └── videos/                       # Video Hero Dalang
+│   └── videos/                       # Video Hero & Ilustrasi Majalah Lakon
 ├── next.config.ts                    # Konfigurasi Next.js 16 (Turbopack)
 ├── tsconfig.json                     # Konfigurasi Strict TypeScript Compiler
 └── package.json                      # Dependensi & Skrip Proyek
@@ -236,13 +249,14 @@ dalang-style/
 
 ## 👥 5. Tim Pengembang (*Development Team*)
 
-Dikembangkan oleh tiga siswa **SMK Telkom Malang (Moklet)**:
+Dikembangkan oleh empat siswa **SMK Telkom Malang (Moklet)**:
 
 | Nama Pengembang | Peran & Disiplin | Fokus Kontribusi Utama |
 | :--- | :--- | :--- |
 | **Nabil Anwar K.** | `AI Architecture & Fullstack Engineering` | Perancangan arsitektur sistem, integrasi MediaPipe Vision AI, pipeline Next.js, dan optimasi performa. |
 | **Styven Dwi N.** | `Creative Direction & Motion Design` | Desain tata panggung teatrikal, harmoni palet warna Jawa, tipografi sastra, dan animasi interaktif 3D. |
 | **Risky Nabil P.** | `System Architecture & Cultural Research` | Keandalan sistem, tata kelola audio gamelan slendro-pelog, dan riset naskah wiracarita pewayangan. |
+| **Agnetha Shiella P. F.** | `Voice Over & Proposal Review` | Pengisi suara (*voice over*) video Wayang Jawi sekaligus pengoreksi naskah proposal. |
 
 ---
 
@@ -280,17 +294,8 @@ Dikembangkan oleh tiga siswa **SMK Telkom Malang (Moklet)**:
    # Linting ESLint (0 error)
    npm run lint
 
-   # Build Produksi (33 rute SSG/statis sukses teroptimasi)
+   # Build Produksi (halaman lakon & tokoh dirender statis)
    npm run build
-   ```
-
-5. **Pratinjau & Render Video Remotion (Opsional)**:
-   ```bash
-   # Membuka Remotion Studio interaktif
-   npm run video:preview
-
-   # Me-render video MP4 motion graphics
-   npm run video:render
    ```
 
 ---

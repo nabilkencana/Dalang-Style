@@ -20,6 +20,10 @@ export interface TeamMember {
   heightClass: string;
   aspectRatio: string;
   zIndex: number;
+  /** Portrait is a stand-in silhouette until the real photo arrives. */
+  placeholder?: boolean;
+  /** Extra classes for the figure, e.g. a phone-only stacking override. */
+  className?: string;
   socials?: {
     github?: string;
     linkedin?: string;
@@ -29,7 +33,7 @@ export interface TeamMember {
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'nabil',
-    number: '01 / 03',
+    number: '01 / 04',
     name: 'Nabil Anwar K.',
     portrait: '/images/team/nabil-solo.webp',
     bio: 'Siswa SMK Telkom Malang arsitek interaksi cerdas, perumus kecerdasan artifisial pengenal gestur dalang, panggung wayang interaktif, dan pelopor pelestarian budaya berbasis teknologi web modern.',
@@ -37,7 +41,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     focus: 'AI Architecture & Fullstack Engineering',
     school: 'SMK Telkom Malang (RPL)',
     equipment: 'BOSCH Diagnostic Rig & Core Controller',
-    positionClass: 'left-[2%] sm:left-[6%] md:left-[8%] lg:left-[10%]',
+    positionClass: 'left-[1%] sm:left-[3%] md:left-[4%] lg:left-[5%]',
     heightClass: 'h-[80%] sm:h-[82%] lg:h-[85%]',
     aspectRatio: '342/955',
     zIndex: 10,
@@ -49,7 +53,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'steven',
-    number: '02 / 03',
+    number: '02 / 04',
     name: 'Styven Dwi N.',
     portrait: '/images/team/steven-layer.webp',
     bio: 'Siswa SMK Telkom Malang yang merancang panggung teatrikal, harmoni visual palet warna Jawa, tipografi sastra Nusantara, dan kehalusan animasi interaktif 3D.',
@@ -57,7 +61,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     focus: 'Creative Direction & Motion Design',
     school: 'SMK Telkom Malang (RPL)',
     equipment: 'Optical Power Meter & Wire Tool',
-    positionClass: 'left-[28%] sm:left-[30%] md:left-[31%] lg:left-[32%]',
+    positionClass: 'left-[20%] sm:left-[21%] md:left-[22%] lg:left-[23%]',
     heightClass: 'h-[84%] sm:h-[86%] lg:h-[89%]',
     aspectRatio: '863/1834',
     zIndex: 25,
@@ -69,7 +73,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'risky',
-    number: '03 / 03',
+    number: '03 / 04',
     name: 'Risky Nabil P.',
     portrait: '/images/team/farhan-solo.webp',
     bio: 'Siswa SMK Telkom Malang pengawal keandalan sistem, optimasi performa asset web, tata kelola audio gamelan slendro pelog, dan riset dokumentasi filosofi watak tokoh pewayangan.',
@@ -77,7 +81,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     focus: 'System Architecture & Cultural Research',
     school: 'SMK Telkom Malang (RPL)',
     equipment: 'Structural Precision Mallet',
-    positionClass: 'right-[2%] sm:right-[6%] md:right-[8%] lg:right-[10%]',
+    positionClass: 'right-[1%] sm:right-[3%] md:right-[4%] lg:right-[5%]',
     heightClass: 'h-[90%] sm:h-[92%] lg:h-[95%]',
     aspectRatio: '963/1864',
     zIndex: 15,
@@ -86,6 +90,26 @@ export const TEAM_MEMBERS: TeamMember[] = [
       linkedin: 'https://linkedin.com/in/riskynabil',
       instagram: 'https://instagram.com/riskynabil',
     },
+  },
+  {
+    id: 'agnetha',
+    number: '04 / 04',
+    name: 'Agnetha Shiella P. F.',
+    // stand-in silhouette; swap for her cut-out photo (and its aspectRatio) when it is ready
+    portrait: '/images/team/agnetha-silhouette.png',
+    placeholder: true,
+    bio: 'Siswi SMK Telkom Malang pengisi suara (voice over) video Wayang Jawi sekaligus pengoreksi naskah proposal, menjaga agar setiap kata yang sampai ke penonton dan juri tepat dan jernih.',
+    basedIn: 'Malang, ID',
+    focus: 'Voice Over & Proposal Review',
+    school: 'SMK Telkom Malang',
+    equipment: 'Mikrofon & Naskah',
+    positionClass: 'left-[45%] sm:left-[46%]',
+    heightClass: 'h-[90%] sm:h-[92%] lg:h-[95%]',
+    aspectRatio: '447/1575',
+    zIndex: 12,
+    // the phone stage is too narrow for four side by side: bring her to the front there
+    // (!important beats the inline z-index framer-motion sets)
+    className: 'max-sm:!z-30 max-sm:left-[50%] max-sm:h-[74%]',
   },
 ];
 export default function TeamInteractiveSection() {
@@ -200,7 +224,7 @@ export default function TeamInteractiveSection() {
         </h1>
 
         <p className="text-sm sm:text-base md:text-lg lg:text-xl text-black/85 font-sans max-w-3xl mx-auto leading-relaxed">
-          Tiga siswa SMK Telkom Malang pemrakarsa panggung digital Wayang Jawi. Arahkan kursor atau sentuh untuk berkenalan dengan para kreator.
+          Empat siswa SMK Telkom Malang pemrakarsa panggung digital Wayang Jawi. Arahkan kursor atau sentuh untuk berkenalan dengan para kreator.
         </p>
       </div>
 
@@ -266,7 +290,7 @@ export default function TeamInteractiveSection() {
                 zIndex: isHovered ? 40 : member.zIndex,
               }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className={`absolute bottom-0 ${member.positionClass} ${member.heightClass} cursor-pointer group outline-none transition-all duration-500 ease-out ${
+              className={`absolute bottom-0 ${member.positionClass} ${member.heightClass} ${member.className ?? ''} cursor-pointer group outline-none transition-all duration-500 ease-out ${
                 isOtherHovered ? 'opacity-25 grayscale-[85%]' : 'opacity-100 filter-none'
               }`}
               style={{
@@ -289,6 +313,11 @@ export default function TeamInteractiveSection() {
                   priority
                   className="object-contain object-bottom pointer-events-none"
                 />
+                {member.placeholder && (
+                  <span className="absolute left-1/2 top-[18%] -translate-x-1/2 whitespace-nowrap rounded-full bg-black px-2.5 py-1 text-[9px] sm:text-[10px] font-sans font-bold uppercase tracking-wider text-[#dedf42]">
+                    Foto menyusul
+                  </span>
+                )}
               </div>
             </motion.div>
           );
@@ -408,6 +437,9 @@ export default function TeamInteractiveSection() {
                       <blockquote className="text-sm sm:text-base md:text-lg text-[#f4e7cd]/90 leading-relaxed font-sans border-l-2 border-[#dedf42]/60 pl-4 py-1 italic">
                         &ldquo;{selectedMember.bio}&rdquo;
                       </blockquote>
+                      {selectedMember.placeholder && (
+                        <p className="text-xs font-sans text-[#f4e7cd]/60">Foto profil menyusul.</p>
+                      )}
                     </div>
 
                     {/* Card Footer: Metadata Specs & Navigation Arrows */}
