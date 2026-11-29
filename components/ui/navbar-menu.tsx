@@ -1,9 +1,9 @@
 "use client";
 import React from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { cn } from "@/lib/utils";
+import { cn, scrollToPageTop } from "@/lib/utils";
 
 const transition = {
   type: "spring" as const,
@@ -14,36 +14,50 @@ const transition = {
   restSpeed: 0.001,
 };
 
+const triggerClass =
+  "cursor-pointer text-[#f4e7cd]/85 hover:text-[#dedf42] text-sm font-medium transition-colors select-none px-3.5 py-2 rounded-full hover:bg-white/[0.05] flex items-center gap-1.5";
+
 export const MenuItem = ({
   setActive,
   active,
   item,
+  href,
   title,
   children,
   className,
 }: {
-  setActive: (item: string) => void;
+  setActive: (item: string | null) => void;
   active: string | null;
   item: string;
+  href?: string;
   title?: React.ReactNode;
   children?: React.ReactNode;
   className?: string;
 }) => {
   return (
     <div onMouseEnter={() => setActive(item)} className="relative">
-      <motion.div
-        transition={{ duration: 0.2 }}
-        className={cn(
-          "cursor-pointer text-[#f4e7cd]/85 hover:text-[#dedf42] text-sm font-medium transition-colors select-none px-3.5 py-2 rounded-full hover:bg-white/[0.05] flex items-center gap-1.5",
-          className
-        )}
-      >
-        {title || item}
-      </motion.div>
+      {href ? (
+        <Link
+          href={href}
+          onClick={() => {
+            setActive(null);
+            // Same-page click (e.g. Beranda on /) wouldn't move; go back to top.
+            if (window.location.pathname === href) scrollToPageTop(false);
+          }}
+          className={cn(triggerClass, className)}
+        >
+          {title || item}
+        </Link>
+      ) : (
+        <div className={cn(triggerClass, className)}>{title || item}</div>
+      )}
+      <AnimatePresence>
       {active !== null && (
         <motion.div
           initial={{ opacity: 0, scale: 0.88, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
+          // Mirror of the open animation; a tween avoids the spring's bounce while fading out.
+          exit={{ opacity: 0, scale: 0.88, y: 10, transition: { duration: 0.22, ease: [0.4, 0, 0.2, 1] } }}
           transition={transition}
         >
           {active === item && children && (
@@ -61,6 +75,7 @@ export const MenuItem = ({
           )}
         </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 };

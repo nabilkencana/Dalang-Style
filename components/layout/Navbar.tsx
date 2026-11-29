@@ -139,6 +139,7 @@ export default function Navbar({ className }: { className?: string }) {
             setActive={setActive}
             active={active}
             item="Beranda"
+            href="/"
             title={
               <span className="flex items-center gap-1.5 text-xs sm:text-sm font-medium tracking-wide">
                 <span>Beranda</span>
@@ -181,7 +182,8 @@ export default function Navbar({ className }: { className?: string }) {
                 <div className="pt-2 border-t border-[#dedf42]/20">
                   <Link
                     href="/stage?tutorial=1"
-                    className="text-[#dedf42] text-xs font-semibold hover:underline block"
+                    onClick={() => setActive(null)}
+                  className="text-[#dedf42] text-xs font-semibold hover:underline block"
                   >
                     Panduan Gestur Dalang &rarr;
                   </Link>
@@ -275,6 +277,7 @@ export default function Navbar({ className }: { className?: string }) {
             setActive={setActive}
             active={active}
             item="Tokoh"
+            href="/katalog"
             title={
               <span className="flex items-center gap-1.5 text-xs sm:text-sm font-medium tracking-wide">
                 <span>Tokoh</span>
@@ -324,12 +327,14 @@ export default function Navbar({ className }: { className?: string }) {
               <div className="col-span-1 sm:col-span-2 pt-2.5 border-t border-[#dedf42]/20 flex justify-between items-center text-xs">
                 <Link
                   href="/#cara-bermain"
+                  onClick={() => setActive(null)}
                   className="text-[#cdb894] hover:text-[#dedf42] transition-colors"
                 >
                   Putar 3D Wheel Tokoh &rarr;
                 </Link>
                 <Link
                   href="/katalog"
+                  onClick={() => setActive(null)}
                   className="text-[#dedf42] font-semibold hover:underline"
                 >
                   Katalog Lengkap Tokoh &rarr;
@@ -342,6 +347,7 @@ export default function Navbar({ className }: { className?: string }) {
             setActive={setActive}
             active={active}
             item="Kisah Wayang"
+            href="/kreasi"
             title={
               <span className="flex items-center gap-1.5 text-xs sm:text-sm font-medium tracking-wide">
                 <span>Kisah Wayang</span>

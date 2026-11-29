@@ -511,9 +511,6 @@ export default function StageTutorial({ onAction, onClose }: Props) {
             </button>
           </div>
           {camError && <p className="tut-error" role="alert">{camError}</p>}
-          <button type="button" className="tutorial-skip" onClick={() => onClose(false)}>
-            Lewati tutorial
-          </button>
         </section>
       </div>
     );
