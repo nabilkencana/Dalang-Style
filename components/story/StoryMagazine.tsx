@@ -352,45 +352,50 @@ function paintCast(ctx: CanvasRenderingContext2D, L: Layout, a: Assets, f: Fonts
   const n = cfg.cast.length;
   // a single tokoh gets one large card; otherwise two per row with a lone last card centred
   const solo = n === 1;
-  const gw = solo ? 560 : (TEX_W - 2 * MARGIN - 40) / 2;
-  const dh = solo ? 600 : n <= 2 ? 520 : 300; // picture height
+  const gw = solo ? 640 : (TEX_W - 2 * MARGIN - 40) / 2;
+  const dh = solo ? 640 : n <= 2 ? 540 : 290; // puppet height (3–4 tokoh leave room for three "Juga tampil" lines)
   const gh = dh + 110; // picture + name + role
   cfg.cast.forEach((c, i) => {
     const lone = i === n - 1 && n % 2 === 1;
     const x = lone ? (TEX_W - gw) / 2 : MARGIN + (i % 2) * (gw + 40);
     const y = 380 + Math.floor(i / 2) * (gh + 30);
     const img = a.cast[i];
-    ctx.save();
-    ctx.beginPath();
-    ctx.roundRect(x, y, gw, dh, 18);
-    ctx.clip();
-    // a small kelir lit by the blencong behind each puppet
-    ctx.fillStyle = '#3a220f';
-    ctx.fillRect(x, y, gw, dh);
-    const glow = ctx.createRadialGradient(x + gw / 2, y + dh * 0.42, 10, x + gw / 2, y + dh * 0.42, Math.max(gw, dh) * 0.75);
-    glow.addColorStop(0, 'rgba(255,214,140,0.95)');
-    glow.addColorStop(0.45, 'rgba(196,128,54,0.75)');
-    glow.addColorStop(1, 'rgba(40,20,8,0.9)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(x, y, gw, dh);
-    // the whole puppet, head to rod, fitted inside the card and standing on its bottom edge
-    const pad = dh * 0.06;
-    const k = Math.min((gw - 2 * pad) / img.naturalWidth, (dh - 2 * pad) / img.naturalHeight);
+    // the puppet alone, standing on the paper like a printed illustration
+    const k = Math.min(gw / img.naturalWidth, dh / img.naturalHeight);
     const w = img.naturalWidth * k;
     const h = img.naturalHeight * k;
-    ctx.drawImage(img, x + (gw - w) / 2, y + dh - pad - h, w, h);
+    const px = x + (gw - w) / 2;
+    const py = y + dh - h;
+    // soft shadow behind the silhouette so dark puppets keep their edge on the cream paper
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,32,10,0.45)';
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetX = 8;
+    ctx.shadowOffsetY = 6;
+    ctx.drawImage(img, px, py, w, h);
     ctx.restore();
-    ctx.strokeStyle = 'rgba(122,79,40,0.6)';
+    // a thin ground line with a small diamond, under the feet
+    const gy = y + dh + 8;
+    ctx.strokeStyle = 'rgba(122,79,40,0.55)';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.roundRect(x, y, gw, dh, 18);
+    ctx.moveTo(x + gw * 0.2, gy);
+    ctx.lineTo(x + gw / 2 - 12, gy);
+    ctx.moveTo(x + gw / 2 + 12, gy);
+    ctx.lineTo(x + gw * 0.8, gy);
     ctx.stroke();
+    ctx.save();
+    ctx.translate(x + gw / 2, gy);
+    ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = RUST;
+    ctx.fillRect(-5, -5, 10, 10);
+    ctx.restore();
     ctx.fillStyle = INK;
     ctx.font = `italic 700 ${solo ? 48 : 40}px ${f.display}`;
-    ctx.fillText(c.name, x + gw / 2, y + dh + 50);
+    ctx.fillText(c.name, x + gw / 2, y + dh + 58);
     ctx.fillStyle = SEPIA;
     ctx.font = `${solo ? 32 : 28}px ${f.display}`;
-    ctx.fillText(c.role, x + gw / 2, y + dh + 88);
+    ctx.fillText(c.role, x + gw / 2, y + dh + 94);
   });
 
   const pictured = (who: string) => cfg.cast.some((c) => who.includes(c.name) || c.name.includes(who.split(' (')[0]));
@@ -1528,37 +1533,46 @@ export default function StoryMagazine({ slug }: { slug: string }) {
 
       {ready && (
         <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-2 px-4 pb-5 sm:pb-6">
-          <div className="flex items-center gap-3 sm:gap-5">
+          {/* hint only until the reader turns the first page */}
+          <p
+            className={`text-xs text-[#cdb894]/70 transition-opacity duration-500 ${spread === 0 ? 'opacity-100' : 'opacity-0'}`}
+            aria-hidden={spread !== 0}
+          >
+            {mobile ? 'Ketuk atau geser halaman untuk membalik' : 'Klik halaman atau tekan ← → untuk membalik'}
+          </p>
+          <div className="relative flex items-center gap-1 overflow-hidden rounded-full border border-[#f4e7cd]/10 bg-[#140c06]/80 p-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)] backdrop-blur-md">
             <button
               type="button"
               onClick={() => go(-1)}
               disabled={atStart}
               aria-label="Halaman sebelumnya"
-              className="flex size-12 items-center justify-center rounded-full border border-[#dedf42]/40 bg-black/50 text-[#dedf42] backdrop-blur transition hover:bg-[#dedf42] hover:text-black disabled:opacity-30 disabled:hover:bg-black/50 disabled:hover:text-[#dedf42]"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full text-[#dedf42] transition hover:bg-[#f4e7cd]/10 active:scale-95 disabled:pointer-events-none disabled:opacity-25"
             >
-              <ChevronLeft size={22} />
+              <ChevronLeft size={20} />
             </button>
-            <div className="min-w-[200px] sm:min-w-[260px] text-center">
-              <p className="text-base sm:text-lg font-[family-name:var(--font-playfair)] italic text-[#f4e7cd]">{L.labels[spread]}</p>
-              <div className="mt-1.5 flex justify-center gap-1.5" aria-hidden="true">
-                {L.labels.map((_, i) => (
-                  <span key={i} className={`h-1.5 rounded-full transition-all ${i === spread ? 'w-6 bg-[#dedf42]' : 'w-1.5 bg-[#f4e7cd]/30'}`} />
-                ))}
-              </div>
+            <div className="min-w-[170px] px-2 text-center sm:min-w-[220px]">
+              <p className="truncate text-[15px] italic leading-tight text-[#f4e7cd] font-[family-name:var(--font-playfair)]">{L.labels[spread]}</p>
+              <p className="mt-0.5 text-[11px] tabular-nums tracking-wide text-[#cdb894]/60">
+                {spread + 1} / {L.spreads}
+              </p>
             </div>
             <button
               type="button"
               onClick={() => go(1)}
               disabled={atEnd}
               aria-label="Halaman berikutnya"
-              className="flex size-12 items-center justify-center rounded-full border border-[#dedf42]/40 bg-black/50 text-[#dedf42] backdrop-blur transition hover:bg-[#dedf42] hover:text-black disabled:opacity-30 disabled:hover:bg-black/50 disabled:hover:text-[#dedf42]"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full text-[#dedf42] transition hover:bg-[#f4e7cd]/10 active:scale-95 disabled:pointer-events-none disabled:opacity-25"
             >
-              <ChevronRight size={22} />
+              <ChevronRight size={20} />
             </button>
+            {/* reading progress */}
+            <span className="pointer-events-none absolute inset-x-6 bottom-0 h-px bg-[#f4e7cd]/10" aria-hidden="true">
+              <span
+                className="block h-full bg-[#dedf42] transition-[width] duration-500"
+                style={{ width: `${(spread / (L.spreads - 1)) * 100}%` }}
+              />
+            </span>
           </div>
-          <p className="text-sm text-[#cdb894]/80">
-            {mobile ? 'Ketuk sisi kanan atau geser untuk membalik' : 'Klik halaman untuk membalik • seret untuk memutar buku • ← →'}
-          </p>
           {cfg.extraLink && spread === L.spreads - 1 && (
             <Link
               href={cfg.extraLink.href}
