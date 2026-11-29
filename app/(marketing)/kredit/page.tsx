@@ -14,6 +14,7 @@ import TeamInteractiveSection from '@/components/views/TeamInteractiveSection';
 import { SuperHoverList, type SuperHoverListItem } from '@/components/ui/super-hover-list';
 import { LogoCloud, type Logo } from '@/components/ui/logo-cloud';
 import Reveal from '@/components/animations/Reveal';
+import KreditLoader from '@/components/views/KreditLoader';
 import { LogoCloud as SponsorGrid } from '@/components/ui/logo-cloud-2';
 
 export const metadata: Metadata = {
@@ -475,6 +476,7 @@ function SectionHead({ eyebrow, title, accent, note }: { eyebrow: string; title:
 export default function KreditPage() {
   return (
     <div className="relative min-h-screen bg-[#dedf42] text-black overflow-x-clip selection:bg-black selection:text-[#dedf42] font-sans">
+      <KreditLoader />
       {/* Ambient Canvas Lighting & Background Pattern */}
       <div
         className="fixed inset-0 pointer-events-none z-0 opacity-85"
