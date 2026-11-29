@@ -4089,7 +4089,7 @@ export default function DewaRuciLivingStage() {
               <span>Profil Sang Bima</span>
             </Link>
             <Link
-              href="/kreasi?slug=dewa-ruci"
+              href="/kreasi/dewa-ruci"
               className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 font-sans text-xs sm:text-sm text-[#f4e7cd]/80 hover:border-[#dedf42] hover:text-[#dedf42] transition-colors"
             >
               <span>Naskah Lengkap</span>

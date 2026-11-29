@@ -142,7 +142,7 @@ export default async function TokohDetailPage({ params }: TokohPageProps) {
             {relatedStory && (
               <div className="mt-7 flex flex-wrap items-center gap-4">
                 <Link
-                  href={`/kreasi?slug=${encodeURIComponent(relatedStory.slug)}`}
+                  href={`/kreasi/${relatedStory.slug}`}
                   className="group inline-flex items-center gap-3 rounded-full bg-[#dedf42] px-6 py-3.5 font-sans text-sm sm:text-base font-semibold text-[#1c0f07] shadow-[0_12px_30px_-6px_rgba(222,223,66,0.3)] transition-colors hover:bg-[#f4e7cd] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#dedf42]"
                 >
                   <BookOpen className="size-4.5 shrink-0" />

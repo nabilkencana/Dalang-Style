@@ -14,10 +14,9 @@ interface StoryCatalogProps {
   onSelectStory: (story: WayangStoryItem) => void;
 }
 
-/** Lakon that open a dedicated interactive page instead of the plain reader. */
+/** Extra badge on cards whose lakon also has more than the magazine. */
 const INTERACTIVE_LABEL: Record<string, string> = {
-  'dewa-ruci': 'Pentas interaktif',
-  'semar-mbangun-kayangan': 'Edisi interaktif',
+  'dewa-ruci': 'Ada pentas interaktif',
 };
 
 const BOOKMARK_TAB = 'tersimpan';

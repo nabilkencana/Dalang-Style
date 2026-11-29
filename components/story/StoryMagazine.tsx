@@ -1,18 +1,19 @@
 'use client';
 
 /**
- * 3D page-turning magazine for "Lakon Semar Mbangun Kayangan".
+ * 3D page-turning magazine for a wayang story (one per slug, configured in lib/story-magazine.ts).
  * Every page is a 2D canvas (text printed large enough to read) mapped onto a
  * bendable three.js sheet. Visual pages are redrawn live: slow Ken Burns zoom,
  * drifting light motes and a blencong light that follows the pointer. When a
- * video exists at VISUALS[n].video it replaces the still image automatically.
+ * video exists at a visual's `video` it replaces the still image automatically.
  */
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import * as THREE from 'three';
 import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getStoryBySlug, type WayangStoryItem } from '@/lib/wayang-stories';
+import { getMagazine, type MagazineConfig, type MagazineMood } from '@/lib/story-magazine';
 
 // ── Book geometry ───────────────────────────────────────────────────────────
 const ASPECT = 1046 / 1480; // page width / height
@@ -24,61 +25,47 @@ const MARGIN = 112; // canvas px; text never sits closer to the page edge
 const MARGIN_FRAC = MARGIN / TEX_W;
 const SEGMENTS = 40;
 const ROWS = 16; // vertical subdivisions so the page can curl diagonally
-const STORY = getStoryBySlug('semar-mbangun-kayangan')!;
-const ACTS = STORY.acts.length;
-// Sides: cover, purwaka, cast, (visual + text) per adegan, pitutur, makna, sumber, catatan, back cover
-const SHEETS = ACTS + 4;
-const SPREADS = SHEETS + 1; // 0 = closed (cover), SHEETS = closed (back cover)
 const FLIP_MS = 1150;
 const BEND = 0.62; // how far the free edge lags behind the spine
 const TWIST = 0.42; // top corner lags more than the bottom → diagonal curl
 const STAGGER_MS = 140; // rapid clicks fan the sheets out instead of moving as one block
 
-const SPREAD_LABELS = [
-  'Sampul',
-  'Purwaka & Para Pelaku',
-  ...STORY.acts.map((a) => a.actTitle.split(' — ')[0].replace(':', ' ·')),
-  'Pitutur Luhur & Makna',
-  'Sumber & Catatan Versi',
-  'Sampul Belakang',
-];
+/** Everything that depends on which story the book holds. */
+type Layout = {
+  story: WayangStoryItem;
+  cfg: MagazineConfig;
+  // Sides: cover, purwaka, cast, (visual + text) per adegan, pitutur, makna, sumber, catatan, back cover
+  sheets: number;
+  spreads: number; // 0 = closed (cover), sheets = closed (back cover)
+  labels: string[];
+  motes: Mote[][];
+  sumberSide: number;
+  popupSheets: Set<number>;
+  series: string;
+};
 
-// Act visuals. Drop a Gemini video at `video` and it is used instead of `image`.
-// One per adegan, in order.
-const VISUALS = [
-  { image: '/images/stories/dewa-ruci/bg-amarta-pagi.webp', video: '/videos/semar/amarta.mp4', mood: 'dawn', focusX: 0.52 },
-  { image: '/images/stories/semar-mbangun-kayangan.webp', video: '/videos/semar/karangkadempel.mp4', mood: 'village', focusX: 0.5 },
-  { image: '/images/stories/semar/tluki-seta.jpg', video: '/videos/semar/tluki-seta.mp4', mood: 'forest', focusX: 0.5 },
-  { image: '/images/stories/semar/kahyangan.jpg', video: '/videos/semar/kahyangan.mp4', mood: 'cosmic', focusX: 0.5 },
-  { image: '/images/stories/semar/semar-guru.jpg', video: '/videos/semar/semar-guru.mp4', mood: 'village', focusX: 0.5 },
-  { image: '/images/stories/semar/sri-sadana.jpg', video: '/videos/semar/sri-sadana.mp4', mood: 'dawn', focusX: 0.45 },
-] as const;
-type Mood = (typeof VISUALS)[number]['mood'];
-
-/**
- * Pop-up figures: a cut-out lifted from the page illustration that stands up, pop-up-book style,
- * once its spread lies open. `u`/`v` = where the figure's feet sit on the page (0–1, from the page's
- * top-left), `w`/`h` = its size as a fraction of the page, matching the figure in the illustration.
- */
-// Positions come from each cut-out's bounding box in its 768×1376 Gemini canvas, mapped through the
-// page's cover-crop (scale 1046/768, top offset −197px).
-const POPUPS: { act: number; src: string; u: number; v: number; w: number; h: number; captionTop?: boolean }[] = [
-  // raised slightly from its spot in the painting so the feet clear the caption
-  { act: 3, src: '/images/stories/semar/pop-kresna.png', u: 0.571, v: 0.735, w: 0.486, h: 0.591 }, // Adegan IV · Kresna
-  // nudged right and scaled to 90% so the standing card stays inside the page edge
-  { act: 4, src: '/images/stories/semar/pop-semar.png', u: 0.42, v: 0.96, w: 0.667, h: 0.568, captionTop: true }, // Adegan V · Semar
-  // drawn smaller than Gemini's cut-out so the pair floats just above the two Jati Wasesa flowers
-  { act: 5, src: '/images/stories/semar/pop-srisadana.png', u: 0.54, v: 0.502, w: 0.415, h: 0.413 }, // Adegan VI · Dewi Sri & Sadana
-];
-
-const POPUP_SHEETS = new Set(POPUPS.map((p) => Math.floor((3 + 2 * p.act) / 2)));
-
-const CAST = [
-  { name: 'Kyai Semar', role: 'Pamong agung, titisan Batara Ismaya', image: '/images/tokoh/wayang-1.webp' },
-  { name: 'Nala Gareng', role: 'Putra sulung Semar', image: '/images/tokoh/wayang-6.webp' },
-  { name: 'Petruk', role: 'Putra kedua Semar', image: '/images/tokoh/wayang-2.webp' },
-  { name: 'Bagong', role: 'Si bungsu yang paling paham', image: '/images/tokoh/wayang-3.webp' },
-];
+function buildLayout(story: WayangStoryItem, cfg: MagazineConfig): Layout {
+  const acts = story.acts.length;
+  const sheets = acts + 4;
+  return {
+    story,
+    cfg,
+    sheets,
+    spreads: sheets + 1,
+    labels: [
+      'Sampul',
+      'Purwaka & Para Pelaku',
+      ...story.acts.map((a) => a.actTitle.split(' — ')[0].replace(':', ' ·')),
+      'Pitutur Luhur & Makna',
+      'Sumber & Catatan Versi',
+      'Sampul Belakang',
+    ],
+    motes: cfg.visuals.map((v, i) => makeMotes(v.mood === 'cosmic' ? 70 : 44, 7 + i * 11)),
+    sumberSide: 3 + 2 * acts + 2,
+    popupSheets: new Set((cfg.popups ?? []).map((p) => Math.floor((3 + 2 * p.act) / 2))),
+    series: `SERI KISAH ${story.categoryLabel.toUpperCase()}`,
+  };
+}
 
 const INK = '#2a1a0e';
 const SEPIA = '#7a4f28';
@@ -275,7 +262,8 @@ type Assets = {
 
 type LiveState = { t: number; pointer: { u: number; v: number } | null; video: HTMLVideoElement | null };
 
-function paintCover(ctx: CanvasRenderingContext2D, story: WayangStoryItem, a: Assets, f: Fonts) {
+function paintCover(ctx: CanvasRenderingContext2D, L: Layout, a: Assets, f: Fonts) {
+  const story = L.story;
   ctx.fillStyle = '#120b06';
   ctx.fillRect(0, 0, TEX_W, TEX_H);
   coverDraw(ctx, a.cover, a.cover.naturalWidth, a.cover.naturalHeight, 0, 0, TEX_W, TEX_H, 1, 0.48);
@@ -297,16 +285,22 @@ function paintCover(ctx: CanvasRenderingContext2D, story: WayangStoryItem, a: As
   ctx.textAlign = 'center';
   ctx.fillStyle = GOLD;
   ctx.font = `600 30px ${f.sans}`;
-  spaced(ctx, 'SERI KISAH PUNAKAWAN', TEX_W / 2, 150, 8, 'center');
+  spaced(ctx, L.series, TEX_W / 2, 150, 8, 'center');
   ctx.fillStyle = '#f4e7cd';
   ctx.font = `54px ${f.serif}, 'Noto Sans Javanese', serif`;
   ctx.fillText(story.javaneseTitle ?? '', TEX_W / 2, 250);
-  ctx.font = `italic 700 104px ${f.display}`;
+  // "Lakon Semar Mbangun Kayangan" → "Semar Mbangun Kayangan"; shrink until it fits three lines
+  const name = story.title.replace(/^(Lakon|Kisah)\s+/, '').replace(/\s*\(.*\)\s*$/, '');
+  let size = 104;
+  let lines: string[] = [];
+  for (; size >= 64; size -= 4) {
+    ctx.font = `italic 700 ${size}px ${f.display}`;
+    lines = wrap(ctx, name, TEX_W - 2 * MARGIN);
+    if (lines.length <= 3) break;
+  }
   ctx.shadowColor = 'rgba(0,0,0,0.8)';
   ctx.shadowBlur = 24;
-  ctx.fillText('Semar', TEX_W / 2, 390);
-  ctx.fillText('Mbangun', TEX_W / 2, 500);
-  ctx.fillText('Kayangan', TEX_W / 2, 610);
+  lines.forEach((l, i) => ctx.fillText(l, TEX_W / 2, 390 + i * size * 1.06));
   ctx.shadowBlur = 0;
 
   ctx.fillStyle = '#f4e7cd';
@@ -329,18 +323,22 @@ function paintPurwaka(ctx: CanvasRenderingContext2D, story: WayangStoryItem, f: 
   ctx.fillText('Pambuka', TEX_W / 2, 290);
   divider(ctx, 340);
 
-  const suluk = story.sulukOpening.replace(/^[^•]*•\s*/, '').replace(/[“”"]/g, '');
-  ctx.font = `italic 44px ${f.display}`;
-  ctx.fillStyle = SEPIA;
-  const sl = wrap(ctx, `“${suluk}”`, TEX_W - 2 * MARGIN - 40);
-  sl.forEach((l, i) => ctx.fillText(l, TEX_W / 2, 430 + i * 64));
-  const after = 430 + sl.length * 64 + 10;
-  divider(ctx, after, 200);
+  let after = 340;
+  if (story.sulukOpening) {
+    const suluk = story.sulukOpening.replace(/^[^•]*•\s*/, '').replace(/[“”"]/g, '');
+    ctx.font = `italic 44px ${f.display}`;
+    ctx.fillStyle = SEPIA;
+    const sl = wrap(ctx, `“${suluk}”`, TEX_W - 2 * MARGIN - 40);
+    sl.forEach((l, i) => ctx.fillText(l, TEX_W / 2, 430 + i * 64));
+    after = 430 + sl.length * 64 + 10;
+    divider(ctx, after, 200);
+  }
 
   bodyText(ctx, [story.synopsis], f, MARGIN, after + 50, TEX_W - 2 * MARGIN, TEX_H - 150, { size: 40, minSize: 34, dropCap: true });
 }
 
-function paintCast(ctx: CanvasRenderingContext2D, story: WayangStoryItem, a: Assets, f: Fonts) {
+function paintCast(ctx: CanvasRenderingContext2D, L: Layout, a: Assets, f: Fonts) {
+  const { story, cfg } = L;
   paper(ctx, 2, f);
   ctx.textAlign = 'center';
   ctx.fillStyle = RUST;
@@ -348,48 +346,61 @@ function paintCast(ctx: CanvasRenderingContext2D, story: WayangStoryItem, a: Ass
   spaced(ctx, 'PARA PELAKU', TEX_W / 2, 190, 9, 'center');
   ctx.fillStyle = INK;
   ctx.font = `italic 700 66px ${f.display}`;
-  ctx.fillText('Semar & Putra-putranya', TEX_W / 2, 285);
+  ctx.fillText(cfg.castTitle, TEX_W / 2, 285);
   divider(ctx, 330);
 
-  const gx = MARGIN;
-  const gw = (TEX_W - 2 * MARGIN - 40) / 2;
-  const gh = 380;
-  CAST.forEach((c, i) => {
-    const x = gx + (i % 2) * (gw + 40);
-    const y = 380 + Math.floor(i / 2) * (gh + 40);
+  const n = cfg.cast.length;
+  // a single tokoh gets one large card; otherwise two per row with a lone last card centred
+  const solo = n === 1;
+  const gw = solo ? 560 : (TEX_W - 2 * MARGIN - 40) / 2;
+  const dh = solo ? 600 : n <= 2 ? 520 : 300; // picture height
+  const gh = dh + 110; // picture + name + role
+  cfg.cast.forEach((c, i) => {
+    const lone = i === n - 1 && n % 2 === 1;
+    const x = lone ? (TEX_W - gw) / 2 : MARGIN + (i % 2) * (gw + 40);
+    const y = 380 + Math.floor(i / 2) * (gh + 30);
     const img = a.cast[i];
     ctx.save();
     ctx.beginPath();
-    ctx.roundRect(x, y, gw, gh - 110, 18);
+    ctx.roundRect(x, y, gw, dh, 18);
     ctx.clip();
-    // crop away the baked-in name label on the left of the tokoh art, keep the head (top)
-    const dh = gh - 110;
-    let sw = 440;
-    let sh = 532;
-    if (sw / sh > gw / dh) sw = sh * (gw / dh);
-    else sh = sw / (gw / dh);
-    ctx.drawImage(img, 600 - sw / 2, 40, sw, sh, x, y, gw, dh);
+    // a small kelir lit by the blencong behind each puppet
+    ctx.fillStyle = '#3a220f';
+    ctx.fillRect(x, y, gw, dh);
+    const glow = ctx.createRadialGradient(x + gw / 2, y + dh * 0.42, 10, x + gw / 2, y + dh * 0.42, Math.max(gw, dh) * 0.75);
+    glow.addColorStop(0, 'rgba(255,214,140,0.95)');
+    glow.addColorStop(0.45, 'rgba(196,128,54,0.75)');
+    glow.addColorStop(1, 'rgba(40,20,8,0.9)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(x, y, gw, dh);
+    // the whole puppet, head to rod, fitted inside the card and standing on its bottom edge
+    const pad = dh * 0.06;
+    const k = Math.min((gw - 2 * pad) / img.naturalWidth, (dh - 2 * pad) / img.naturalHeight);
+    const w = img.naturalWidth * k;
+    const h = img.naturalHeight * k;
+    ctx.drawImage(img, x + (gw - w) / 2, y + dh - pad - h, w, h);
     ctx.restore();
     ctx.strokeStyle = 'rgba(122,79,40,0.6)';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.roundRect(x, y, gw, gh - 110, 18);
+    ctx.roundRect(x, y, gw, dh, 18);
     ctx.stroke();
     ctx.fillStyle = INK;
-    ctx.font = `italic 700 40px ${f.display}`;
-    ctx.fillText(c.name, x + gw / 2, y + gh - 58);
+    ctx.font = `italic 700 ${solo ? 48 : 40}px ${f.display}`;
+    ctx.fillText(c.name, x + gw / 2, y + dh + 50);
     ctx.fillStyle = SEPIA;
-    ctx.font = `28px ${f.display}`;
-    ctx.fillText(c.role, x + gw / 2, y + gh - 18);
+    ctx.font = `${solo ? 32 : 28}px ${f.display}`;
+    ctx.fillText(c.role, x + gw / 2, y + dh + 88);
   });
 
-  const others = story.supportingCharacters.filter((n) => !['Petruk', 'Gareng', 'Bagong'].includes(n));
+  const pictured = (who: string) => cfg.cast.some((c) => who.includes(c.name) || c.name.includes(who.split(' (')[0]));
+  const others = story.supportingCharacters.filter((who) => !pictured(who));
   if (others.length) {
     ctx.fillStyle = INK;
-    ctx.font = `34px ${f.display}`;
-    const y0 = 380 + 2 * (gh + 40) + 10;
+    ctx.font = `30px ${f.display}`;
+    const y0 = 380 + Math.ceil(n / 2) * (gh + 30) + 10;
     const lines = wrap(ctx, `Juga tampil: ${others.join(', ')}.`, TEX_W - 2 * MARGIN);
-    lines.slice(0, 3).forEach((l, i) => ctx.fillText(l, TEX_W / 2, y0 + i * 50));
+    lines.slice(0, Math.floor((TEX_H - 110 - y0) / 42) + 1).forEach((l, i) => ctx.fillText(l, TEX_W / 2, y0 + i * 42));
   }
 }
 
@@ -434,11 +445,10 @@ function makeMotes(n: number, seed: number): Mote[] {
   const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
   return Array.from({ length: n }, () => ({ x: rnd(), y: rnd(), r: 3 + rnd() * 9, s: 0.01 + rnd() * 0.03, p: rnd() * Math.PI * 2 }));
 }
-const MOTES = VISUALS.map((v, i) => makeMotes(v.mood === 'cosmic' ? 70 : 44, 7 + i * 11));
-const MOOD_LIGHT: Record<Mood, string> = { village: '255,214,140', cosmic: '255,246,215', dawn: '255,200,120', forest: '220,235,160' };
+const MOOD_LIGHT: Record<MagazineMood, string> = { village: '255,214,140', cosmic: '255,246,215', dawn: '255,200,120', forest: '220,235,160' };
 
-function paintVisual(ctx: CanvasRenderingContext2D, idx: number, act: WayangStoryItem['acts'][number], a: Assets, f: Fonts, live: LiveState) {
-  const v = VISUALS[idx];
+function paintVisual(ctx: CanvasRenderingContext2D, L: Layout, idx: number, act: WayangStoryItem['acts'][number], a: Assets, f: Fonts, live: LiveState) {
+  const v = L.cfg.visuals[idx];
   const t = live.t;
   ctx.fillStyle = '#0b0604';
   ctx.fillRect(0, 0, TEX_W, TEX_H);
@@ -465,7 +475,7 @@ function paintVisual(ctx: CanvasRenderingContext2D, idx: number, act: WayangStor
   // Drifting motes
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  for (const m of MOTES[idx]) {
+  for (const m of L.motes[idx]) {
     const y = (((m.y - t * m.s) % 1) + 1) % 1;
     const x = m.x + Math.sin(t * 0.6 + m.p) * 0.015;
     const alpha = 0.25 + 0.35 * Math.sin(t * 1.3 + m.p) ** 2;
@@ -492,7 +502,7 @@ function paintVisual(ctx: CanvasRenderingContext2D, idx: number, act: WayangStor
   }
 
   // Caption plate: at the bottom, or at the top when a pop-up figure stands on the lower page
-  const top = POPUPS.some((p) => p.act === idx && p.captionTop);
+  const top = (L.cfg.popups ?? []).some((p) => p.act === idx && p.captionTop);
   const grad = top ? ctx.createLinearGradient(0, TEX_H * 0.45, 0, 0) : ctx.createLinearGradient(0, TEX_H * 0.55, 0, TEX_H);
   grad.addColorStop(0, 'rgba(8,5,3,0)');
   grad.addColorStop(1, 'rgba(8,5,3,0.94)');
@@ -560,7 +570,8 @@ function paintPitutur(ctx: CanvasRenderingContext2D, story: WayangStoryItem, pag
   ctx.fillText(`— ${pageNo} —`, TEX_W / 2, TEX_H - 84);
 }
 
-function paintMakna(ctx: CanvasRenderingContext2D, story: WayangStoryItem, pageNo: number, f: Fonts) {
+function paintMakna(ctx: CanvasRenderingContext2D, L: Layout, pageNo: number, f: Fonts) {
+  const story = L.story;
   paper(ctx, pageNo, f);
   ctx.textAlign = 'center';
   ctx.fillStyle = RUST;
@@ -568,7 +579,7 @@ function paintMakna(ctx: CanvasRenderingContext2D, story: WayangStoryItem, pageN
   spaced(ctx, 'MAKNA LAKON', TEX_W / 2, 190, 9, 'center');
   ctx.fillStyle = INK;
   ctx.font = `italic 700 74px ${f.display}`;
-  ctx.fillText('Kayangan Sejati', TEX_W / 2, 290);
+  ctx.fillText(L.cfg.maknaTitle, TEX_W / 2, 290);
   divider(ctx, 340);
   const end = bodyText(
     ctx,
@@ -677,7 +688,7 @@ function paintCatatan(ctx: CanvasRenderingContext2D, story: WayangStoryItem, pag
   ctx.fillText('Lakon tamat, gunungan ditancapkan.', TEX_W / 2, end + 222);
 }
 
-function paintBack(ctx: CanvasRenderingContext2D, logo: HTMLImageElement, f: Fonts) {
+function paintBack(ctx: CanvasRenderingContext2D, series: string, logo: HTMLImageElement, f: Fonts) {
   ctx.fillStyle = '#21140b';
   ctx.fillRect(0, 0, TEX_W, TEX_H);
   ctx.save();
@@ -731,30 +742,31 @@ function paintBack(ctx: CanvasRenderingContext2D, logo: HTMLImageElement, f: Fon
   ctx.fillText('Pustaka Kisah • Sastra Pedalangan', cx, 1130);
   ctx.fillStyle = 'rgba(217,199,163,0.6)';
   ctx.font = `600 24px ${f.sans}`;
-  spaced(ctx, 'SERI KISAH PUNAKAWAN', cx, TEX_H - 130, 7, 'center');
+  spaced(ctx, series, cx, TEX_H - 130, 7, 'center');
 }
 
 // ── Side registry ───────────────────────────────────────────────────────────
 type SideDef = { animated: boolean; visual?: number; paint: (ctx: CanvasRenderingContext2D, live: LiveState) => void; sr: string };
 
-function buildSides(story: WayangStoryItem, a: Assets, f: Fonts): SideDef[] {
+function buildSides(L: Layout, a: Assets, f: Fonts): SideDef[] {
+  const story = L.story;
   const acts = story.acts;
   const actPages: SideDef[] = acts.flatMap((act, i) => [
-    { animated: true, visual: i, paint: (c, l) => paintVisual(c, i, act, a, f, l), sr: `Ilustrasi ${act.actTitle}` },
+    { animated: true, visual: i, paint: (c, l) => paintVisual(c, L, i, act, a, f, l), sr: `Ilustrasi ${act.actTitle}` },
     { animated: false, paint: (c) => paintActText(c, act, 4 + 2 * i, f), sr: `${act.actTitle}. ${act.sceneSetting ?? ''}. ${act.content}` },
   ]);
   const after = 3 + 2 * acts.length; // page number of the pitutur page
   const refs = (story.references ?? []).map((r, i) => `${i + 1}. ${r.label}: ${r.detail} (${r.url})`).join(' ');
   return [
-    { animated: false, paint: (c) => paintCover(c, story, a, f), sr: `${story.title}. ${story.tagline}` },
+    { animated: false, paint: (c) => paintCover(c, L, a, f), sr: `${story.title}. ${story.tagline}` },
     { animated: false, paint: (c) => paintPurwaka(c, story, f), sr: `${story.sulukOpening}. ${story.synopsis}` },
-    { animated: false, paint: (c) => paintCast(c, story, a, f), sr: `Para pelaku: ${CAST.map((c) => `${c.name}, ${c.role}`).join('; ')}. Juga tampil: ${story.supportingCharacters.join(', ')}.` },
+    { animated: false, paint: (c) => paintCast(c, L, a, f), sr: `Para pelaku: ${L.cfg.cast.map((c) => `${c.name}, ${c.role}`).join('; ')}. Juga tampil: ${story.supportingCharacters.join(', ')}.` },
     ...actPages,
     { animated: false, paint: (c) => paintPitutur(c, story, after, f), sr: `${story.pituturLuhur.javaneseQuote} — ${story.pituturLuhur.translation}` },
-    { animated: false, paint: (c) => paintMakna(c, story, after + 1, f), sr: `${story.culturalSignificance ?? ''} ${story.pituturLuhur.moralLesson}` },
+    { animated: false, paint: (c) => paintMakna(c, L, after + 1, f), sr: `${story.culturalSignificance ?? ''} ${story.pituturLuhur.moralLesson}` },
     { animated: false, paint: (c) => paintSumber(c, story, after + 2, f), sr: `Sumber: ${refs}` },
     { animated: false, paint: (c) => paintCatatan(c, story, after + 3, f), sr: story.versionNote ?? '' },
-    { animated: false, paint: (c) => paintBack(c, a.logo, f), sr: 'Sampul belakang dengan logo gunungan Wayang Jawi.' },
+    { animated: false, paint: (c) => paintBack(c, L.series, a.logo, f), sr: 'Sampul belakang dengan logo gunungan Wayang Jawi.' },
   ];
 }
 
@@ -769,14 +781,13 @@ function gutter(ctx: CanvasRenderingContext2D, side: number) {
   ctx.fillRect(atLeft ? 0 : TEX_W - 90, 0, 90, TEX_H);
 }
 
-const SUMBER_SIDE = 3 + 2 * ACTS + 2; // cover, purwaka, cast, acts…, pitutur, makna → sumber
-const linkAt = (side: number, u: number, v: number) =>
-  side === SUMBER_SIDE
+const linkAt = (L: Layout, side: number, u: number, v: number) =>
+  side === L.sumberSide
     ? sourceLinks.find((r) => u * TEX_W >= r.x && u * TEX_W <= r.x + r.w && v * TEX_H >= r.y && v * TEX_H <= r.y + r.h)
     : undefined;
 
 const spreadOfSide = (s: number) => Math.floor((s + 1) / 2);
-const sidesOfSpread = (k: number) => [k > 0 ? 2 * k - 1 : -1, k < SHEETS ? 2 * k : -1];
+const sidesOfSpread = (L: Layout, k: number) => [k > 0 ? 2 * k - 1 : -1, k < L.sheets ? 2 * k : -1];
 
 function loadImage(src: string) {
   return new Promise<HTMLImageElement>((res, rej) => {
@@ -793,8 +804,10 @@ const easeInOut = (x: number) => 0.5 - 0.5 * Math.cos(Math.PI * x);
 const easeOutBack = (x: number) => 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2;
 
 // ── Component ───────────────────────────────────────────────────────────────
-export default function SemarMagazine() {
-  const story = STORY;
+export default function StoryMagazine({ slug }: { slug: string }) {
+  const story = getStoryBySlug(slug)!;
+  const cfg = getMagazine(slug)!;
+  const L = useMemo(() => buildLayout(story, cfg), [story, cfg]);
   const mountRef = useRef<HTMLDivElement>(null);
   const [spread, setSpread] = useState(0);
   const [focus, setFocus] = useState<'left' | 'right'>('right');
@@ -829,11 +842,11 @@ export default function SemarMagazine() {
           document.fonts.load(`600 28px ${fonts.sans}`),
         ]).catch(() => undefined);
         const [cover, visuals, cast, logo, popups] = await Promise.all([
-          loadImage(story.coverImage),
-          Promise.all(VISUALS.map((v) => loadImage(v.image))),
-          Promise.all(CAST.map((c) => loadImage(c.image))),
+          loadImage(L.story.coverImage),
+          Promise.all(L.cfg.visuals.map((v) => loadImage(v.image))),
+          Promise.all(L.cfg.cast.map((c) => loadImage(c.image))),
           loadImage('/images/wayang-gunungan-logo.webp'),
-          Promise.all(POPUPS.map((p) => loadImage(p.src))),
+          Promise.all((L.cfg.popups ?? []).map((p) => loadImage(p.src))),
         ]);
         assets = { cover, visuals, cast, logo, popups };
       } catch {
@@ -897,7 +910,7 @@ export default function SemarMagazine() {
       book.add(shadow);
 
       // Sides (canvases + textures, created lazily)
-      const sides = buildSides(story, assets, fonts);
+      const sides = buildSides(L, assets, fonts);
       const sideTex: (THREE.CanvasTexture | null)[] = Array(sides.length).fill(null);
       const sideCtx: (CanvasRenderingContext2D | null)[] = Array(sides.length).fill(null);
       const sideVideo: (HTMLVideoElement | null)[] = Array(sides.length).fill(null);
@@ -943,7 +956,7 @@ export default function SemarMagazine() {
       // Sheets
       type Sheet = { front: THREE.Mesh; back: THREE.Mesh; geo: THREE.BufferGeometry; p: number; from: number; to: number; start: number; dir: 1 | -1; hover: number; drawn: number };
       const sheets: Sheet[] = [];
-      for (let i = 0; i < SHEETS; i++) {
+      for (let i = 0; i < L.sheets; i++) {
         const geo = new THREE.PlaneGeometry(PW, PH, SEGMENTS, ROWS);
         geo.translate(PW / 2, 0, 0);
         const mat = (side: THREE.Side) =>
@@ -974,7 +987,7 @@ export default function SemarMagazine() {
           new THREE.PlaneGeometry(PW, PH),
           new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, depthWrite: false }),
         );
-        m.position.set(atRight ? PW / 2 : -PW / 2, 0, (SHEETS + 1) * 0.004 + 0.001);
+        m.position.set(atRight ? PW / 2 : -PW / 2, 0, (L.sheets + 1) * 0.004 + 0.001);
         book.add(m);
         return m;
       };
@@ -982,7 +995,7 @@ export default function SemarMagazine() {
       const shadowL = flipShadow(false);
 
       // Pop-up figures. Each stands on an act's illustration page (a back side, so a left page).
-      const popups = POPUPS.map((cfg, n) => {
+      const popups = (L.cfg.popups ?? []).map((cfg, n) => {
         const side = 3 + 2 * cfg.act;
         const sheet = Math.floor(side / 2);
         const tex = new THREE.Texture(assets.popups[n]);
@@ -1079,7 +1092,8 @@ export default function SemarMagazine() {
 
       const getVideo = (s: number) => {
         const vIdx = sides[s].visual;
-        if (vIdx === undefined || sideVideoFailed[s]) return null;
+        const src = vIdx === undefined ? undefined : L.cfg.visuals[vIdx].video;
+        if (!src || sideVideoFailed[s]) return null;
         if (!sideVideo[s]) {
           const v = document.createElement('video');
           v.muted = true;
@@ -1090,7 +1104,7 @@ export default function SemarMagazine() {
             sideVideoFailed[s] = true;
             sideVideo[s] = null;
           });
-          v.src = VISUALS[vIdx].video;
+          v.src = src;
           sideVideo[s] = v;
         }
         return sideVideo[s];
@@ -1106,7 +1120,7 @@ export default function SemarMagazine() {
         const pos = sh.geo.attributes.position as THREE.BufferAttribute;
         const cols = SEGMENTS + 1;
         const ds = PW / SEGMENTS;
-        const zRight = (SHEETS - i) * 0.004;
+        const zRight = (L.sheets - i) * 0.004;
         const zLeft = (i + 1) * 0.004;
         const zBase = zRight + (zLeft - zRight) * p;
         const lift = Math.sin(Math.PI * p);
@@ -1139,11 +1153,11 @@ export default function SemarMagazine() {
       let focusSide: 'left' | 'right' = 'right';
       let isMobile = false;
       const setK = (nk: number) => {
-        const target = Math.max(0, Math.min(SPREADS - 1, nk));
+        const target = Math.max(0, Math.min(L.spreads - 1, nk));
         if (target === k) return;
         const now = performance.now();
         // order sheets in the direction of travel so a multi-page jump fans out
-        const order = target > k ? sheets.map((_, i) => i) : sheets.map((_, i) => SHEETS - 1 - i);
+        const order = target > k ? sheets.map((_, i) => i) : sheets.map((_, i) => L.sheets - 1 - i);
         let n = 0;
         for (const i of order) {
           const sh = sheets[i];
@@ -1159,21 +1173,21 @@ export default function SemarMagazine() {
         k = target;
         ensureTextures(k);
         setSpread(k);
-        const [l, r] = sidesOfSpread(k);
+        const [l, r] = sidesOfSpread(L, k);
         setSrText([l, r].filter((s) => s >= 0).map((s) => sides[s].sr).join(' '));
       };
       const step = (dir: 1 | -1) => {
         if (isMobile) {
           // read one page at a time: left page, then right page, then flip
-          const [l, r] = sidesOfSpread(k);
+          const [l, r] = sidesOfSpread(L, k);
           if (dir === 1) {
             if (focusSide === 'left' && r >= 0) return setFocusBoth('right');
             setK(k + 1);
-            setFocusBoth(sidesOfSpread(k)[0] >= 0 ? 'left' : 'right');
+            setFocusBoth(sidesOfSpread(L, k)[0] >= 0 ? 'left' : 'right');
           } else {
             if (focusSide === 'right' && l >= 0) return setFocusBoth('left');
             setK(k - 1);
-            setFocusBoth(sidesOfSpread(k)[1] >= 0 ? 'right' : 'left');
+            setFocusBoth(sidesOfSpread(L, k)[1] >= 0 ? 'right' : 'left');
           }
         } else setK(k + dir);
       };
@@ -1248,7 +1262,7 @@ export default function SemarMagazine() {
         hoverSide = h?.side ?? -1;
         hoverHalf = h?.half ?? null;
         live.pointer = h ? { u: h.u, v: h.v } : null;
-        const overLink = h && !isMobile ? linkAt(h.side, h.u, h.v) : undefined;
+        const overLink = h && !isMobile ? linkAt(L, h.side, h.u, h.v) : undefined;
         canvas.style.cursor = h ? 'pointer' : 'grab';
         canvas.title = overLink ? `Buka sumber: ${overLink.href}` : '';
       };
@@ -1273,7 +1287,7 @@ export default function SemarMagazine() {
         const h = pick(e);
         if (!h) return;
         // only a page lying open (not mid-flip) can be clicked through to a source
-        const link = sheets.every((sh) => sh.p === sh.to) ? linkAt(h.side, h.u, h.v) : undefined;
+        const link = sheets.every((sh) => sh.p === sh.to) ? linkAt(L, h.side, h.u, h.v) : undefined;
         if (link) {
           window.open(link.href, '_blank', 'noopener,noreferrer');
           return;
@@ -1342,7 +1356,7 @@ export default function SemarMagazine() {
             !isMobile && !drag && sh.p === sh.to && hoverHalf
               ? hoverHalf === 'right' && i === k && sh.to === 0
                 ? 0.035
-                : hoverHalf === 'left' && i === k - 1 && sh.to === 1 && !POPUP_SHEETS.has(i) // a lifted page would cut through its relief figure
+                : hoverHalf === 'left' && i === k - 1 && sh.to === 1 && !L.popupSheets.has(i) // a lifted page would cut through its relief figure
                   ? -0.035
                   : 0
               : 0;
@@ -1406,7 +1420,7 @@ export default function SemarMagazine() {
             : PW / 2
           : k === 0
             ? PW / 2
-            : k === SPREADS - 1
+            : k === L.spreads - 1
               ? -PW / 2
               : 0;
         camX += (targetX - camX) * (1 - Math.exp(-dt * 5));
@@ -1459,10 +1473,10 @@ export default function SemarMagazine() {
       navRef.current = null;
       cleanups.forEach((c) => c());
     };
-  }, [story]);
+  }, [L]);
 
   const atStart = spread === 0 && (!mobile || focus === 'right');
-  const atEnd = spread === SPREADS - 1;
+  const atEnd = spread === L.spreads - 1;
 
   return (
     <section className="relative h-[100svh] w-full overflow-hidden bg-[#070403] text-[#f4e7cd] select-none">
@@ -1498,7 +1512,7 @@ export default function SemarMagazine() {
       <p className="sr-only" aria-live="polite">
         {srText}
       </p>
-      {spread === spreadOfSide(SUMBER_SIDE) && (
+      {spread === spreadOfSide(L.sumberSide) && (
         <nav aria-label="Sumber kisah" className="sr-only focus-within:not-sr-only focus-within:absolute focus-within:left-4 focus-within:top-40 focus-within:z-20 focus-within:rounded-xl focus-within:bg-black/90 focus-within:p-4">
           <ol className="space-y-2">
             {(story.references ?? []).map((r) => (
@@ -1525,9 +1539,9 @@ export default function SemarMagazine() {
               <ChevronLeft size={22} />
             </button>
             <div className="min-w-[200px] sm:min-w-[260px] text-center">
-              <p className="text-base sm:text-lg font-[family-name:var(--font-playfair)] italic text-[#f4e7cd]">{SPREAD_LABELS[spread]}</p>
+              <p className="text-base sm:text-lg font-[family-name:var(--font-playfair)] italic text-[#f4e7cd]">{L.labels[spread]}</p>
               <div className="mt-1.5 flex justify-center gap-1.5" aria-hidden="true">
-                {SPREAD_LABELS.map((_, i) => (
+                {L.labels.map((_, i) => (
                   <span key={i} className={`h-1.5 rounded-full transition-all ${i === spread ? 'w-6 bg-[#dedf42]' : 'w-1.5 bg-[#f4e7cd]/30'}`} />
                 ))}
               </div>
@@ -1545,6 +1559,14 @@ export default function SemarMagazine() {
           <p className="text-sm text-[#cdb894]/80">
             {mobile ? 'Ketuk sisi kanan atau geser untuk membalik' : 'Klik halaman untuk membalik • seret untuk memutar buku • ← →'}
           </p>
+          {cfg.extraLink && spread === L.spreads - 1 && (
+            <Link
+              href={cfg.extraLink.href}
+              className="mt-1 rounded-full bg-[#dedf42] px-5 py-2.5 text-sm font-semibold text-black transition hover:brightness-110"
+            >
+              {cfg.extraLink.label} →
+            </Link>
+          )}
         </div>
       )}
     </section>

@@ -74,61 +74,99 @@ export const WAYANG_STORIES: WayangStoryItem[] = [
     category: 'mahabharata',
     categoryLabel: 'Mahabharata',
     mainCharacter: 'Sang Bima (Werkudara)',
-    characterRole: 'Satria Pandawa • Penegak Keadilan Jodhipati',
-    supportingCharacters: ['Dewa Ruci', 'Resi Durna', 'Naga Nemburnawa', 'Batara Bayu'],
-    castProfiles: [
-      { name: 'Sang Bima', role: 'Pencari Hakikat Sejati', description: 'Ksatria bertubuh perkasa berhati lurus pantang ingkar janji dan penjelajah samudra batin.' },
-      { name: 'Dewa Ruci', role: 'Sukma Sejati Keabadian', description: 'Wujud rohani kemurnian diri yang bersemayam dalam keheningan sanubari manusia.' },
-      { name: 'Resi Durna', role: 'Guru Padepokan Sokalima', description: 'Guru yang menguji muridnya dengan tugas berbahaya di luar batas akal manusia.' },
+    characterRole: 'Satria Pandawa • Pencari Sangkan Paraning Dumadi',
+    supportingCharacters: [
+      'Resi Durna',
+      'Prabu Duryudana',
+      'Patih Sengkuni',
+      'Adipati Karna',
+      'Prabu Kresna',
+      'Arjuna',
+      'Dewi Kunti',
+      'Begawan Abiyasa',
+      'Batara Indra',
+      'Batara Bayu',
+      'Naga Nemburnawa',
+      'Dewa Ruci',
     ],
-    readingTime: '7 Menit Baca',
-    tagline: 'Kembara Batin Werkudara Menyelami Samudra Kesunyian',
+    castProfiles: [
+      { name: 'Sang Bima', role: 'Werkudara, Pencari Air Hidup', description: 'Satria Pandawa yang patuh pada gurunya hingga rela terjun ke samudra.' },
+      { name: 'Dewa Ruci', role: 'Guru Sejati', description: 'Sosok kerdil serupa Bima yang mengajarkan bahwa air hidup ada di dalam diri manusia.' },
+      { name: 'Resi Durna', role: 'Guru dari Sokalima', description: 'Atas siasat Korawa memberi Bima tugas yang mustahil, lalu bersumpah menyusulnya ke laut.' },
+      { name: 'Prabu Kresna', role: 'Raja Dwarawati', description: 'Penasihat Pandawa yang menuntun Arjuna menghadapi tipu daya Durna.' },
+    ],
+    readingTime: '9 Menit Baca',
+    tagline: 'Perjalanan Werkudara Mencari Air Hidup hingga Bertemu Diri Sejatinya',
     synopsis:
-      'Perjalanan spiritual Bima mencari Air Kehidupan (Tirta Pawitra) atas titah gurunya, yang membawanya menaklukkan naga samudra hingga meraih pencerahan sejati di dalam diri Sang Dewa Ruci.',
+      'Atas siasat para Korawa, Resi Durna menyuruh Werkudara mencari Kayu Gung Susuhing Angin dan Tirta Pawitra. Setelah ditipu di gunung dan ditentang keluarganya, Werkudara terjun ke samudra, mengalahkan naga Nemburnawa, dan bertemu Dewa Ruci yang mengajarkan bahwa air hidup ada di dalam diri manusia sendiri.',
     coverImage: '/images/stories/dewa-ruci.webp',
-    sulukOpening:
-      'Suluk • "Samudra sunyi tanpa tepi, manunggal sukma ing jroning raga, manggih pepadhang ing guwa garbaning Batara Kencana."',
+    sulukOpening: 'Pitutur Jawa • "Ngudi sangkan paraning dumadi." — mencari asal dan tujuan segala yang ada.',
     culturalSignificance:
-      'Kisah Dewa Ruci adalah puncak sastra suluk kebatinan Jawa (Tasawuf Nusantara) yang menggambarkan tingkatan laku spiritual manusia: Syariat, Tarekat, Hakikat, dan Makrifat melalui simbolisme pengembaraan Bima.',
+      'Kisah Dewa Ruci tidak terdapat dalam Mahabharata India. Ia gubahan Jawa yang sumber utamanya karya Yasadipura I dari Surakarta. Lakon ini dibaca sebagai perlambang pencarian jati diri dan Tuhan: "Siapa yang mengenal dirinya, maka ia akan mengenal Tuhannya."',
     acts: [
       {
         actNumber: 1,
-        actTitle: 'Babak I: Pathet Nem — Titah Resi Durna & Ujian Gunung Candramuka',
-        sceneSetting: 'Balairung Astina & Hutan Rimba Tikbrasara',
-        content: `Atas bisikan licik Sengkuni dan para Kurawa yang berniat menyingkirkan Pandawa, Resi Durna memberikan tugas yang mustahil kepada muridnya yang paling berhati lurus, Raden Werkudara. Durna menitahkan Bima untuk mencari Tirta Perwitasari (Air Suci Urip) yang konon tersembunyi di dalam gua angker Gunung Candramuka.
+        actTitle: 'Adegan I: Pathet Nem — Siasat di Balairung Astina',
+        sceneSetting: 'Jejer Negeri Astina • Pasewakan Prabu Duryudana',
+        content: `Di Astina, Prabu Duryudana dihadap Resi Durna, Patih Sengkuni, Adipati Karna, dan Kartamarma. Mereka ingin melemahkan kekuatan Pandawa. Durna lalu memberi tugas kepada muridnya, Werkudara, untuk mencari sangkan paraning dumadi: Kayu Gung Susuhing Angin dan Tirta Pawitra, air kehidupan.
 
-Bagi seorang satria berjiwa suci seperti Werkudara, perintah guru adalah amanah suci yang pantang disangkal dengan keraguan pikiran. Tanpa mendengarkan kekhawatiran saudara-saudaranya di Amarta, Bima melangkah tegap menerobos Hutan Tikbrasara.
-
-Di lereng gunung yang terjal, dua raksasa penunggu rimba—Rukmuka dan Rukmakala—menyerang Bima dengan gada raksasa. Pertempuran sengit terjadi di sela tebing batu. Dengan keteguhan hati dan sabetan Kuku Pancanaka, Bima menumpas kedua raksasa tersebut. Tiba-tiba jasad raksasa itu sirna dan berubah menjadi Batara Indra dan Batara Bayu yang memberinya petunjuk: bahwa tirta suci sesungguhnya berada di dasar Samudra Minangkalbu.`,
+Werkudara diminta pergi ke Gunung Reksamuka di hutan Tikbrasara. Karna tidak setuju dengan siasat itu dan meninggalkan balairung, sementara Duryudana memerintahkan Sengkuni agar para Korawa membuntuti Werkudara.`,
       },
       {
         actNumber: 2,
-        actTitle: 'Babak II: Pathet Sanga — Pertarungan Naga Nemburnawa di Laut Kidul',
-        sceneSetting: 'Bibir Pantai Laut Selatan • Gelombang Dahsyat Tanpa Tepi',
-        content: `Setibanya di pesisir Laut Kidul, deburan ombak bergulung setinggi bukit dengan pusaran air hitam yang mengerikan. Bima memandang luasnya samudra tanpa secuil pun rasa gentar menyusup di dadanya.
+        actTitle: 'Adegan II: Pathet Nem — Ujian di Gunung Reksamuka',
+        sceneSetting: 'Gunung Reksamuka • Padepokan Sokalima',
+        content: `Di Gunung Reksamuka, Werkudara diserang dua raksasa. Ia membunuh keduanya, dan mereka menjelma menjadi Batara Indra dan Batara Bayu. Kedua dewa memberinya sebuah cincin dan berkata bahwa ia telah ditipu: Kayu Gung Susuhing Angin dan Tirta Pawitra tidak ada di hutan itu.
 
-Ia melompat dan menceburkan diri ke dalam samudra raya yang gelap gulita. Di kedalaman air yang dingin mencekam, seekor naga raksasa ganas bernama Nemburnawa melilit tubuh Bima dengan kekuatan belitan yang sanggup meremukkan karang baja. Nafas Bima kian sesak di dasar laut.
-
-Dalam detik-detik puncak antara hidup dan mati, Werkudara mematikan segala indra lahiriahnya, memusatkan heninging cipta hanya kepada Sang Hyang Tunggal. Dengan kesadaran jiwa yang bulat, Bima menghunjamkan Kuku Pancanaka tepat ke leher sang naga samudra. Seketika darah naga memancar, melarutkan kegelapan lautan menjadi air yang tenang, jernih, dan berkilauan keemasan.`,
+Werkudara kembali ke Sokalima dan menanyakannya kepada Durna. Sang guru menjawab bahwa air suci itu berada di Samudra Minangkalbu, di laut selatan. Tanpa ragu, Werkudara pun berangkat.`,
       },
       {
         actNumber: 3,
-        actTitle: 'Babak III: Pathet Manyura — Menyatu dalam Guwa Garba Sukma Sejati',
-        sceneSetting: 'Dasar Samudra Hening • Dimensi Alam Keabadian Suci',
-        content: `Di tengah keheningan dasar laut yang bercahaya lembut, tampaklah sesosok dewa kerdil berparas persis seperti Werkudara namun memancarkan aura kesucian yang menenteramkan: itulah Sang Dewa Ruci, wujud sukma sejati dari diri Bima sendiri.
+        actTitle: 'Adegan III: Pathet Sanga — Tangis Dewi Kunti',
+        sceneSetting: 'Pertapan Saptaarga • Negeri Amarta',
+        content: `Di Saptaarga, Arjuna menghadap Begawan Abiyasa dan menanyakan tipu daya Durna. Abiyasa berpesan bahwa Prabu Kresna-lah yang akan menanganinya. Dalam perjalanan, Arjuna menumpas pasukan raksasa yang menghadangnya.
 
-Sang Dewa Ruci tersenyum arif dan memerintahkan Bima untuk masuk ke dalam rongga telinga kirinya. Bima sempat tertegun heran, bagaimana mungkin tubuhnya yang sebesar gunung anakan sanggup masuk ke dalam telinga sosok dewa sekecil telapak tangan? Namun dengan kepatuhan batin yang tulus, Bima melangkah masuk.
+Di Amarta, Dewi Kunti, Puntadewa, Nakula, dan Sadewa berusaha menahan Werkudara yang hendak ke samudra. Werkudara melepaskan diri, dan Kunti jatuh pingsan. Prabu Kresna datang menyadarkan Kunti, lalu meminta Arjuna mengikutinya.`,
+      },
+      {
+        actNumber: 4,
+        actTitle: 'Adegan IV: Pathet Sanga — Sumpah Durna di Sokalima',
+        sceneSetting: 'Padepokan Sokalima',
+        content: `Atas petunjuk Kresna, Arjuna menghadap Durna dan berkata bahwa ia lebih baik mati daripada hidup tanpa Werkudara. Mendengar itu, Durna tersinggung.
 
-Secara ajaib, di dalam ruang kecil itu Bima justru menyaksikan jagat raya yang mahaluas tanpa batas: hamparan bintang gemerlap, perputaran surya, dan rahasia empat warna nafsu manusia—hitam (amarah/kebumian), merah (angkara/hawa nafsu), kuning (kemewahan/duniawi), dan putih (kesucian hati nurani). Bima mencapai pencerahan kasampurnan jati (Manunggaling Kawula Gusti).`,
+Sang guru pun bersumpah: bila hingga tengah hari Werkudara tidak muncul kembali dari samudra, ia sendiri akan menyusulnya terjun ke laut.`,
+      },
+      {
+        actNumber: 5,
+        actTitle: 'Adegan V: Pathet Manyura — Bertemu Dewa Ruci',
+        sceneSetting: 'Samudra Minangkalbu',
+        content: `Di tepi samudra, para saudara Bayu mencoba mencegahnya, tetapi Werkudara tetap masuk ke laut. Seekor naga, Nemburnawa, membelitnya, dan Werkudara membunuhnya dengan kuku Pancanaka.
+
+Di tengah samudra ia bertemu Dewa Ruci, sosok kerdil serupa dirinya sebesar telapak tangan. Werkudara diminta masuk melalui telinga kirinya, dan di dalamnya terbentang dunia yang luas. Dewa Ruci mengajarkan bahwa air hidup ada di dalam diri manusia sendiri, lalu menunjukkan empat warna: hitam (amarah), merah (nafsu), kuning (keinginan merusak), dan putih (ketenangan sejati). Werkudara pun manunggal dengan diri sejatinya.`,
+      },
+      {
+        actNumber: 6,
+        actTitle: 'Adegan VI: Pathet Manyura — Durna Terjun ke Samudra',
+        sceneSetting: 'Gebyogan Minangkalbu • Negeri Astina',
+        content: `Mengira Werkudara telah tewas, Durna menepati sumpahnya dan terjun ke samudra. Werkudara muncul dari dalam laut, menggendong gurunya ke tepi, dan mereka disambut Arjuna dan Kresna.
+
+Mereka lalu pergi ke istana Astina. Di sana para Korawa menuntut agar Durna dikembalikan kepada mereka, dan Werkudara pun bertarung melawan mereka.`,
       },
     ],
     pituturLuhur: {
       javaneseQuote: 'Ngelmu iku kalakone kanthi laku, lekase lawan kas, tegese kas nyantosani.',
       translation:
-        'Ilmu kebajikan sejati hanya dapat diraih melalui penghayatan laku batin yang sungguh-sungguh, dimulai dari kehendak yang teguh dan membentengi jiwa.',
+        'Ilmu sejati hanya dapat diraih dengan menjalaninya, dimulai dengan kesungguhan, dan kesungguhan itulah yang meneguhkan.',
       moralLesson:
-        'Ketaatan, kejujuran mutlak, dan keberanian membersihkan hati dari hawa nafsu akan mengantarkan manusia menemukan hakikat jati diri serta kedamaian hakiki.',
+        'Kebenaran sejati tidak ditemukan jauh di luar sana, melainkan di dalam diri sendiri, oleh mereka yang berani menempuh laku dengan sungguh-sungguh.',
     },
+    versionNote:
+      'Alur mengikuti susunan sepuluh adegan lakon Dewa Ruci dalam Digital Wayang Encyclopedia (Pathet Nem, Sanga, Manyura). Ringkasan lain berdasarkan Serat Dewaruci menyebut gua Candramuka, dua raksasa Rukmuka dan Rukmakala, serta Aji Jalasegara pemberian Batara Bayu. Kalimat narasi dalam buku ini adalah penceritaan ulang Wayang Jawi berdasarkan sumber-sumber tersebut, bukan transkrip pementasan.',
+    references: [
+      { label: 'Digital Wayang Encyclopedia', detail: 'Lakon "Dewa Ruci": susunan 10 adegan dan daftar tokoh.', url: 'villaorlado.github.io/wayangnetworks', href: 'https://villaorlado.github.io/wayangnetworks/html/lakonPages/Dewa_Ruci.html' },
+      { label: 'Wikipedia bahasa Indonesia', detail: '"Dewa Ruci": sumber Yasadipura I dan makna empat warna.', url: 'id.wikipedia.org/wiki/Dewa_Ruci', href: 'https://id.wikipedia.org/wiki/Dewa_Ruci' },
+      { label: 'Wikipedia bahasa Indonesia', detail: '"Drona": peran Durna dalam kisah Bima Suci.', url: 'id.wikipedia.org/wiki/Drona', href: 'https://id.wikipedia.org/wiki/Durna' },
+    ],
     featured: true,
   },
 
@@ -245,63 +283,87 @@ Seluruh kawula Karangkadempel bersuka cita menyambut kembalinya Sri dan Sadana. 
     id: 'arjuna-wiwaha',
     slug: 'arjuna-wiwaha',
     tokohSlug: 'sang-arjuna',
-    title: 'Lakon Arjuna Wiwaha (Begawan Ciptaning)',
+    title: 'Lakon Arjuna Wiwaha',
     javaneseTitle: 'ꦭꦏꦺꦴꦤ꧀ꦲꦂꦗꦸꦤꦮꦶꦮꦲ',
     category: 'mahabharata',
     categoryLabel: 'Mahabharata',
     mainCharacter: 'Sang Arjuna (Permadi)',
     characterRole: 'Satria Pandawa • Penengah Pandawa',
-    supportingCharacters: ['Dewi Supraba', 'Prabu Niwatakawaca', 'Batara Guru'],
+    supportingCharacters: ['Batara Indra', 'Batara Siwa', 'Dewi Supraba', 'Dewi Tilotama', 'Prabu Niwatakawaca', 'Mukasura', 'Matali'],
     castProfiles: [
-      { name: 'Sang Arjuna', role: 'Begawan Ciptaning', description: 'Ksatria berbusur Gandiwa yang mampu menaklukkan segala godaan hawa nafsu.' },
-      { name: 'Prabu Niwatakawaca', role: 'Raja Raksasa Manimantaka', description: 'Raja angkara yang ingin menguasai kahyangan dan meminang paksa bidadari.' },
+      { name: 'Sang Arjuna', role: 'Satria yang Bertapa', description: 'Bertapa di Indrakila demi kewajibannya sebagai ksatria, bukan untuk dirinya sendiri.' },
+      { name: 'Dewi Supraba', role: 'Bidadari Kahyangan', description: 'Bidadari yang menyingkap rahasia kesaktian Niwatakawaca.' },
+      { name: 'Prabu Niwatakawaca', role: 'Raja Raksasa', description: 'Mengancam kahyangan dan hanya dapat dikalahkan oleh manusia.' },
+      { name: 'Batara Siwa', role: 'Menyamar sebagai Pemburu', description: 'Menguji Arjuna lalu menganugerahkan panah Pasupati.' },
     ],
-    readingTime: '6 Menit Baca',
-    tagline: 'Keteguhan Batin Sang Pemanah Ulung Menghadapi Godaan Duniawi',
+    readingTime: '8 Menit Baca',
+    tagline: 'Tapa Arjuna di Indrakila, Panah Pasupati, dan Runtuhnya Niwatakawaca',
     synopsis:
-      'Kisah tapa brata Arjuna di Gunung Indrakila dengan gelar Begawan Ciptaning, menghadapi godaan tujuh bidadari hingga diutus dewa menumpas raja raksasa Niwatakawaca.',
-    coverImage: '/images/stories/wahyu-makutharama.webp',
-    sulukOpening:
-      'Suluk • "Heninging cipta ing pucuking arga, manah Pasopati nyamber angkara, jayaning satria Madukara."',
+      'Arjuna bertapa di Gunung Indrakila dan lolos dari godaan tujuh bidadari. Setelah menerima panah Pasupati dari Batara Siwa, ia diutus para dewa menumpas Prabu Niwatakawaca, raja raksasa yang hanya dapat dikalahkan manusia, berkat siasat Dewi Supraba yang menyingkap rahasia kesaktiannya.',
+    coverImage: '/images/arjuna-wiwaha-babak-1-full.webp',
+    sulukOpening: '',
     culturalSignificance:
-      'Karya agung kakawin era Mpu Kanwa (abad ke-11) yang mengajarkan pentingnya fokus pengendalian diri (tapa) demi mencapai kemenangan lahir dan batin.',
+      'Bersumber dari Kakawin Arjunawiwaha karya Mpu Kanwa, yang digubah sekitar tahun 1030 pada masa Raja Airlangga di Jawa Timur dan diperkirakan berdasar pada Wanaparwa. Kisahnya menekankan keteguhan batin seorang ksatria yang bertapa demi dharma, bukan demi dirinya sendiri.',
     acts: [
       {
         actNumber: 1,
-        actTitle: 'Babak I: Pathet Nem — Godaan Tujuh Bidadari Indrakila',
-        sceneSetting: 'Gua Mintaraga • Puncak Gunung Indrakila',
-        sceneArtwork: '/images/arjuna-wiwaha-babak-1-full.webp',
-        image: '/images/arjuna-wiwaha-babak-1-full.webp',
-        content: `Di dalam keheningan Gua Mintaraga, Raden Arjuna bertapa brata dengan gelar Begawan Ciptaning. Pandangan matanya tertuju pada satu titik kesadaran, mematikan hawa nafsu duniawi demi memperoleh pusaka sakti untuk membela keadilan.
+        actTitle: 'Adegan I: Pathet Nem — Godaan Tujuh Bidadari',
+        sceneSetting: 'Gunung Indrakila • Pertapaan Arjuna',
+        content: `Dalam masa pembuangan bersama saudara-saudaranya, Arjuna bertapa di Gunung Indrakila. Para dewa mengutus tujuh bidadari untuk menggodanya: Supraba, Tilotama, Warsiki, Surendra, Gagarmayang, Tunjungbiru, dan Lenglengmulat.
 
-Para dewa menguji keteguhan batinnya dengan mengirimkan tujuh bidadari tercantik kahyangan yang dipimpin Dewi Supraba dan Dewi Tilottama. Mereka menari, membujuk, dan merayu sang begawan. Namun napas Arjuna tetap teratur dan hening laksana telaga kaca; tiada secuil pun nafsu bergolak di dadanya.`,
+Dengan segala kecantikan dan rayuan, mereka mencoba menggoyahkan tapanya. Namun Arjuna tetap teguh, dan para bidadari kembali ke kahyangan tanpa hasil.`,
       },
       {
         actNumber: 2,
-        actTitle: 'Babak II: Pathet Sanga — Anugerah Panah Sakti Pasopati',
-        sceneSetting: 'Lereng Gunung Indrakila • Pertarungan Babi Hutan Siluman',
-        sceneArtwork: '/images/arjuna-wiwaha-babak-2-full.webp',
-        image: '/images/arjuna-wiwaha-babak-2-full.webp',
-        content: `Batara Guru turun menyamar sebagai pemburu liar (Kiraswara) bersamaan dengan munculnya babi hutan siluman Momongmuka yang mengamuk. Arjuna dan Kiraswara melepaskan anak panah secara bersamaan dan menewaskan babi hutan tersebut.
+        actTitle: 'Adegan II: Pathet Nem — Resi Tua dari Kahyangan',
+        sceneSetting: 'Gunung Indrakila',
+        content: `Batara Indra datang menyamar sebagai seorang resi tua yang bungkuk dan pelupa, lalu mengajak Arjuna berbincang tentang ajaran hidup. Arjuna menjelaskan bahwa ia bertapa bukan untuk dirinya sendiri, melainkan menjalankan kewajibannya sebagai ksatria: membantu Yudistira merebut kembali kerajaannya.
 
-Perselisihan mengenai panah siapa yang pertama menancap berakhir ketika Kiraswara menampakkan wujud aslinya sebagai Sang Hyang Manikmaya. Batara Guru memuji keteguhan jiwa Arjuna dan menganugerahkan panah pusaka sakti: Pasopati.`,
+Puas dengan jawaban itu, Indra menampakkan wujud aslinya dan meramalkan bahwa Batara Siwa akan berkenan kepada Arjuna.`,
       },
       {
         actNumber: 3,
-        actTitle: 'Babak III: Pathet Manyura — Runtuhnya Prabu Niwatakawaca',
-        sceneSetting: 'Kerajaan Manimantaka • Palagan Pemanah Sejati',
-        sceneArtwork: '/images/arjuna-wiwaha-babak-3-full.webp',
-        image: '/images/arjuna-wiwaha-babak-3-full.webp',
-        content: `Arjuna diutus memimpin perang melawan Prabu Niwatakawaca yang hendak menghancurkan Kahyangan Kaindran. Melalui siasat Dewi Supraba yang berhasil memancing raksasa itu tertawa terbahak-bahak hingga membuka lidahnya yang menjadi titik kelemahannya, Arjuna membidikkan Panah Pasopati tepat ke langit-langit mulut sang raksasa.
+        actTitle: 'Adegan III: Pathet Sanga — Babi Hutan dan Sang Pemburu',
+        sceneSetting: 'Hutan Gunung Indrakila',
+        content: `Raja raksasa mengirim Muka, raksasa yang menjelma babi hutan, untuk mengganggu Arjuna. Arjuna memanahnya. Pada saat yang sama, seorang pemburu Kirata juga memanah babi itu, dan kedua anak panah menyatu di tubuhnya.
 
-Kemenangan Arjuna mengantarkannya dinobatkan sebagai raja sementara di kahyangan bergelar Prabu Karitin dan memperisteri Dewi Supraba.`,
+Keduanya bertengkar lalu bertarung, dan Arjuna hampir kalah. Sang pemburu ternyata Batara Siwa yang menyamar. Siwa menampakkan diri, menganugerahkan panah Pasupati kepada Arjuna, lalu menghilang.`,
+      },
+      {
+        actNumber: 4,
+        actTitle: 'Adegan IV: Pathet Sanga — Siasat Dewi Supraba',
+        sceneSetting: 'Kahyangan • Istana Niwatakawaca',
+        content: `Prabu Niwatakawaca, raja raksasa, mengancam kahyangan, dan hanya manusia yang dapat mengalahkannya. Batara Indra mengutus Supraba dan Tilotama untuk meminta bantuan Arjuna, dan Arjuna bersedia.
+
+Dengan aji yang membuatnya tak terlihat, Arjuna menyertai Supraba masuk ke istana. Supraba, yang telah lama didambakan Niwatakawaca, berpura-pura menyerah dan merayunya. Sang raja pun membuka rahasia: kesaktiannya, anugerah Batara Rudra, terletak di ujung lidahnya.`,
+      },
+      {
+        actNumber: 5,
+        actTitle: 'Adegan V: Pathet Manyura — Runtuhnya Niwatakawaca',
+        sceneSetting: 'Lereng Selatan Himalaya',
+        content: `Mendengar rahasia itu, Arjuna merusak gerbang istana dan Supraba melarikan diri bersamanya. Perang besar pun pecah di lereng selatan Himalaya.
+
+Di tengah pertempuran, panah Arjuna menembus mulut Niwatakawaca tepat di ujung lidahnya, dan sang raja raksasa tewas. Para dewa yang gugur dihidupkan kembali dengan tirta amerta.`,
+      },
+      {
+        actNumber: 6,
+        actTitle: 'Adegan VI: Pathet Manyura — Tujuh Hari di Kahyangan',
+        sceneSetting: 'Kahyangan Batara Indra',
+        content: `Sebagai anugerah, Arjuna tinggal tujuh hari di kahyangan, yang sama dengan tujuh bulan di bumi. Ia dinikahkan dengan tujuh bidadari, diantar oleh Menaka: Supraba lebih dahulu, kemudian Tilotama, lalu bidadari lainnya.
+
+Setelah tujuh bulan, Arjuna pamit. Matali mengantarnya pulang dengan kereta kahyangan, diiringi ratapan para bidadari yang ditinggalkannya.`,
       },
     ],
     pituturLuhur: {
-      javaneseQuote: 'Suradira jayaningrat lebur dening pangastuti.',
-      translation: 'Segala kesaktian dan angkara murka akan lebur oleh kelembutan budi pekerti serta ketenangan batin.',
-      moralLesson: 'Ketahanan mengendalikan hawa nafsu dan kesombongan adalah kunci utama meraih kesuksesan sejati.',
+      javaneseQuote: 'Aja kagetan, aja gumunan, aja dumeh.',
+      translation: 'Jangan mudah terkejut, jangan mudah terpesona, dan jangan mentang-mentang.',
+      moralLesson: 'Batin yang teguh dan niat yang lurus membuat godaan seberat apa pun tidak menggoyahkan langkah.',
     },
+    versionNote:
+      'Alur mengikuti Kakawin Arjunawiwaha karya Mpu Kanwa sebagaimana diringkas Wikipedia. Ringkasan itu menyebut Gunung Indrakila sebagai tempat bertapa, sementara bagian pengantarnya menyebut Mahameru. Dalam pedalangan, kisah tapa Arjuna ini dipentaskan dengan sanggit masing-masing dalang. Kalimat narasi dalam buku ini adalah penceritaan ulang Wayang Jawi berdasarkan sumber tersebut, bukan transkrip pementasan.',
+    references: [
+      { label: 'Wikipedia bahasa Indonesia', detail: '"Kakawin Arjunawiwaha": pengarang, masa, dan alur kisah.', url: 'id.wikipedia.org/wiki/Kakawin_Arjunawiwaha', href: 'https://id.wikipedia.org/wiki/Kakawin_Arjunawiwaha' },
+    ],
     featured: false,
   },
 
@@ -310,63 +372,71 @@ Kemenangan Arjuna mengantarkannya dinobatkan sebagai raja sementara di kahyangan
     id: 'gatotkaca-gugur',
     slug: 'gatotkaca-gugur',
     tokohSlug: 'sang-gatotkaca',
-    title: 'Lakon Gatotkaca Gugur (Kusuma Bangsa)',
+    title: 'Lakon Gatotkaca Gugur',
     javaneseTitle: 'ꦭꦏꦺꦴꦤ꧀ꦒꦠꦺꦴꦠ꧀ꦏꦕꦒꦸꦒꦸꦂ',
     category: 'mahabharata',
     categoryLabel: 'Mahabharata',
     mainCharacter: 'Sang Gatotkaca',
-    characterRole: 'Satria Pandawa • Ksatria Pringgandani',
-    supportingCharacters: ['Adipati Karna', 'Raden Arjuna', 'Prabu Kresna'],
+    characterRole: 'Satria Pringgadani • Putra Bima',
+    supportingCharacters: ['Adipati Karna', 'Kalabendana', 'Batara Surya', 'Brajalamadan', 'Brajawikalpa', 'Lembusa', 'Lembusura', 'Lembusana'],
     castProfiles: [
-      { name: 'Sang Gatotkaca', role: 'Satria Dirgantara Perkasa', description: 'Otot kawat balung wesi, pahlawan angkasa pelindung barisan Pandawa.' },
-      { name: 'Adipati Karna', role: 'Pemanah Ulung Kurawa', description: 'Pemilik senjata pamungkas Kunta Wijayadanu yang terpaksa melepaskannya di malam hari.' },
+      { name: 'Sang Gatotkaca', role: 'Satria Pringgadani', description: 'Diutus berperang di malam hari karena Kotang Antrakusuma-nya memancarkan cahaya.' },
+      { name: 'Adipati Karna', role: 'Senapati Korawa', description: 'Pemegang senjata Kontawijaya yang dilepaskan ke arah Gatotkaca.' },
+      { name: 'Kalabendana', role: 'Paman Gatotkaca', description: 'Tewas di tangan Gatotkaca, lalu arwahnya datang menjemput ajal keponakannya.' },
     ],
-    readingTime: '5 Menit Baca',
-    tagline: 'Pengorbanan Suci Kusuma Bangsa Melayang di Langit Malam Kurusetra',
+    readingTime: '6 Menit Baca',
+    tagline: 'Malam Terakhir Satria Pringgadani di Medan Baratayuda',
     synopsis:
-      'Detik-detik kepahlawanan sang satria Pringgandani yang mengorbankan jiwa raganya menghadang panah maut Kunta Wijayadanu demi menyelamatkan pamannya, Arjuna.',
+      'Pada malam hari ke-14 Baratayuda, Gatotkaca diutus menghadapi serangan Korawa. Ia berhadapan dengan Karna dan senjata Kontawijaya, dan ajalnya dijemput arwah Kalabendana, paman yang dulu tewas di tangannya. Jasadnya pun dilemparkan hingga menghancurkan kereta Karna.',
     coverImage: '/images/stories/gatotkaca-gugur.webp',
-    sulukOpening:
-      'Suluk • "Megatruh ing akasa, kumelap praba kencana, satria Pringgandani pasrah jiwa raga kanggo kejayaaning bangsa."',
+    sulukOpening: '',
     culturalSignificance:
-      'Babak paling mengharukan dalam Bharatayuddha yang melambangkan nilai patriotisme tertinggi: kerelaan berkorban demi masa depan tanah air.',
+      'Gugurnya Gatotkaca dalam pedalangan Jawa berbeda dari Mahabharata India. Di India, Gatotkaca tewas oleh senjata Vasavishakti, dan tubuhnya yang membesar menimpa ribuan prajurit Korawa. Versi Jawa menghadirkan arwah Kalabendana sebagai penjemput ajal, sehingga lakon ini juga berbicara tentang buah perbuatan di masa lalu.',
     acts: [
       {
         actNumber: 1,
-        actTitle: 'Babak I: Pathet Nem — Mandat Perang Malam Hari',
-        sceneSetting: 'Tenda Pesanggrahan Pandawa • Padang Kurusetra',
-        sceneArtwork: '/images/gatotkaca-gugur-babak-1-full.webp',
-        image: '/images/gatotkaca-gugur-babak-1-full.webp',
-        content: `Malam ke-14 Bharatayuddha diliputi kegelapan pekat. Kurawa melancarkan serangan malam terlarang yang membantai barisan prajurit Pandawa yang tertidur.
+        actTitle: 'Adegan I: Pathet Nem — Kematian Kalabendana',
+        sceneSetting: 'Sebelum Baratayuda • Kisah Masa Lalu',
+        content: `Sebelum Baratayuda, Gatotkaca melakukan kesalahan yang kelak menentukan nasibnya. Pamannya, Kalabendana, hendak membawa pulang Abimanyu dari pernikahannya dengan Utari.
 
-Prabu Kresna meminta Gatotkaca yang memiliki pandangan batin tajam di malam hari untuk naik ke angkasa. Gatotkaca menerima mandat suci itu dengan ikhlas demi melindungi keselamatan saudara-saudaranya.`,
+Dalam amarah, Gatotkaca memukul kepala Kalabendana, dan sang paman tewas. Peristiwa itu kelak kembali menemuinya di medan perang.`,
       },
       {
         actNumber: 2,
-        actTitle: 'Babak II: Pathet Sanga — Amukan Brajamusti di Puncak Awan',
-        sceneSetting: 'Langit Malam Kurusetra • Petir Menyambar di Angkasa',
-        sceneArtwork: '/images/gatotkaca-gugur-babak-2-full.webp',
-        image: '/images/gatotkaca-gugur-babak-2-full.webp',
-        content: `Melesatlah Gatotkaca mengenakan Rompi Antakusuma. Pukulan ajian Brajamusti dari atas awan memporak-porandakan ribuan prajurit Kurawa. 
+        actTitle: 'Adegan II: Pathet Sanga — Perang di Malam Hari',
+        sceneSetting: 'Medan Baratayuda • Malam Hari ke-14',
+        content: `Pada hari ke-14 Baratayuda, setelah Jayadrata gugur, para Korawa menyerang di malam hari. Pandawa mengutus Gatotkaca, sebab Kotang Antrakusuma yang dikenakannya memancarkan cahaya terang di tengah gelap.
 
-Melihat kekalahan telak pasukannya, Adipati Karna terpaksa menarik senjata pamungkas Kunta Wijayadanu yang disimpan khusus untuk membunuh Arjuna. Kilatan cahaya Kunta melesat membakar langit malam memburu Gatotkaca.`,
+Gatotkaca mengamuk dan menewaskan Lembusa, sekutu Korawa. Namun kedua pamannya, Brajalamadan dan Brajawikalpa, gugur di tangan Lembusura dan Lembusana.`,
       },
       {
         actNumber: 3,
-        actTitle: 'Babak III: Pathet Manyura — Runtuhnya Kereta Jaladara',
-        sceneSetting: 'Cakrawala Fajar Kurusetra',
-        sceneArtwork: '/images/gatotkaca-gugur-babak-3-full.webp',
-        image: '/images/gatotkaca-gugur-babak-3-full.webp',
-        content: `Gatotkaca menyadari takdirnya telah tiba. Sebelum pusaka Kunta merenggut nyawanya, ia membesarkan tubuhnya menjadi raksasa setinggi bukit dan menjatuhkan jasadnya tepat menimpa kereta perang Adipati Karna.
+        actTitle: 'Adegan III: Pathet Sanga — Konta di Tangan Karna',
+        sceneSetting: 'Medan Baratayuda',
+        content: `Gatotkaca akhirnya berhadapan dengan Adipati Karna, pemegang senjata Kontawijaya. Gatotkaca menciptakan seribu kembaran dirinya hingga Karna kebingungan.
 
-Gugurnya Gatotkaca menyelamatkan Arjuna dan memastikan kemenangan Pandawa dalam menegakkan dharma.`,
+Atas petunjuk Batara Surya, Karna menemukan Gatotkaca yang asli dan melepaskan Konta. Gatotkaca mencoba menghindar dengan terbang setinggi-tingginya. Di angkasa, arwah Kalabendana muncul, menangkap Kontawijaya, dan menyampaikan bahwa ajal Gatotkaca telah ditetapkan malam itu.`,
+      },
+      {
+        actNumber: 4,
+        actTitle: 'Adegan IV: Pathet Manyura — Jasad yang Menghancurkan Kereta Karna',
+        sceneSetting: 'Medan Baratayuda',
+        content: `Gatotkaca menerima takdirnya dan meminta agar jasadnya tetap berguna untuk membinasakan musuh. Kalabendana menyanggupi, lalu menikamkan Konta ke pusarnya. Senjata itu menyatu dengan sarungnya, kayu mastaba, yang tersimpan di perut Gatotkaca.
+
+Arwah Kalabendana melemparkan jasad Gatotkaca ke arah Karna. Karna melompat menyelamatkan diri, tetapi keretanya hancur tertimpa jasad itu, dan serpihannya menewaskan para prajurit Korawa di sekitarnya.`,
       },
     ],
     pituturLuhur: {
-      javaneseQuote: 'Gugur ing madyaning rana minangka kusuma bangsa, patembayatan suci tan bakal sirna.',
-      translation: 'Gugur di medan laga sebagai bunga bangsa, pengorbanan suci tak akan pernah lekang oleh masa.',
-      moralLesson: 'Ksatria sejati mendahulukan keselamatan bangsanya di atas keselamatan jiwa raganya sendiri.',
+      javaneseQuote: 'Sepi ing pamrih, rame ing gawe.',
+      translation: 'Sunyi dari pamrih pribadi, ramai dalam berkarya.',
+      moralLesson: 'Pengorbanan yang tulus tetap memberi makna, bahkan setelah raga tiada.',
     },
+    versionNote:
+      'Alur mengikuti versi pedalangan Jawa sebagaimana dirangkum Wikipedia, yang juga mencatat versi Mahabharata India sebagai pembanding. Dalam pembagian lakon Baratayuda di Jawa, episode ini juga dikenal sebagai Suluhan. Kalimat narasi dalam buku ini adalah penceritaan ulang Wayang Jawi berdasarkan sumber-sumber tersebut, bukan transkrip pementasan.',
+    references: [
+      { label: 'Wikipedia bahasa Indonesia', detail: '"Gatotkaca": versi Jawa dan versi Mahabharata kematiannya.', url: 'id.wikipedia.org/wiki/Gatotkaca', href: 'https://id.wikipedia.org/wiki/Gatotkaca' },
+      { label: 'Neliti', detail: 'Kajian "Baratayuda Suluhan: Gatutkaca Gugur".', url: 'media.neliti.com', href: 'https://media.neliti.com/media/publications/64367-ID-baratayuda-suluhan-gatutkaca-gugur-sebag.pdf' },
+    ],
     featured: false,
   },
 
@@ -375,63 +445,74 @@ Gugurnya Gatotkaca menyelamatkan Arjuna dan memastikan kemenangan Pandawa dalam 
     id: 'petruk-dadi-ratu',
     slug: 'petruk-dadi-ratu',
     tokohSlug: 'kyai-petruk',
-    title: 'Lakon Petruk Dadi Ratu (Belgeduwelbeh)',
+    title: 'Lakon Petruk Dadi Ratu',
     javaneseTitle: 'ꦭꦏꦺꦴꦤ꧀ꦥꦺꦠꦿꦸꦏ꧀ꦢꦢꦶꦫꦠꦸ',
     category: 'punokawan',
     categoryLabel: 'Punakawan',
     mainCharacter: 'Kyai Petruk',
-    characterRole: 'Punakawan • Cerdas & Jenaka',
-    supportingCharacters: ['Kyai Semar', 'Gareng', 'Bagong', 'Prabu Puntadewa'],
+    characterRole: 'Punakawan • Prabu Welgeduwelbeh',
+    supportingCharacters: ['Dewi Mustakaweni', 'Prabu Puntadewa', 'Nala Gareng (Prabu Pandupragola)', 'Bagong', 'Kyai Semar'],
     castProfiles: [
-      { name: 'Kyai Petruk', role: 'Prabu Welgeduwelbeh', description: 'Punakawan bertubuh jangkung yang secara tak sengaja memegang pusaka Jamus Kalimasada dan menjadi raja.' },
-      { name: 'Kyai Bagong', role: 'Pamong Penyadaran', description: 'Adik bungsu yang berani membongkar kepalsuan tahta sang kakak.' },
+      { name: 'Kyai Petruk', role: 'Prabu Welgeduwelbeh', description: 'Abdi yang naik takhta berkat kesaktian pusaka Jamus Kalimasada.' },
+      { name: 'Dewi Mustakaweni', role: 'Putri Niwatakawaca', description: 'Mencuri Jamus Kalimasada dengan menyamar sebagai Gatotkaca.' },
+      { name: 'Nala Gareng', role: 'Prabu Pandupragola', description: 'Kakak Petruk yang juga menyamar menjadi raja.' },
+      { name: 'Bagong', role: 'Bungsu Punakawan', description: 'Yang akhirnya menjatuhkan Prabu Welgeduwelbeh.' },
     ],
     readingTime: '5 Menit Baca',
-    tagline: 'Satire Cerdas Mengenai Kekuasaan, Godaan Tahta, dan Hakikat Wong Cilik',
+    tagline: 'Ketika Seorang Abdi Duduk di Singgasana Berkat Pusaka Curian',
     synopsis:
-      'Kisah jenaka penuh pitutur ketika Petruk menemukan pusaka Jamus Kalimasada yang hilang, mendirikan kerajaan Ngrancang Kencana, dan menguji para bangsawan yang kerap memandang remeh rakyat jelata.',
+      'Jamus Kalimasada dicuri Dewi Mustakaweni dan menjadi rebutan. Di tengah kekacauan, Petruk menyembunyikan pusaka itu dan dengan kesaktiannya menjadi raja bergelar Prabu Welgeduwelbeh, hingga Bagong menjatuhkannya dan pusaka kembali kepada Prabu Puntadewa.',
     coverImage: '/images/stories/petruk-dadi-ratu.webp',
-    sulukOpening:
-      'Suluk • "Petruk Kantong Bolong madeg narendra, ngguyu lakune jagad kang kebak sandiwara, bali marang jatining abdi."',
+    sulukOpening: '',
     culturalSignificance:
-      'Kritik sosial tajam dalam tradisi pedalangan Jawa mengenai sifat kekuasaan yang kerap membuat manusia lupa diri jika tidak dilandasi kerendahan hati.',
+      'Lakon carangan ini kerap dibaca sebagai sindiran tentang rakyat kecil yang tiba-tiba berkuasa dan tentang kekuasaan yang lahir dari pusaka curian. Ada yang menyebutnya lahir sebagai kritik terselubung terhadap penjajah Belanda, dan kajian lain membacanya sebagai simbol perlawanan raja-raja Jawa.',
     acts: [
       {
         actNumber: 1,
-        actTitle: 'Babak I: Pathet Nem — Hilangnya Pusaka Jamus Kalimasada',
-        sceneSetting: 'Kerajaan Amarta & Hutan Krendhawahana',
-        sceneArtwork: '/images/petruk-dadi-ratu-babak-1-full.webp',
-        image: '/images/petruk-dadi-ratu-babak-1-full.webp',
-        content: `Pusaka lambang kedaulatan negara Amarta, Jimat Kalimasada, raib dicuri oleh siluman Mustakaweni. Para satria Pandawa kalang kabut mencari pusaka tersebut.
+        actTitle: 'Adegan I: Pathet Nem — Pencurian Jamus Kalimasada',
+        sceneSetting: 'Negeri Amarta',
+        content: `Dewi Mustakaweni, putri Prabu Niwatakawaca dari negeri Imantaka, menyusup ke Amarta dengan menyamar sebagai kerabat Pandawa, yakni Gatotkaca. Dengan penyamaran itu ia berhasil mencuri pusaka Kyai Jamus Kalimasada milik Prabu Puntadewa.
 
-Di tengah hutan, Petruk yang sedang mencari kayu bakar berhasil merebut kembali pusaka tersebut. Merasakan energi sakti yang merasuk ke dalam tubuhnya, Petruk tergiur untuk mencicipi bagaimana rasanya menjadi penguasa yang dihormati dan ditakuti.`,
+Sejak itu, Kalimasada menjadi rebutan di antara kedua negeri.`,
       },
       {
         actNumber: 2,
-        actTitle: 'Babak II: Pathet Sanga — Takhta Megah Prabu Welgeduwelbeh',
-        sceneSetting: 'Keraton Ngrancang Kencana • Balairung Istana Baru',
-        sceneArtwork: '/images/petruk-dadi-ratu-babak-2-full.webp',
-        image: '/images/petruk-dadi-ratu-babak-2-full.webp',
-        content: `Dengan kesaktian Kalimasada, Petruk menyulap dirinya menjadi raja perkasa bergelar Prabu Welgeduwelbeh dan mendirikan kerajaan megah Ngrancang Kencana.
+        actTitle: 'Adegan II: Pathet Nem — Pusaka di Tangan Petruk',
+        sceneSetting: 'Di Tengah Perebutan Kalimasada',
+        content: `Di tengah kekacauan perebutan itu, Petruk berhasil mengambil Jamus Kalimasada dan menyembunyikannya. Pusaka itu memberinya kesaktian yang luar biasa.
 
-Para raja tetangga dan patih istana takluk di hadapannya. Prabu Welgeduwelbeh memanfaatkan tahtanya untuk menyindir kebiasaan para bangsawan yang suka disanjung, doyan upeti, dan lamban menolong rakyat miskin.`,
+Dengan kekuatan Kalimasada, Petruk naik takhta di Kerajaan Lojitengara dan bergelar Prabu Welgeduwelbeh. Abdi yang biasa melayani kini duduk di singgasana.`,
       },
       {
         actNumber: 3,
-        actTitle: 'Babak III: Pathet Manyura — Teguran Semar & Kesadaran Jati Diri',
-        sceneSetting: 'Alun-Alun Keraton Ngrancang Kencana',
-        sceneArtwork: '/images/petruk-dadi-ratu-babak-3-full.webp',
-        image: '/images/petruk-dadi-ratu-babak-3-full.webp',
-        content: `Semar dan Bagong datang menyusup ke istana. Bagong menantang Prabu Welgeduwelbeh adu kesaktian dan membongkar identitas aslinya.
+        actTitle: 'Adegan III: Pathet Sanga — Dua Raja Punakawan',
+        sceneSetting: 'Lojitengara • Tracanggribig',
+        content: `Sebagai raja, Welgeduwelbeh berhadapan dengan Prabu Pandupragola, raja Tracanggribig. Welgeduwelbeh mampu membuka rahasia raja itu: Pandupragola tidak lain adalah kakaknya sendiri, Nala Gareng.
 
-Melihat sang ayah (Semar) menangis melihat tingkahnya yang mulai terlena oleh kemewahan istana, Petruk tersadar seketika. Ia melepas mahkotanya, bersujud di kaki Semar, dan mengembalikan Jamus Kalimasada kepada Pandawa.`,
+Dua abdi Kyai Semar yang sama-sama menyamar menjadi raja kini saling berhadapan.`,
+      },
+      {
+        actNumber: 4,
+        actTitle: 'Adegan IV: Pathet Manyura — Bagong Menjatuhkan Welgeduwelbeh',
+        sceneSetting: 'Akhir Penyamaran',
+        content: `Akhirnya Bagong yang menjatuhkan Prabu Welgeduwelbeh. Rahasianya terbongkar, dan sang raja kembali menjadi Petruk.
+
+Jamus Kalimasada dikembalikan kepada pemiliknya, Prabu Puntadewa, dan Petruk kembali menjadi abdi seperti sediakala.`,
       },
     ],
     pituturLuhur: {
-      javaneseQuote: 'Aja dumeh kuwasa banjur kemingsun, elinga yen pangkat iku mung sampiran urip.',
-      translation: 'Jangan mentang-mentang berkuasa lantas sombong, ingatlah bahwa jabatan hanyalah titipan sementara.',
-      moralLesson: 'Kekuasaan adalah amanah melayani, bukan alat menimbun kehormatan pribadi.',
+      javaneseQuote: 'Aja adigang, adigung, adiguna.',
+      translation: 'Jangan mengandalkan kekuatan, kebesaran, dan kepandaian untuk berbuat semena-mena.',
+      moralLesson: 'Kekuasaan yang diraih dengan cara yang salah tidak akan bertahan, dan setiap orang pada akhirnya kembali kepada jati dirinya.',
     },
+    versionNote:
+      'Alur mengikuti ringkasan Wikipedia tentang Petruk. Sumber berbeda soal nama negeri: halaman Petruk menyebut Lojitengara dan Tracanggribig, sedangkan halaman Gareng menyebut Paranggumiwayang dan menuturkan Pandupragola yang mengalahkan Welgeduwelbeh. Tiap dalang memiliki sanggit sendiri. Kalimat narasi dalam buku ini adalah penceritaan ulang Wayang Jawi berdasarkan sumber-sumber tersebut, bukan transkrip pementasan.',
+    references: [
+      { label: 'Wikipedia bahasa Indonesia', detail: '"Petruk": kisah Petruk Dadi Ratu dan asal-usul Petruk.', url: 'id.wikipedia.org/wiki/Petruk', href: 'https://id.wikipedia.org/wiki/Petruk' },
+      { label: 'Wikipedia bahasa Indonesia', detail: '"Gareng": Prabu Pandupragola dan Welgeduwelbeh.', url: 'id.wikipedia.org/wiki/Gareng', href: 'https://id.wikipedia.org/wiki/Gareng' },
+      { label: 'Wikipedia bahasa Inggris', detail: '"Petruk": lakon sebagai kritik terselubung pada masa kolonial.', url: 'en.wikipedia.org/wiki/Petruk', href: 'https://en.wikipedia.org/wiki/Petruk' },
+      { label: 'Jurnal Lakon, ISI Surakarta', detail: '"Petruk Dadi Ratu Simbol Perlawanan Raja-Raja Jawa".', url: 'jurnal.isi-ska.ac.id', href: 'https://jurnal.isi-ska.ac.id/index.php/lakon/article/view/6347' },
+    ],
     featured: false,
   },
 
@@ -440,63 +521,63 @@ Melihat sang ayah (Semar) menangis melihat tingkahnya yang mulai terlena oleh ke
     id: 'bagong-kembar',
     slug: 'bagong-kembar',
     tokohSlug: 'kyai-bagong',
-    title: 'Lakon Bagong Kembar (Bawor Sejati)',
-    javaneseTitle: 'ꦭꦏꦺꦴꦤ꧀ꦧꦒꦺꦴꦁꦏꦼꦩ꧀ꦧꦂ',
+    title: 'Kisah Lahirnya Bagong',
+    javaneseTitle: 'ꦭꦲꦶꦫꦺꦧꦒꦺꦴꦁ',
     category: 'punokawan',
     categoryLabel: 'Punakawan',
     mainCharacter: 'Kyai Bagong',
-    characterRole: 'Punakawan • Kritis & Jujur',
-    supportingCharacters: ['Kyai Semar', 'Petruk', 'Gareng', 'Sang Arjuna'],
+    characterRole: 'Punakawan • Bayangan Kyai Semar',
+    supportingCharacters: ['Kyai Semar', 'Togog', 'Bilung', 'Sang Hyang Tunggal', 'Resi Manumanasa'],
     castProfiles: [
-      { name: 'Kyai Bagong', role: 'Penyuara Kebenaran Lugu', description: 'Putra bungsu Semar ciptaan bayangan yang jujur tanpa kompromi dan anti kemunafikan.' },
-      { name: 'Bagong Palsu', role: 'Siluman Penyamar', description: 'Jelmaan makhluk halus yang mencoba memecah belah kerukunan keluarga Punakawan.' },
+      { name: 'Kyai Bagong', role: 'Bungsu Punakawan', description: 'Lahir dari bayangan Semar; jenaka, lugu, dan setia.' },
+      { name: 'Kyai Semar', role: 'Batara Ismaya', description: 'Memilih bayangan sebagai sahabat sejati manusia.' },
+      { name: 'Togog', role: 'Kakak Semar', description: 'Memilih hasrat, yang menjelma menjadi Bilung.' },
     ],
-    readingTime: '5 Menit Baca',
-    tagline: 'Kejujuran Lugu yang Membongkar Kepalsuan dan Fitnah di Istana',
+    readingTime: '4 Menit Baca',
+    tagline: 'Bayangan Kyai Semar yang Menjelma Menjadi Sahabat Paling Setia',
     synopsis:
-      'Kisah kekacauan di padepokan ketika muncul sosok Bagong tiruan yang persis rupa dan suaranya, hingga Sang Semar menguji kemurnian hati nurani untuk menemukan Bagong yang sejati.',
-    coverImage: '/images/stories/babat-alas-wanamarta.webp',
-    sulukOpening:
-      'Suluk • "Bayangan sukma mijil saking hening, Bagong Bawor blak-kotang tanpa tanding, mecah gorohing jagad."',
+      'Ketika Semar dan Togog memohon teman kepada Sang Hyang Tunggal, keduanya ditanya apa sahabat sejati manusia. Togog menjawab hasrat, Semar menjawab bayangan. Bayangan Semar itulah yang menjelma menjadi Bagong.',
+    coverImage: '/images/tokoh/wayang-3.webp',
+    sulukOpening: '',
     culturalSignificance:
-      'Mengajarkan bahwa kebenaran sejati tidak bisa dipalsukan oleh rupa lahiriah, melainkan dinilai dari kemurnian budi pekerti dan kejujuran kata.',
+      'Dalam tradisi gagrag Yogyakarta punakawan berjumlah empat dengan Bagong, sementara gagrag Surakarta mengenal tiga. Para dalang juga memakai Bagong untuk menyindir kekuasaan, termasuk pada masa VOC. Di Jawa Timur, asal-usul Bagong dituturkan dalam lakon Adeg\'e Khayangan Suralaya.',
     acts: [
       {
         actNumber: 1,
-        actTitle: 'Babak I: Pathet Nem — Geger Dua Bagong di Paseban',
-        sceneSetting: 'Paseban Kadipaten Madukara',
-        sceneArtwork: '/images/bagong-kembar-babak-1-full.webp',
-        image: '/images/bagong-kembar-babak-1-full.webp',
-        content: `Suasana di Kadipaten Madukara mendadak gempar ketika dua sosok Bagong yang sama persis masuk ke balairung dan saling menuding bahwa lawannya adalah siluman palsu.
+        actTitle: 'Adegan I: Pathet Nem — Permohonan Dua Putra',
+        sceneSetting: 'Kahyangan • Di Hadapan Sang Hyang Tunggal',
+        content: `Togog dan Semar menghadap ayah mereka, Sang Hyang Tunggal, memohon diberi teman dalam menjalankan tugas di dunia. Sang Hyang Tunggal balik bertanya: apakah sahabat sejati manusia?
 
-Raden Arjuna dan para prajurit bingung membedakan keduanya karena wajah bulat, mata melotot, dan nada suara keduanya sama persis. Keduanya bahkan sama-sama hafal silsilah keluarga Semar.`,
+Togog menjawab, "hasrat." Semar menjawab, "bayangan."`,
       },
       {
         actNumber: 2,
-        actTitle: 'Babak II: Pathet Sanga — Ujian Urat Malu & Ketamakan Harta',
-        sceneSetting: 'Halaman Balai Karang Kabadan',
-        sceneArtwork: '/images/bagong-kembar-babak-2-full.webp',
-        image: '/images/bagong-kembar-babak-2-full.webp',
-        content: `Petruk dan Gareng menguji kedua Bagong dengan menyodorkan sekarung koin emas permata. Bagong pertama langsung memeluk sekarung emas dengan mata berbinar-binar penuh ketamakan.
+        actTitle: 'Adegan II: Pathet Sanga — Bayangan yang Menjadi Manusia',
+        sceneSetting: 'Kahyangan',
+        content: `Permohonan itu dikabulkan. Hasrat Togog menjelma menjadi Bilung, seorang cebol yang menemaninya. Bayangan Semar menjelma menjadi Bagong.
 
-Sedangkan Bagong kedua justru menendang karung emas itu dan memaki Petruk karena bersikap bodoh menyodorkan suap di tengah rakyat yang sedang kesusahan.`,
+Sejak saat itu, ke mana pun Semar pergi, Bagong selalu ada di sampingnya, sebagaimana bayangan yang tak pernah lepas dari pemiliknya.`,
       },
       {
         actNumber: 3,
-        actTitle: 'Babak III: Pathet Manyura — Sabda Kyai Semar',
-        sceneSetting: 'Pelataran Semar Badranaya',
-        sceneArtwork: '/images/bagong-kembar-babak-3-full.webp',
-        image: '/images/bagong-kembar-babak-3-full.webp',
-        content: `Kyai Semar tersenyum melihat kejadian itu. Semar menegaskan bahwa Bagong sejati tercipta dari bayangannya sendiri, yang pantang silau oleh gemerlap emas dan tidak takut berkata jujur meskipun pahit.
+        actTitle: 'Adegan III: Pathet Manyura — Versi Lain: Kesepian Semar',
+        sceneSetting: 'Pertapaan Resi Manumanasa',
+        content: `Versi lain menuturkan bahwa Semar mengabdi kepada Resi Manumanasa dan merasa kesepian. Sang resi berkata bahwa teman yang paling setia adalah bayangannya sendiri. Bayangan itu pun menjelma menjadi manusia, dan diberi nama Bagong karena wataknya yang jenaka dan semaunya sendiri.
 
-Bagong palsu seketika terbakar menjadi abu, membuktikan bahwa kepalsuan akan selalu lebur di hadapan kemurnian watak sejati.`,
+Sejak itu Bagong menjadi bungsu para punakawan. Dalam lakon Petruk Dadi Ratu, Bagong pula yang menjatuhkan Prabu Welgeduwelbeh dan mengembalikan Petruk kepada jati dirinya.`,
       },
     ],
     pituturLuhur: {
-      javaneseQuote: 'Sing bener dibenerke, sing salah disalahke, aja wedi nyuarakake becik.',
-      translation: 'Yang benar dibenarkan, yang salah disalahkan, jangan pernah takut menyuarakan kebenaran.',
-      moralLesson: 'Kejujuran nurani adalah perisai terkuat yang tak dapat dipalsukan oleh tipu muslihat apa pun.',
+      javaneseQuote: 'Sapa jujur bakal mujur.',
+      translation: 'Siapa yang jujur akan beruntung.',
+      moralLesson: 'Kesetiaan dan kejujuran yang lugu sering kali lebih kuat daripada kepandaian.',
     },
+    versionNote:
+      'Kisah ini menggantikan judul sebelumnya, Bagong Kembar. Bagong Kembar memang dikenal sebagai lakon carangan, tetapi alurnya tidak kami temukan dalam sumber tertulis, sehingga diganti dengan asal-usul Bagong yang terdokumentasi. Ada dua versi kelahiran Bagong, dan keduanya disajikan di sini. Kalimat narasi dalam buku ini adalah penceritaan ulang Wayang Jawi berdasarkan sumber-sumber tersebut, bukan transkrip pementasan.',
+    references: [
+      { label: 'Wikipedia bahasa Indonesia', detail: '"Bagong": dua versi asal-usul dan peran Bagong.', url: 'id.wikipedia.org/wiki/Bagong', href: 'https://id.wikipedia.org/wiki/Bagong' },
+      { label: 'Wikipedia bahasa Indonesia', detail: '"Petruk": Bagong menjatuhkan Prabu Welgeduwelbeh.', url: 'id.wikipedia.org/wiki/Petruk', href: 'https://id.wikipedia.org/wiki/Petruk' },
+    ],
     featured: false,
   },
 
@@ -505,63 +586,63 @@ Bagong palsu seketika terbakar menjadi abu, membuktikan bahwa kepalsuan akan sel
     id: 'nala-gareng-meguru',
     slug: 'nala-gareng-meguru',
     tokohSlug: 'nala-gareng',
-    title: 'Lakon Nala Gareng Meguru (Bambang Sukodadi)',
-    javaneseTitle: 'ꦭꦏꦺꦴꦤ꧀ꦤꦭꦒꦫꦺꦁꦩꦼꦒꦸꦫꦸ',
+    title: 'Kisah Bambang Sukodadi (Asal-usul Nala Gareng)',
+    javaneseTitle: 'ꦧꦩ꧀ꦧꦁꦱꦸꦏꦺꦴꦢꦢꦶ',
     category: 'punokawan',
     categoryLabel: 'Punakawan',
     mainCharacter: 'Nala Gareng',
-    characterRole: 'Punakawan • Bijak & Bersahaja',
-    supportingCharacters: ['Kyai Semar', 'Petruk', 'Begawan Sukasrana'],
+    characterRole: 'Punakawan • Putra Sulung Kyai Semar',
+    supportingCharacters: ['Bambang Pecruk Panyukilan (Petruk)', 'Kyai Semar', 'Bagong', 'Begawan Salantara'],
     castProfiles: [
-      { name: 'Nala Gareng', role: 'Punakawan Tertua', description: 'Simbol kehati-hatian dalam melangkah, mawas diri, dan penengah persaudaraan yang sabar.' },
-      { name: 'Kyai Semar', role: 'Guru Kehidupan', description: 'Ayah angkat yang membimbing Gareng memahami makna simbolik di balik kekurangan ragawi.' },
+      { name: 'Nala Gareng', role: 'Bambang Sukodadi', description: 'Satria tampan yang sombong, lalu menjadi putra sulung Semar.' },
+      { name: 'Petruk', role: 'Bambang Pecruk Panyukilan', description: 'Putra Begawan Salantara yang gemar bercanda dan berkelahi.' },
+      { name: 'Kyai Semar', role: 'Janggan Smarasanta', description: 'Melerai keduanya dan mengangkat mereka menjadi anak.' },
     ],
-    readingTime: '5 Menit Baca',
-    tagline: 'Falsafah Mawas Diri, Kehati-hatian Melangkah, dan Kedamaian Persaudaraan',
+    readingTime: '4 Menit Baca',
+    tagline: 'Kesombongan yang Berakhir di Hadapan Kebijaksanaan Semar',
     synopsis:
-      'Kisah asal-usul Nala Gareng (Bambang Sukodadi) yang menuntut ilmu kebatinan sejati hingga memahami makna mendalam dari kaki berjingkit, tangan ceko, dan mata julingnya sebagai perisai hawa nafsu.',
-    coverImage: '/images/stories/srikandi-meguru-manah.webp',
-    sulukOpening:
-      'Suluk • "Mlaku jingkit eling ing pambudi, tangan ceko emoh njupuk darbine liyan, mawas diri sajroning urip."',
+      'Bambang Sukodadi, satria tampan dari Pertapan Bluluktiba, bertarung dengan Bambang Pecruk Panyukilan hingga wajah keduanya rusak. Semar dan Bagong melerai mereka, dan keduanya memohon mengabdi: Sukodadi menjadi Nala Gareng dan Panyukilan menjadi Petruk.',
+    coverImage: '/images/nala-gareng-babak-1-full.webp',
+    sulukOpening: '',
     culturalSignificance:
-      'Mengajarkan filosofi Jawa adiluhung mengenai makna simbolis raga Gareng sebagai tuntunan moral manusia dalam meniti jalan kehidupan.',
+      'Gareng sudah muncul dalam Kakawin Gatotkacasraya karya Mpu Panuluh dari masa Kadiri. Kisah pertemuan Gareng dan Petruk dengan Semar dituturkan dalam lakon Batara Ismaya Krama. Cacat di tubuh Gareng dibaca sebagai pesan agar berhati-hati dalam bertindak.',
     acts: [
       {
         actNumber: 1,
-        actTitle: 'Babak I: Pathet Nem — Pertarungan Masa Muda Bambang Sukodadi',
-        sceneSetting: 'Pertapaan Gandamekar',
-        sceneArtwork: '/images/nala-gareng-babak-1-full.webp',
-        image: '/images/nala-gareng-babak-1-full.webp',
-        content: `Dahulu kala, Nala Gareng adalah seorang ksatria muda berparas tampan bernama Bambang Sukodadi. Karena merasa dirinya paling sakti, ia bertarung mati-matian melawan ksatria muda lain bernama Bambang Pecruk Panyukro (Petruk).
+        actTitle: 'Adegan I: Pathet Nem — Satria dari Bluluktiba',
+        sceneSetting: 'Pertapan Bluluktiba',
+        content: `Nala Gareng semula adalah Bambang Sukodadi, satria tampan dan sakti dari Pertapan Bluluktiba. Karena merasa tak terkalahkan, ia menjadi sombong dan menantang setiap satria yang ditemuinya untuk bertanding.
 
-Pertarungan sengit tanpa ujung itu membuat raga keduanya remuk redam: wajah tampan mereka berubah menjadi lucu dan cacat, hingga Semar datang melerai dan mengangkat keduanya menjadi anak asuh.`,
+Di tempat lain hidup Bambang Pecruk Panyukilan, putra Begawan Salantara, raja gandarwa yang bertapa di tengah laut. Ia pun gemar bercanda dan berkelahi.`,
       },
       {
         actNumber: 2,
-        actTitle: 'Babak II: Pathet Sanga — Wejangan Makna Raga dari Semar',
-        sceneSetting: 'Gubuk Teduh Dusun Karang Klesem',
-        sceneArtwork: '/images/nala-gareng-babak-2-full.webp',
-        image: '/images/nala-gareng-babak-2-full.webp',
-        content: `Gareng sempat bersedih melihat kakinya yang kini pincang berjingkit dan tangannya yang melengkung bengkok. 
+        actTitle: 'Adegan II: Pathet Sanga — Perkelahian Dua Satria',
+        sceneSetting: 'Dalam Perjalanan',
+        content: `Selepas bertapa, Bambang Sukodadi bertemu Bambang Pecruk Panyukilan. Sebuah salah paham membuat keduanya bertarung. Tak ada yang menang, dan perkelahian itu terus berlangsung hingga wajah keduanya rusak.
 
-Semar membelai kepala anak sulungnya dan memberi wejangan: "Kaki pincangmu adalah pengingat agar engkau selalu berhati-hati melangkah di dunia. Tangan bengkokmu adalah benteng agar engkau pantang mengambil hak orang lain. Dan mata julingmu adalah penolak agar engkau tidak sudi memandang keburukan orang lain."`,
+Yang tersisa dari satria tampan itu adalah rupa yang buruk: hidung bulat, tangan cekot, kaki pincang, dan mata juling.`,
       },
       {
         actNumber: 3,
-        actTitle: 'Babak III: Pathet Manyura — Kematangan Jiwa Sang Penengah',
-        sceneSetting: 'Paseban Agung Keraton Amarta',
-        sceneArtwork: '/images/nala-gareng-babak-3-full.webp',
-        image: '/images/nala-gareng-babak-3-full.webp',
-        content: `Sejak saat itu, Nala Gareng menjelma menjadi sosok punakawan yang paling bijaksana, sabar, dan selalu menjadi penengah yang menyejukkan ketika adik-adiknya (Petruk dan Bagong) berselisih paham.
+        actTitle: 'Adegan III: Pathet Manyura — Mengabdi kepada Semar',
+        sceneSetting: 'Dilerai Semar dan Bagong',
+        content: `Janggan Smarasanta, yakni Semar, bersama Bagong datang melerai keduanya dan memberi nasihat. Terkesan oleh kebijaksanaannya, kedua satria memohon untuk mengabdi dan diangkat menjadi anak.
 
-Gareng membuktikan bahwa kemuliaan seseorang tidak diukur dari ketampanan raga, melainkan dari kebersihan budi pekerti dan kehati-hatian menjaga kehormatan diri.`,
+Bambang Sukodadi menjadi Nala Gareng, putra sulung Semar, dan Pecruk Panyukilan menjadi Petruk. Cacat di tubuh Gareng dibaca sebagai pesan: berhati-hatilah dalam bertindak dan jangan mengambil yang bukan milik sendiri.`,
       },
     ],
     pituturLuhur: {
-      javaneseQuote: 'Mlaku jingkit dudu alesan mandeg, mawas diri iku dalaning slamet.',
-      translation: 'Berjalan pincang bukan alasan berhenti melangkah, mawas diri adalah jalan keselamatan hidup.',
-      moralLesson: 'Keterbatasan fisik bukanlah aib, melainkan pengingat suci agar manusia tidak sombong.',
+      javaneseQuote: 'Aja rumangsa bisa, nanging bisaa rumangsa.',
+      translation: 'Jangan merasa paling bisa, tetapi bisalah merasa dan tahu diri.',
+      moralLesson: 'Kesombongan merusak diri sendiri; kerendahan hati membuka jalan untuk berguru.',
     },
+    versionNote:
+      'Nama asli Gareng berbeda-beda di tiap sumber: Bambang Sukodadi, Sukasti, atau Sukakadi. Kisah ini mengikuti ringkasan Wikipedia tentang Gareng dan Petruk, yang menyebut peristiwa ini terjadi dalam lakon Batara Ismaya Krama. Kalimat narasi dalam buku ini adalah penceritaan ulang Wayang Jawi berdasarkan sumber-sumber tersebut, bukan transkrip pementasan.',
+    references: [
+      { label: 'Wikipedia bahasa Indonesia', detail: '"Gareng": Bambang Sukodadi dan makna cacat tubuhnya.', url: 'id.wikipedia.org/wiki/Gareng', href: 'https://id.wikipedia.org/wiki/Gareng' },
+      { label: 'Wikipedia bahasa Indonesia', detail: '"Petruk": Pecruk Panyukilan dan lakon Batara Ismaya Krama.', url: 'id.wikipedia.org/wiki/Petruk', href: 'https://id.wikipedia.org/wiki/Petruk' },
+    ],
     featured: false,
   },
 
@@ -570,63 +651,73 @@ Gareng membuktikan bahwa kemuliaan seseorang tidak diukur dari ketampanan raga, 
     id: 'prabu-rahwana-sirna',
     slug: 'prabu-rahwana-sirna',
     tokohSlug: 'prabu-rahwana',
-    title: 'Lakon Sirnaning Dasamuka (Bedhahan Alengka)',
-    javaneseTitle: 'ꦭꦏꦺꦴꦤ꧀ꦱꦶꦂꦤꦤꦶꦁꦢꦱꦩꦸꦏ',
+    title: 'Sirnaning Dasamuka',
+    javaneseTitle: 'ꦱꦶꦂꦤꦤꦶꦁꦢꦱꦩꦸꦏ',
     category: 'ramayana',
     categoryLabel: 'Ramayana',
     mainCharacter: 'Prabu Rahwana (Dasamuka)',
-    characterRole: 'Prabu Alengka • Raja Dasamuka',
-    supportingCharacters: ['Sri Rama Wijaya', 'Anoman', 'Gunawan Wibisana', 'Kumbakarna'],
+    characterRole: 'Raja Alengka • Pemilik Aji Pancasona',
+    supportingCharacters: ['Prabu Rama', 'Anoman', 'Dewi Sinta', 'Dewi Trijata', 'Indrajit'],
     castProfiles: [
-      { name: 'Prabu Rahwana', role: 'Raja Raksasa Dasamuka', description: 'Penguasa Alengka pemilik Aji Pancasona yang diperbudak sepuluh nafsu angkara murka.' },
-      { name: 'Sri Rama Wijaya', role: 'Titisan Batara Wisnu', description: 'Satria penegak kebenaran bersenjatakan Panah Guwawijaya pembebas kesucian Shinta.' },
+      { name: 'Prabu Dasamuka', role: 'Raja Alengka', description: 'Menawan Dewi Sinta dan tak dapat mati berkat Aji Pancasona.' },
+      { name: 'Prabu Rama', role: 'Titisan Wisnu', description: 'Datang ke Alengka untuk merebut kembali Dewi Sinta.' },
+      { name: 'Anoman', role: 'Utusan Rama', description: 'Membakar Alengka dan akhirnya menimbun Dasamuka dengan gunung.' },
+      { name: 'Dewi Sinta', role: 'Permaisuri Rama', description: 'Ditawan di Taman Masoka, Alengka.' },
     ],
     readingTime: '6 Menit Baca',
-    tagline: 'Runtuhnya Keangkuhan Penguasa Tirani di Hadapan Ketulusan Dharma',
+    tagline: 'Alengka Terbakar dan Raja yang Harus Ditimbun Gunung',
     synopsis:
-      'Puncak perang suci wiracarita Ramayana di mana Prabu Rahwana dengan kesaktian Aji Pancasona akhirnya tumbang di bawah Gunung Somawana oleh bidikan Panah Guwawijaya Sri Rama.',
-    coverImage: '/images/stories/kumbakarna-gugur.webp',
-    sulukOpening:
-      'Suluk • "Alengka kobong lebur sirna, aji Pancasona katindhih redi Somawana, angkara murka sirna dening panah Wijaya."',
+      'Anoman menemui Dewi Sinta di Taman Masoka dan membakar Alengka. Dalam perang besar, Dasamuka terus bangkit berkat Aji Pancasona, hingga ia terkena pusaka Prabu Rama dan ditimbun gunung oleh Anoman agar tak bangkit lagi.',
+    coverImage: '/images/stories/anoman-obong.webp',
+    sulukOpening: '',
     culturalSignificance:
-      'Simbolisasi puncak hancurnya ego dan hawa nafsu manusia (sepuluh kepala Dasamuka) ketika berhadapan dengan kesucian jiwa dan kehendak Ilahi.',
+      'Kisah ini bersumber dari Ramayana. Dalam Ramayana, Rahwana tewas oleh Brahmastra yang menembus dadanya. Pedalangan Jawa menuturkan akhir yang berbeda: karena kesaktiannya, Dasamuka harus ditimbun gunung oleh Anoman agar tidak bangkit lagi.',
     acts: [
       {
         actNumber: 1,
-        actTitle: 'Babak I: Pathet Nem — Runtuhnya Benteng Alengka Diraja',
-        sceneSetting: 'Alun-Alun Istana Alengka • Dikelilingi Kobaran Api',
-        sceneArtwork: '/images/rahwana-babak-1-full.webp',
-        image: '/images/rahwana-babak-1-full.webp',
-        content: `Setelah gugurnya Senapati Indrajit dan satria perkasa Kumbakarna, bala tentara kera Sri Rama berhasil menjebol gerbang benteng emas Alengka. 
+        actTitle: 'Adegan I: Pathet Nem — Utusan di Taman Masoka',
+        sceneSetting: 'Negeri Alengka • Taman Masoka',
+        content: `Dewi Sinta ditawan Prabu Dasamuka di Taman Masoka, ditemani Dewi Trijata. Anoman, utusan Prabu Rama, berhasil menemuinya dan menunjukkan cincin Rama sebagai bukti.
 
-Prabu Dasamuka yang murka mengenakan busana perang kebesaran bermahkotakan sepuluh kepala. Ia menaiki kereta kencana dan bersumpah akan menenggelamkan seluruh laskar Ayodya ke dasar samudra.`,
+Sinta menitipkan tanda balasan untuk Rama. Sebelum pulang, Anoman ingin mengukur kekuatan Alengka.`,
       },
       {
         actNumber: 2,
-        actTitle: 'Babak II: Pathet Sanga — Kedahsyatan Aji Pancasona',
-        sceneSetting: 'Palagan Samudra Hindia • Suara Guntur Menggelegar',
-        sceneArtwork: '/images/rahwana-babak-2-full.webp',
-        image: '/images/rahwana-babak-2-full.webp',
-        content: `Pertarungan antara Sri Rama dan Rahwana mengguncang bumi dan langit. Berkali-kali panah sakti Rama memenggal kepala Rahwana, namun berkat Aji Pancasona, setiap kali jasadnya menyentuh tanah bumi, kepala dan tubuhnya menyatu kembali seketika.
+        actTitle: 'Adegan II: Pathet Sanga — Alengka Terbakar',
+        sceneSetting: 'Istana dan Alun-alun Alengka',
+        content: `Anoman mengamuk dan merusak isi istana. Indrajit menghadangnya dan melepaskan panah Nagapasa; Anoman berpura-pura tak berdaya dan dibawa menghadap Dasamuka, yang memerintahkan agar ia dibakar.
 
-Melihat hal itu, Gunawan Wibisana memberi petunjuk kepada Sri Rama bahwa Rahwana hanya dapat dilumpuhkan jika jasadnya ditindih gunung batu sebelum sempat menyentuh tanah.`,
+Namun Anoman tidak terbakar. Ia justru membawa kobaran api itu melompat dari bangunan ke bangunan, hingga seluruh Alengka terbakar, kecuali taman tempat Sinta ditawan.`,
       },
       {
         actNumber: 3,
-        actTitle: 'Babak III: Pathet Manyura — Himpitan Gunung Somawana',
-        sceneSetting: 'Cakrawala Senja Alengka • Kemenangan Kesucian Shinta',
-        sceneArtwork: '/images/rahwana-babak-3-full.webp',
-        image: '/images/rahwana-babak-3-full.webp',
-        content: `Rama melepaskan panah pusaka pamungkas Guwawijaya yang menembus dada Rahwana dan membuatnya terpental ke angkasa. Sebelum tubuh sang raja raksasa menyentuh bumi, Anoman mencabut Gunung Somawana dan menghimpit tubuh Rahwana di bawah bongkahan gunung purba tersebut.
+        actTitle: 'Adegan III: Pathet Sanga — Aji Pancasona',
+        sceneSetting: 'Medan Perang Alengka',
+        content: `Perang besar pecah antara Prabu Rama dan Prabu Dasamuka, dan keduanya sama-sama sakti. Dasamuka memiliki Aji Pancasona, kesaktian yang membuatnya tak dapat mati meski tubuhnya hancur.
 
-Rahwana tak berdaya menanggung beban gunung keangkuhannya sendiri, menandai sirnanya tirani angkara murka dan bersinarnya kembali fajar kesucian Dewi Shinta.`,
+Berkali-kali Dasamuka roboh, dan berkali-kali pula ia bangkit kembali.`,
+      },
+      {
+        actNumber: 4,
+        actTitle: 'Adegan IV: Pathet Manyura — Ditimbun Gunung',
+        sceneSetting: 'Alengka',
+        content: `Menurut tradisi pedalangan, Dasamuka akhirnya terkena pusaka sakti Prabu Rama, panah Guwawijaya. Agar ia tak bangkit lagi, Anoman menimbun tubuhnya dengan gunung.
+
+Dalam sanggit Ki Timbul Hadiprayitno, Dasamuka terkena panah Kyai Gandrung, terjepit dua gunung karang, lalu ditimbun Anoman dengan Gunung Ngungrungan.`,
       },
     ],
     pituturLuhur: {
-      javaneseQuote: 'Sing sapa nandur ngundhuh, angkara murka bakal sirna dening budi pekerti kang luhur.',
-      translation: 'Siapa yang menanam akan menuai, segala kezaliman pasti akan binasa oleh budi pekerti yang luhur.',
-      moralLesson: 'Kekuasaan dan kesaktian tanpa kendali moral laksana api yang membinasakan pemiliknya sendiri.',
+      javaneseQuote: 'Suradira jayaningrat lebur dening pangastuti.',
+      translation: 'Segala keberanian, kekuasaan, dan kejayaan akan luluh oleh kelembutan dan kebaikan budi.',
+      moralLesson: 'Angkara murka sekuat apa pun pada akhirnya runtuh oleh kebenaran.',
     },
+    versionNote:
+      'Bagian Anoman di Alengka mengikuti ringkasan lakon Banjaran Sinta dalam jurnal Wayang Nusantara. Akhir Dasamuka mengikuti tradisi pedalangan yang dicatat jurnal yang sama, beserta sanggit Ki Timbul Hadiprayitno. Taman tempat Sinta ditawan juga disebut Taman Argasoka. Kalimat narasi dalam buku ini adalah penceritaan ulang Wayang Jawi berdasarkan sumber-sumber tersebut, bukan transkrip pementasan.',
+    references: [
+      { label: 'Jurnal Wayang Nusantara, ISI Yogyakarta', detail: 'Setyoko & Aris Wahyudi (2020), gugurnya Dasamuka dalam lakon Banjaran Sinta.', url: 'journal.isi.ac.id', href: 'https://journal.isi.ac.id/index.php/wayang/article/download/4952/2148' },
+      { label: 'Wikipedia bahasa Indonesia', detail: '"Rahwana": Aji Pancasona dan kematian dalam Ramayana.', url: 'id.wikipedia.org/wiki/Rahwana', href: 'https://id.wikipedia.org/wiki/Rahwana' },
+      { label: 'Metro TV News', detail: '"Pagar Laut Alengka": Anoman membakar Alengka.', url: 'metrotvnews.com', href: 'https://metrotvnews.com/read/NnjCe9xj-pagar-laut-alengka' },
+    ],
     featured: false,
   },
 
@@ -635,63 +726,63 @@ Rahwana tak berdaya menanggung beban gunung keangkuhannya sendiri, menandai sirn
     id: 'resi-drona-gugur',
     slug: 'resi-drona-gugur',
     tokohSlug: 'resi-drona',
-    title: 'Lakon Drona Gugur (Tragedi Sokalima)',
+    title: 'Lakon Durna Gugur',
     javaneseTitle: 'ꦭꦏꦺꦴꦤ꧀ꦢꦿꦺꦴꦤꦒꦸꦒꦸꦂ',
     category: 'mahabharata',
     categoryLabel: 'Mahabharata',
-    mainCharacter: 'Resi Drona (Begawan Durna)',
-    characterRole: 'Pujangga Hastina • Guru Besar Sokalima',
-    supportingCharacters: ['Raden Drestajumena', 'Prabu Puntadewa', 'Aswatama', 'Prabu Kresna'],
+    mainCharacter: 'Resi Durna (Drona)',
+    characterRole: 'Guru Pandawa dan Korawa • Senapati Korawa',
+    supportingCharacters: ['Prabu Kresna', 'Bima', 'Prabu Yudistira', 'Drestadyumna', 'Prabu Ekalaya'],
     castProfiles: [
-      { name: 'Resi Drona', role: 'Guru Agung Senapati Kurawa', description: 'Guru sakti para ksatria Pandawa dan Kurawa yang terikat sumpah membela takhta Hastina.' },
-      { name: 'Raden Drestajumena', role: 'Senapati Agung Pandawa', description: 'Putra Prabu Drupada yang ditakdirkan dewata mengakhiri riwayat Begawan Drona.' },
+      { name: 'Resi Durna', role: 'Senapati Korawa', description: 'Guru yang sangat sakti, sombong, namun cakap.' },
+      { name: 'Prabu Kresna', role: 'Penasihat Pandawa', description: 'Menyusun siasat gajah Aswatama.' },
+      { name: 'Prabu Yudistira', role: 'Sulung Pandawa', description: 'Menjawab "Aswatama mati" ketika Durna bertanya.' },
+      { name: 'Drestadyumna', role: 'Senapati Pandawa', description: 'Putra Prabu Drupada yang menebas Durna.' },
     ],
-    readingTime: '6 Menit Baca',
-    tagline: 'Dilema Moral Sang Guru Agung di Balik Kabut Tragedi Perang Suci',
+    readingTime: '5 Menit Baca',
+    tagline: 'Guru Sakti yang Runtuh oleh Kabar Kematian Putranya',
     synopsis:
-      'Kisah gugurnya Begawan Drona pada hari ke-15 Bharatayuddha setelah kehilangan semangat bertarung akibat kabar kematian "Hestitama", hingga pasrah menjemput takdir di tangan Drestajumena.',
-    coverImage: '/images/stories/bisma-gugur.webp',
-    sulukOpening:
-      'Suluk • "Sokalima layu kabur kanginan, panah Cundamanik pedhot ing tawang, guru agung pasrah ing astane Hyang Widdhi."',
+      'Resi Durna memimpin Korawa sebagai senapati hingga Pandawa kewalahan. Atas siasat Kresna, Bima membunuh gajah bernama Aswatama, dan kabar kematian "Aswatama" membuat Durna kehilangan semangat. Saat bersemadi, ia ditebas Drestadyumna.',
+    coverImage: '/images/resi-drona-babak-1-full.webp',
+    sulukOpening: '',
     culturalSignificance:
-      'Tragedi kemanusiaan paling mendalam mengenai keterikatan orang tua pada anak (kasih sayang buta) dan dilema moral antara kewajiban profesi serta kebenaran dharma.',
+      'Dalam Mahabharata, Durna gugur karena siasat Pandawa. Pedalangan Jawa menambahkan bahwa kematiannya adalah balasan Prabu Ekalaya yang arwahnya merasuki Drestadyumna. Di Jawa, Durna digambarkan sombong dan keras, tetapi sangat cakap.',
     acts: [
       {
         actNumber: 1,
-        actTitle: 'Babak I: Pathet Nem — Kedahsyatan Senapati Agung Sokalima',
-        sceneSetting: 'Tenda Kurusetra • Fajar Hari ke-15 Perang',
-        sceneArtwork: '/images/resi-drona-babak-1-full.webp',
-        image: '/images/resi-drona-babak-1-full.webp',
-        content: `Setelah gugurnya Bisma, Begawan Drona diangkat menjadi panglima tertinggi bala tentara Kurawa. Dengan pusaka panah Cundamanik dan ajian Danurweda, sang guru tua menyapu bersih sayap pertahanan prajurit Pandawa.
+        actTitle: 'Adegan I: Pathet Nem — Senapati Agung Korawa',
+        sceneSetting: 'Medan Baratayuda • Hari ke-11 hingga ke-15',
+        content: `Sejak hari ke-11 Baratayuda, Resi Durna memimpin pasukan Korawa sebagai senapati. Guru para Pandawa dan Korawa itu begitu sakti hingga barisan Pandawa kewalahan menghadapinya.
 
-Tiada seorang pun ksatria Pandawa yang sanggup membendung kepiawaian guru mereka sendiri dalam meracik strategi perang.`,
+Prabu Kresna pun menyusun siasat: Durna harus kehilangan semangat bertempurnya.`,
       },
       {
         actNumber: 2,
-        actTitle: 'Babak II: Pathet Sanga — Siasat Gajah Hestitama',
-        sceneSetting: 'Tengah Medan Tempur Kurusetra • Debu Mengaburkan Pandangan',
-        sceneArtwork: '/images/resi-drona-babak-2-full.webp',
-        image: '/images/resi-drona-babak-2-full.webp',
-        content: `Prabu Kresna merancang siasat untuk mematahkan konsentrasi batin sang guru. Bima membunuh gajah perang perkasa milik Prabu Indrajanu yang bernama Hestitama.
+        actTitle: 'Adegan II: Pathet Sanga — Gajah Bernama Aswatama',
+        sceneSetting: 'Medan Baratayuda • Hari ke-15',
+        content: `Atas perintah Kresna, Bima membunuh seekor gajah bernama Aswatama, nama yang sama dengan putra Durna, lalu berteriak bahwa Aswatama telah mati. Durna yang terguncang bertanya kepada Yudistira.
 
-Seluruh laskar bersorak: "Aswatama gugur!". Mendengar nama putranya disebut tewas, Drona gemetar dan mendekati Prabu Puntadewa yang dikenal tidak pernah berbohong. Puntadewa menjawab dengan suara pelan: "Hestitama (gajah) kang pejah", namun kata "gajah" tersamarkan oleh tabuhan genderang perang Kresna.`,
+Yudistira menjawab, "Aswatama mati," lalu menambahkan "naro va, kunjaro va": entah manusia, entah gajah.`,
       },
       {
         actNumber: 3,
-        actTitle: 'Babak III: Pathet Manyura — Kelepasan Sukma Sang Resi',
-        sceneSetting: 'Medan Laga Kurusetra • Senja Hari ke-15',
-        sceneArtwork: '/images/resi-drona-babak-3-full.webp',
-        image: '/images/resi-drona-babak-3-full.webp',
-        content: `Drona meletakkan senjatanya dan duduk bermeditasi di atas keretanya untuk melepaskan sukmanya ke alam kelanggengan.
+        actTitle: 'Adegan III: Pathet Manyura — Gugurnya Sang Guru',
+        sceneSetting: 'Medan Baratayuda',
+        content: `Mengira putranya telah tewas, Durna kehilangan semangat bertempur dan memilih bersemadi. Dalam keadaan itu, Drestadyumna, putra Prabu Drupada dan senapati Pandawa, menebasnya dengan pedang.
 
-Dalam keadaan hening tanpa perlawanan, Raden Drestajumena melompat dan memenggal leher sang Begawan, menuntaskan takdir kelahiran mereka. Sukma Sang Resi Drona melesat menuju swargaloka diiringi taburan bunga para dewa.`,
+Menurut pedalangan Jawa, kematian Durna adalah pembalasan Prabu Ekalaya, raja Paranggelung, yang arwahnya merasuki tubuh Drestadyumna.`,
       },
     ],
     pituturLuhur: {
-      javaneseQuote: 'Tresna marang anak aja nganti nglalekake bebener, darmaning guru iku suci tanpa pamrih.',
-      translation: 'Kasih sayang kepada anak jangan sampai membutakan kebenaran, kewajiban seorang guru adalah suci tanpa pamrih.',
-      moralLesson: 'Ilmu dan keahlian tertinggi harus disertai kejernihan batin dalam membedakan kesetiaan sejati dari belenggu keduniawian.',
+      javaneseQuote: 'Ngundhuh wohing pakarti.',
+      translation: 'Setiap orang akan menuai buah dari perbuatannya sendiri.',
+      moralLesson: 'Kepandaian setinggi apa pun tidak menghapus akibat dari perbuatan di masa lalu.',
     },
+    versionNote:
+      'Alur mengikuti ringkasan Wikipedia tentang Drona, yang memuat versi Mahabharata dan versi pedalangan Jawa. Nama gajah dalam kisah ini adalah Aswatama. Kalimat narasi dalam buku ini adalah penceritaan ulang Wayang Jawi berdasarkan sumber tersebut, bukan transkrip pementasan.',
+    references: [
+      { label: 'Wikipedia bahasa Indonesia', detail: '"Drona": kematian Durna dan versi pedalangan Jawa.', url: 'id.wikipedia.org/wiki/Drona', href: 'https://id.wikipedia.org/wiki/Durna' },
+    ],
     featured: false,
   },
 ];
