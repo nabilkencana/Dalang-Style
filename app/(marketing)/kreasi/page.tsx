@@ -4,7 +4,7 @@ import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { StoryCatalog } from '@/components/story/StoryCatalog';
 import { StoryReader } from '@/components/story/StoryReader';
-import TigerTearReveal from '@/components/ui/tiger-tear-reveal';
+import KatalogKelir from '@/components/views/KatalogKelir';
 import {
   WAYANG_STORIES,
   getStoryBySlug,
@@ -35,6 +35,10 @@ function StoryPageContent() {
       const match =
         getStoryBySlug(storySlugParam) ||
         WAYANG_STORIES.find((s) => s.title.toLowerCase().includes(storySlugParam.toLowerCase()));
+      if (match?.slug === 'semar-mbangun-kayangan') {
+        router.replace('/kreasi/semar-mbangun-kayangan');
+        return;
+      }
       if (match) {
         setActiveStory(match);
         scrollToPageTop(true);
@@ -43,11 +47,15 @@ function StoryPageContent() {
       setActiveStory(null);
       scrollToPageTop(true);
     }
-  }, [storySlugParam]);
+  }, [storySlugParam, router]);
 
   const handleSelectStory = (story: WayangStoryItem) => {
     if (story.slug === 'dewa-ruci') {
       router.push('/kreasi/pentas-dewa-ruci');
+      return;
+    }
+    if (story.slug === 'semar-mbangun-kayangan') {
+      router.push('/kreasi/semar-mbangun-kayangan');
       return;
     }
     setActiveStory(story);
@@ -62,22 +70,12 @@ function StoryPageContent() {
   };
 
   return (
-    <div className="relative min-h-screen text-[#f4e7cd] overflow-x-hidden selection:bg-[#dedf42] selection:text-black font-sans bg-[#000000]">
-      {/* ── Background Subtle Theatrical Ambient Grid ── */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        {/* Top Center Blencong Spotlight Glow */}
-        <div
-          className="absolute -top-40 left-1/2 -translate-x-1/2 w-[1100px] h-[600px] rounded-full blur-[140px] opacity-25"
-          style={{
-            background: 'radial-gradient(ellipse at center, rgba(222, 223, 66, 0.6) 0%, rgba(222, 223, 66, 0.1) 50%, transparent 75%)',
-          }}
-        />
-        {/* Subtle Heritage Dot Grid */}
-        <div className="absolute inset-0 bg-repeat opacity-[0.03] bg-[radial-gradient(#dedf42_1px,transparent_1px)] [background-size:24px_24px]" />
-      </div>
+    <div className="relative min-h-screen bg-[#050303] text-[#f4e7cd] overflow-x-clip selection:bg-[#dedf42] selection:text-black font-sans">
+      {/* Ambient stage vignette, shared with /katalog and /berita */}
+      <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_rgba(222,223,66,0.08)_0%,_rgba(11,6,4,0.7)_50%,_#050303_100%)]" />
+      <div className="pointer-events-none fixed inset-0 z-0 bg-repeat opacity-[0.03] bg-[radial-gradient(#dedf42_1px,transparent_1px)] [background-size:24px_24px]" />
 
       {activeStory ? (
-        /* ── Full Experience Story Reader View (Matching /tokoh/[slug]) ── */
         <div className="relative z-10 w-full">
           <StoryReader
             story={activeStory}
@@ -86,29 +84,18 @@ function StoryPageContent() {
           />
         </div>
       ) : (
-        /* ── Catalog Overview View ── */
         <div className="relative z-10 w-full">
-          {/* 1. Full-Width Pinned Wayang Tear Reveal Hero Section */}
-          <div className="w-full">
-            <TigerTearReveal
-              word="WAYANG"
-              tagline="PUSTAKA KISAH • SASTRA PEDALANGAN"
-              ink="#dedf42"
-              paper="#0b0604"
-              taglineColor="#cdb894"
-              eyeColor="#f0a526"
-              furColor="#d9832c"
-              height="80svh"
-              pin={true}
-              pinDistance={1000}
-              className="w-full"
+          {/* Hero: the kelir lit by the blencong */}
+          <div className="px-4 sm:px-6 md:px-8 lg:px-10 pt-24 sm:pt-28">
+            <KatalogKelir
+              gsapPrefix="kreasi"
+              aksara="ꦥꦸꦱ꧀ꦠꦏ ꦭꦏꦺꦴꦤ꧀ ꦮꦪꦁ"
+              title="Pustaka Lakon Wayang"
+              subtitle="Sembilan lakon dari jagad pakeliran, dituturkan ulang babak demi babak. Pilih satu kisah, lalu baca atau masuki pentasnya."
             />
           </div>
 
-          {/* 2. Story Catalog Grid Section (Full-Width aligned with Wayang section above) */}
-          <div className="w-full px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 pb-28 pt-6 sm:pt-8 space-y-12 sm:space-y-16">
-            <StoryCatalog onSelectStory={handleSelectStory} />
-          </div>
+          <StoryCatalog onSelectStory={handleSelectStory} />
         </div>
       )}
     </div>

@@ -6,7 +6,20 @@ import { useEffect, useRef } from 'react';
  * Hero styled as a wayang kelir: a cloth screen lit from above by the blencong.
  * The title is the cast shadow; moving the mouse moves the lamp, so the shadow slides the other way.
  */
-export default function KatalogKelir() {
+interface KatalogKelirProps {
+  aksara?: string;
+  title?: string;
+  subtitle?: string;
+  /** Prefix for data-gsap hooks so each page's animation controller targets its own kelir. */
+  gsapPrefix?: string;
+}
+
+export default function KatalogKelir({
+  aksara = 'ꦏꦠꦭꦺꦴꦒ꧀ ꦠꦺꦴꦏꦺꦴꦃ ꦮꦪꦁ',
+  title = 'Katalog Tokoh Pewayangan',
+  subtitle = 'Sembilan tokoh dari panggung wayang kulit Jawa: punakawan, satria Pandawa, raja, dan begawan. Pilih satu untuk membaca asal-usul, watak, dan pusakanya.',
+  gsapPrefix = 'katalog',
+}: KatalogKelirProps) {
   const kelirRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef(0);
 
@@ -42,31 +55,30 @@ export default function KatalogKelir() {
 
       <div className="kelir-cloth relative overflow-hidden px-5 sm:px-10 pt-9 sm:pt-12 md:pt-14 pb-10 sm:pb-14 md:pb-16 text-center shadow-[inset_0_0_50px_rgba(36,19,10,0.45)]">
         {/* Lamp not yet lit; GSAP fades this out on load */}
-        <div data-gsap="katalog-kelir-unlit" className="absolute inset-0 bg-[#050303] opacity-0 pointer-events-none" />
+        <div data-gsap={`${gsapPrefix}-kelir-unlit`} className="absolute inset-0 bg-[#050303] opacity-0 pointer-events-none" />
         {/* Oil-flame flicker */}
         <div className="kelir-flicker absolute inset-0 bg-[#2a1405] pointer-events-none" />
 
         <p
-          data-gsap="katalog-aksara"
+          data-gsap={`${gsapPrefix}-aksara`}
           lang="jv"
           className="kelir-shadow relative font-serif text-base sm:text-lg md:text-xl tracking-[0.2em] opacity-75"
         >
-          ꦏꦠꦭꦺꦴꦒ꧀ ꦠꦺꦴꦏꦺꦴꦃ ꦮꦪꦁ
+          {aksara}
         </p>
 
         <h1
-          data-gsap="katalog-title"
+          data-gsap={`${gsapPrefix}-title`}
           className="kelir-shadow relative font-playfair font-normal text-[2.45rem] leading-[0.95] sm:text-6xl md:text-7xl tracking-tight mt-2.5 sm:mt-3"
         >
-          Katalog Tokoh Pewayangan
+          {title}
         </h1>
 
         <p
-          data-gsap="katalog-subtitle"
+          data-gsap={`${gsapPrefix}-subtitle`}
           className="relative mx-auto mt-4 sm:mt-5 max-w-lg font-sans text-sm sm:text-[15px] leading-relaxed text-[#2c180c]"
         >
-          Sembilan tokoh dari panggung wayang kulit Jawa: punakawan, satria Pandawa, raja, dan
-          begawan. Pilih satu untuk membaca asal-usul, watak, dan pusakanya.
+          {subtitle}
         </p>
       </div>
 

@@ -43,6 +43,10 @@ export interface WayangStoryItem {
     moralLesson: string;
   };
   culturalSignificance?: string;
+  /** How this retelling relates to the dalang versions it draws on. */
+  versionNote?: string;
+  /** `url` is the short form printed on the page, `href` the full link it opens. */
+  references?: { label: string; detail: string; url: string; href: string }[];
   featured?: boolean;
 }
 
@@ -139,51 +143,100 @@ Secara ajaib, di dalam ruang kecil itu Bima justru menyaksikan jagat raya yang m
     categoryLabel: 'Punakawan',
     mainCharacter: 'Kyai Semar',
     characterRole: 'Punakawan • Pamong Para Ksatria',
-    supportingCharacters: ['Petruk', 'Gareng', 'Bagong', 'Batara Guru'],
-    castProfiles: [
-      { name: 'Kyai Semar', role: 'Penjelmaan Batara Ismaya', description: 'Pamong agung berhati tulus pembimbing para satria menegakkan keadilan rakyat.' },
-      { name: 'Batara Guru', role: 'Raja Jonggring Saloka', description: 'Penguasa kayangan yang diuji kesadaran moralnya oleh Sang Semar.' },
+    supportingCharacters: [
+      'Prabu Kresna',
+      'Prabu Puntadewa',
+      'Batara Guru',
+      'Batara Narada',
+      'Resi Durna',
+      'Abimanyu',
+      'Antareja',
+      'Gatotkaca',
+      'Petruk',
+      'Gareng',
+      'Bagong',
     ],
-    readingTime: '6 Menit Baca',
-    tagline: 'Kritik Luhur Pamong Rakyat untuk Membangun Jiwa Pemimpin Bangsa',
+    castProfiles: [
+      { name: 'Kyai Semar', role: 'Penjelmaan Batara Ismaya', description: 'Pamong para Pandawa yang ingin "membangun kahyangan" dengan meminjam pusaka Jamus Kalimasada.' },
+      { name: 'Prabu Kresna', role: 'Raja Dwarawati, Penasihat Pandawa', description: 'Mencurigai niat Semar, mengadukannya ke Batara Guru, dan murka ketika tidak didukung.' },
+      { name: 'Batara Guru', role: 'Raja Jonggring Saloka', description: 'Adik Semar (Ismaya) yang turun ke Karangkadempel lalu menyadari kekeliruannya.' },
+      { name: 'Prabu Puntadewa', role: 'Raja Amarta', description: 'Pemilik Jamus Kalimasada yang akhirnya meminjamkan pusaka itu kepada Semar.' },
+    ],
+    readingTime: '8 Menit Baca',
+    tagline: 'Kahyangan Sejati Dibangun di Dalam Jiwa Para Pemimpin',
     synopsis:
-      'Kisah Kyai Semar yang berniat "membangun kayangan" bukan dengan istana megah berbatu permata, melainkan membangun budi pekerti, moralitas, dan ketenteraman batin para pemimpin di muka bumi.',
+      'Kyai Semar hendak meminjam pusaka Jamus Kalimasada untuk "membangun kahyangan". Prabu Kresna curiga dan mengadukannya ke Batara Guru, hingga lahir sayembara bunga Jati Wasesa. Pada akhirnya terungkap: kahyangan yang dibangun Semar adalah jiwa para pemimpin yang jernih.',
     coverImage: '/images/stories/semar-mbangun-kayangan.webp',
     sulukOpening:
-      'Suluk • "Kuncung putih rupa Semar Badranaya, tangis rakyat dadi sumpahing praja, mbangun kayangan jroning wardaya."',
+      'Pitutur Jawa • "Memayu hayuning bawana, ambrasta dur hangkara." — memperindah keindahan dunia, memberantas angkara murka.',
     culturalSignificance:
-      'Lakon Carangan adiluhung yang menyindir para penguasa yang kerap membangun proyek fisik megah namun melupakan kemakmuran dan akhlak rakyat kecil.',
+      'Lakon carangan, yakni gubahan para dalang di luar pakem Mahabharata, yang dipentaskan banyak dalang dengan sanggit masing-masing. Kahyangan di sini menjadi perlambang jiwa para pemimpin. Bahkan Kresna yang bijak pun bisa keliru menilai niat tulus seorang abdi.',
     acts: [
       {
         actNumber: 1,
-        actTitle: 'Babak I: Pathet Nem — Keresahan Dusun Karang Kabadan',
-        sceneSetting: 'Dusun Karangklesem • Suasana Paceklik dan Kegalauan Semar',
-        content: `Di padepokan Karang Kabadan, Semar duduk termenung memandang sawah ladang yang kering kerontang. Korupsi merajalela di kerajaan, para satria sibuk berebut kuasa, dan rakyat kecil menderita kelaparan. 
+        actTitle: 'Adegan I: Pathet Nem — Pusaka yang Diperebutkan',
+        sceneSetting: 'Jejer Negeri Amarta • Pasewakan Prabu Puntadewa',
+        content: `Di balairung Amarta, Prabu Puntadewa dihadap Prabu Kresna dan para Pandawa. Datanglah Resi Durna, diutus Prabu Duryudana untuk meminjam pusaka Jamus Kalimasada. Tak lama Petruk menghadap membawa pesan ayahnya, Kyai Semar: pusaka yang sama hendak dipinjam, sebab Semar ingin "mbangun kahyangan".
 
-Semar mengumpulkan ketiga anaknya: Gareng, Petruk, dan Bagong. Ia mengumumkan rencananya untuk "membangun kayangan". Gareng dan Petruk sempat bingung, mengira Semar ingin membangun gedung bertingkat di atas awan, namun Bagong mengerti bahwa maksud ayahnya adalah membangun kembali fondasi moral bangsa yang telah runtuh.`,
+Kresna curiga. Bagaimana mungkin seorang abdi hendak membangun kahyangan? Ia menolak permintaan itu dan berangkat ke Jonggring Saloka untuk mengadu kepada Batara Guru. Di kedaton, Puntadewa yang gundah melepas busana kebesarannya, mengenakan busana pendeta, lalu memohon petunjuk dewata.`,
       },
       {
         actNumber: 2,
-        actTitle: 'Babak II: Pathet Sanga — Geger Jonggring Saloka',
-        sceneSetting: 'Kahyang Suralaya • Balairung Batara Guru',
-        content: `Kabar rencana Semar terdengar hingga ke Kahyangan Jonggring Saloka. Batara Guru dan Batara Narada merasa tersinggung dan cemas, mengira Semar hendak mengudeta takhta para dewa.
+        actTitle: 'Adegan II: Pathet Nem — Sayembara Bunga Jati Wasesa',
+        sceneSetting: 'Paseban Njawi Amarta • Padukuhan Karangkadempel',
+        content: `Di paseban luar, Gareng, Petruk, dan Bagong bersama Anoman berhadapan dengan Durna, Sengkuni, dan para Korawa. Keributan pecah hingga Werkudara datang melerai. Kresna lalu menetapkan syarat: siapa yang mampu membawa bunga Jati Wasesa, dialah yang berhak meminjam Jamus Kalimasada.
 
-Para dewa mengirim pasukan dewata bersenjata lengkap untuk menggagalkan niat Semar. Namun ketika berhadapan dengan Semar, sang penjelmaan Batara Ismaya mengeluarkan Aji Pangabaran. Tubuh tambun Semar membesar memenuhi angkasa, memancarkan sinar putih menyilaukan yang melumpuhkan kesombongan dewa-dewa kayangan.`,
+Para punakawan pulang ke Karangkadempel dan melapor kepada Semar. Mendengar sayembara itu, tiga satria muda, yaitu Abimanyu, Antareja, dan Gatotkaca, menyanggupi untuk mencarikan bunga tersebut demi Kyai Semar.`,
       },
       {
         actNumber: 3,
-        actTitle: 'Babak III: Pathet Manyura — Pencerahan Takhta Para Satria',
-        sceneSetting: 'Balairung Amarta • Penyatuan Batin Satria dan Pamong',
-        content: `Batara Guru akhirnya bersujud memohon ampun kepada kakaknya, Sang Ismaya. Semar menegaskan bahwa kayangan sejati bukanlah istana emas di langit, melainkan hati nurani para pemimpin yang jujur, bersih, dan berpihak kepada rakyat jelata.
+        actTitle: 'Adegan III: Pathet Sanga — Perburuan di Tluki Seta',
+        sceneSetting: 'Hutan Belantara • Kerajaan Tluki Seta • Saptapratala',
+        content: `Di tengah hutan, Abimanyu dan Gatotkaca dihadang prajurit Tluki Seta. Pertempuran sengit terjadi, dan Abimanyu diculik oleh Sinduragen. Di Tluki Seta, Godakesa yang menyimpan bunga Jati Wasesa menolak menyerahkannya.
 
-Para Pandawa berikrar kembali memurnikan niat mereka sebagai pelayan rakyat, dan fajar kedamaian pun kembali menyinari bumi Nusantara.`,
+Batara Yamadipati, sang penjaga, memutuskan bahwa bunga itu menjadi hak Abimanyu, yang segera membawanya ke Karangkadempel. Jauh di bawah bumi, di Saptapratala, Sang Hyang Antaboga pun menyerahkan bunga Jati Wasesa kepada Antareja.`,
+      },
+      {
+        actNumber: 4,
+        actTitle: 'Adegan IV: Pathet Sanga — Murka Kresna di Jonggring Saloka',
+        sceneSetting: 'Kahyangan Jonggring Saloka • Balairung Batara Guru',
+        content: `Di Jonggring Saloka, Kresna mendesak Batara Guru agar menggagalkan niat Semar. Namun Batara Guru tidak sependapat dengannya. Kresna murka. Ia berubah wujud dalam amarah yang dahsyat hingga para dewa lari ketakutan ke segala penjuru.
+
+Batara Narada datang menenangkan amarah Kresna. Untuk menuntaskan perkara, Batara Guru bersama Narada turun dari kahyangan menuju Karangkadempel, hendak menanyai Semar secara langsung.`,
+      },
+      {
+        actNumber: 5,
+        actTitle: 'Adegan V: Pathet Manyura — Kahyangan di Dalam Jiwa',
+        sceneSetting: 'Padukuhan Karangkadempel • Semar Menghadapi Batara Guru',
+        content: `Di Karangkadempel, Batara Guru dan Narada berbantah dengan Semar tentang niatnya membangun kahyangan. Semar menjelaskan dengan tenang: kahyangan yang ia maksud bukanlah istana di langit, melainkan budi pekerti dan ketenteraman jiwa para Pandawa, para pemimpin yang kelak mengayomi rakyat.
+
+Mendengar penjelasan itu, Batara Guru menyadari kekeliruannya. Ia memohon maaf kepada Semar, Batara Ismaya, kakaknya sendiri, lalu kembali ke kahyangan. Prabu Puntadewa pun meminjamkan Jamus Kalimasada kepada Semar.`,
+      },
+      {
+        actNumber: 6,
+        actTitle: 'Adegan VI: Pathet Manyura — Kembalinya Dewi Sri dan Sadana',
+        sceneSetting: 'Padukuhan Karangkadempel • Syukuran Para Kawula',
+        content: `Bunga Jati Wasesa yang dibawa Abimanyu dan Antareja menjelma menjadi Dewi Sri dan Raden Sadana, lambang kesuburan dan kemakmuran. Godakesa dan Sinduragen pun kembali ke wujud aslinya: Arjuna dan Dewi Kanastren.
+
+Seluruh kawula Karangkadempel bersuka cita menyambut kembalinya Sri dan Sadana. Kahyangan yang dibangun Semar telah berdiri, bukan dari batu dan emas, melainkan dari jiwa para pemimpin yang kembali jernih dan rakyat yang hidup makmur.`,
       },
     ],
     pituturLuhur: {
       javaneseQuote: 'Urip iku urup, dudu mung golek arta lan pangkat nanging migunani marang sesama.',
       translation: 'Hidup itu menyala, bukan semata mencari harta dan jabatan, melainkan berguna memberi terang bagi sesama.',
-      moralLesson: 'Kemakmuran sejati suatu bangsa berakar dari kemuliaan budi dan keadilan para pemimpinnya.',
+      moralLesson: 'Kemuliaan sebuah negeri tidak dibangun dari istana megah, melainkan dari jiwa jujur para pemimpinnya.',
     },
+    versionNote:
+      'Alur mengikuti susunan adegan lakon Semar Mbangun Kahyangan gagrag Surakarta (Pathet Nem, Sanga, Manyura). Setiap dalang memiliki sanggit sendiri. Pada versi Ki Anom Dwijo Kangko, misalnya, Semar menyucikan jiwa Pandawa yang diadu domba Begawan Jati Sampurna. Kalimat narasi dalam buku ini adalah penceritaan ulang Wayang Jawi berdasarkan sumber-sumber tersebut, bukan transkrip pementasan.',
+    references: [
+      { label: 'Digital Wayang Encyclopedia', detail: 'Susunan 10 adegan dan daftar tokoh lakon.', url: 'villaorlado.github.io/wayangnetworks', href: 'https://villaorlado.github.io/wayangnetworks/html/lakonPages/Semar_mBangun_Kayangan.html' },
+      { label: 'Pemprov Jawa Tengah', detail: 'Pementasan Ki Anom Dwijo Kangko, Demak, 2017.', url: 'jatengprov.go.id', href: 'https://jatengprov.go.id/publik/sing-salah-bakal-seleh' },
+      { label: 'Jurnal Lakon, ISI Surakarta', detail: '"Asal-Usul Mitos Tokoh Semar" (Ismaya & Manikmaya).', url: 'jurnal.isi-ska.ac.id', href: 'https://jurnal.isi-ska.ac.id/index.php/lakon/article/download/5448/3643/15461' },
+      { label: 'Digital Library UIN Sunan Kalijaga', detail: 'Skripsi lakon carangan versi Ki Warseno Slenk.', url: 'digilib.uin-suka.ac.id', href: 'https://digilib.uin-suka.ac.id/id/eprint/39427/1/16410003_BAB-I_ATAU_IV_DAFTAR-PUSTAKA.pdf' },
+      { label: 'Jurnal Bastra, Unipa Surabaya', detail: 'Dekonstruksi tokoh Kresna dalam lakon ini.', url: 'jurnal.unipasby.ac.id', href: 'https://jurnal.unipasby.ac.id/bastra/article/download/6977/4648/22992' },
+      { label: 'Jurnal Studi Komunikasi, Unitomo', detail: 'Kajian pementasan Ki Hadi Soegito.', url: 'ejournal.unitomo.ac.id', href: 'https://ejournal.unitomo.ac.id/index.php/jsk/article/download/8668/4287' },
+      { label: 'Repository Universitas Gadjah Mada', detail: 'Kajian lakon sajian Ki Seno Nugroho.', url: 'etd.repository.ugm.ac.id', href: 'https://etd.repository.ugm.ac.id/home/detail_pencarian_downloadfiles/1615824' },
+    ],
     featured: false,
   },
 
