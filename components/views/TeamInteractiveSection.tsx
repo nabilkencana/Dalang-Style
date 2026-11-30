@@ -101,6 +101,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
     heightClass: 'h-[86%] lg:h-[88%]',
     aspectRatio: '531/1357',
     zIndex: 20,
+    socials: {
+      linkedin: 'https://www.linkedin.com/in/agnethashei',
+      instagram: 'https://instagram.com/keitsku',
+    },
   },
 ];
 export default function TeamInteractiveSection() {
