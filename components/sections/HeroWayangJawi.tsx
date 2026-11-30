@@ -18,7 +18,7 @@ export interface HeroWayangJawiProps {
 }
 
 export default function HeroWayangJawi({
-  videoSrc = '/videos/hero-dalang-loop.mp4',
+  videoSrc = '/videos/hero-gesture-preview.mp4',
   taglineText = {
     normal1: 'Menghidupkan',
     highlight: 'seni wayang kulit',
@@ -37,16 +37,16 @@ export default function HeroWayangJawi({
         loop
         playsInline
         preload="auto"
-        poster="/images/hero-dancers-backdrop.webp"
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none brightness-[1.18] contrast-[1.05] transform-gpu will-change-transform"
+        poster="/images/hero-gesture-preview.webp"
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none brightness-[1.08] transform-gpu will-change-transform"
       >
         <source src={videoSrc} type="video/mp4" />
         <track kind="captions" src="data:text/vtt,WEBVTT" label="ambient" default />
       </video>
 
       {/* ── Soft Vignette Overlays (Gentle contrast for bottom text while keeping the Dalang bright & clearly visible) ── */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none z-10" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent pointer-events-none z-10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent pointer-events-none z-10" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-transparent pointer-events-none z-10" />
       {/* ── Bottom Content Container (Exact Studiova Reference Structure) ── */}
       <div className="relative z-20 w-full px-6 sm:px-10 md:px-14 lg:px-16 xl:px-20 pb-10 sm:pb-14 md:pb-16 pt-32">
         <div className="flex flex-col gap-6 sm:gap-8">
@@ -79,7 +79,7 @@ export default function HeroWayangJawi({
                 />
               </svg>
             </div>
-            <p className="text-white/80 text-sm sm:text-base md:text-lg font-sans leading-relaxed font-normal">
+            <p className="text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_0_16px_rgba(0,0,0,0.8)] text-sm sm:text-base md:text-lg font-sans leading-relaxed font-normal">
               {taglineText.normal1}{' '}
               <span className="text-[#dedf42] font-semibold">
                 {taglineText.highlight}

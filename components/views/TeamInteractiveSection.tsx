@@ -20,10 +20,6 @@ export interface TeamMember {
   heightClass: string;
   aspectRatio: string;
   zIndex: number;
-  /** Portrait is a stand-in silhouette until the real photo arrives. */
-  placeholder?: boolean;
-  /** Extra classes for the figure, e.g. a phone-only stacking override. */
-  className?: string;
   socials?: {
     github?: string;
     linkedin?: string;
@@ -41,7 +37,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     focus: 'AI Architecture & Fullstack Engineering',
     school: 'SMK Telkom Malang (RPL)',
     equipment: 'BOSCH Diagnostic Rig & Core Controller',
-    positionClass: 'left-[1%] sm:left-[3%] md:left-[4%] lg:left-[5%]',
+    positionClass: 'left-0',
     heightClass: 'h-[80%] sm:h-[82%] lg:h-[85%]',
     aspectRatio: '342/955',
     zIndex: 10,
@@ -61,7 +57,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     focus: 'Creative Direction & Motion Design',
     school: 'SMK Telkom Malang (RPL)',
     equipment: 'Optical Power Meter & Wire Tool',
-    positionClass: 'left-[20%] sm:left-[21%] md:left-[22%] lg:left-[23%]',
+    positionClass: 'left-[10%] lg:left-[12.8%] xl:left-[16.5%]',
     heightClass: 'h-[84%] sm:h-[86%] lg:h-[89%]',
     aspectRatio: '863/1834',
     zIndex: 25,
@@ -81,7 +77,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     focus: 'System Architecture & Cultural Research',
     school: 'SMK Telkom Malang (RPL)',
     equipment: 'Structural Precision Mallet',
-    positionClass: 'right-[1%] sm:right-[3%] md:right-[4%] lg:right-[5%]',
+    positionClass: 'right-0',
     heightClass: 'h-[90%] sm:h-[92%] lg:h-[95%]',
     aspectRatio: '963/1864',
     zIndex: 15,
@@ -95,21 +91,16 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'agnetha',
     number: '04 / 04',
     name: 'Agnetha Shiella P. F.',
-    // stand-in silhouette; swap for her cut-out photo (and its aspectRatio) when it is ready
-    portrait: '/images/team/agnetha-silhouette.png',
-    placeholder: true,
+    portrait: '/images/team/agnetha-knee.webp',
     bio: 'Siswi SMK Telkom Malang pengisi suara (voice over) video Wayang Jawi sekaligus pengoreksi naskah proposal, menjaga agar setiap kata yang sampai ke penonton dan juri tepat dan jernih.',
     basedIn: 'Malang, ID',
     focus: 'Voice Over & Proposal Review',
     school: 'SMK Telkom Malang',
     equipment: 'Mikrofon & Naskah',
-    positionClass: 'left-[45%] sm:left-[46%]',
-    heightClass: 'h-[90%] sm:h-[92%] lg:h-[95%]',
-    aspectRatio: '447/1575',
-    zIndex: 12,
-    // the phone stage is too narrow for four side by side: bring her to the front there
-    // (!important beats the inline z-index framer-motion sets)
-    className: 'max-sm:!z-30 max-sm:left-[50%] max-sm:h-[74%]',
+    positionClass: 'left-[31%] lg:left-[35.6%] xl:left-[41.2%]',
+    heightClass: 'h-[79%] sm:h-[80%] lg:h-[82%]',
+    aspectRatio: '587/1200',
+    zIndex: 20,
   },
 ];
 export default function TeamInteractiveSection() {
@@ -232,7 +223,7 @@ export default function TeamInteractiveSection() {
       <div
         ref={stageRef}
         onPointerMove={handlePointerMove}
-        className="relative w-full max-w-[920px] lg:max-w-[1080px] xl:max-w-[1200px] h-[500px] sm:h-[600px] md:h-[700px] lg:h-[800px] xl:h-[860px] mx-auto flex items-end justify-center"
+        className="relative w-full max-w-[920px] lg:max-w-[1080px] xl:max-w-[1200px] h-[380px] sm:h-[600px] md:h-[700px] lg:h-[800px] xl:h-[860px] mx-auto flex items-end justify-center"
       >
         {/* Soft Radial Ambient Floor Shadow */}
         <div className="absolute bottom-4 inset-x-8 sm:inset-x-12 lg:inset-x-16 h-16 sm:h-24 lg:h-28 bg-black/30 blur-3xl rounded-full -z-10 pointer-events-none" />
@@ -290,7 +281,7 @@ export default function TeamInteractiveSection() {
                 zIndex: isHovered ? 40 : member.zIndex,
               }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className={`absolute bottom-0 ${member.positionClass} ${member.heightClass} ${member.className ?? ''} cursor-pointer group outline-none transition-all duration-500 ease-out ${
+              className={`absolute bottom-0 ${member.positionClass} ${member.heightClass} cursor-pointer group outline-none transition-all duration-500 ease-out ${
                 isOtherHovered ? 'opacity-25 grayscale-[85%]' : 'opacity-100 filter-none'
               }`}
               style={{
@@ -313,11 +304,6 @@ export default function TeamInteractiveSection() {
                   priority
                   className="object-contain object-bottom pointer-events-none"
                 />
-                {member.placeholder && (
-                  <span className="absolute left-1/2 top-[18%] -translate-x-1/2 whitespace-nowrap rounded-full bg-black px-2.5 py-1 text-[9px] sm:text-[10px] font-sans font-bold uppercase tracking-wider text-[#dedf42]">
-                    Foto menyusul
-                  </span>
-                )}
               </div>
             </motion.div>
           );
@@ -437,9 +423,6 @@ export default function TeamInteractiveSection() {
                       <blockquote className="text-sm sm:text-base md:text-lg text-[#f4e7cd]/90 leading-relaxed font-sans border-l-2 border-[#dedf42]/60 pl-4 py-1 italic">
                         &ldquo;{selectedMember.bio}&rdquo;
                       </blockquote>
-                      {selectedMember.placeholder && (
-                        <p className="text-xs font-sans text-[#f4e7cd]/60">Foto profil menyusul.</p>
-                      )}
                     </div>
 
                     {/* Card Footer: Metadata Specs & Navigation Arrows */}
