@@ -223,14 +223,15 @@ const WayangPuppetThumbnail = React.memo(function WayangPuppetThumbnail({
       ctx.shadowOffsetX = 3;
       ctx.shadowOffsetY = 5;
 
-      // 1. Lengan Belakang (Tangan Kanan R)
-      drawPart(loadedImgs.upperR, poseR.upperM);
-      drawPart(loadedImgs.foreR, poseR.foreM);
-      drawPart(loadedImgs.handR, poseR.handM);
-
-      // Tuding Tangan Belakang
-      const gripR = poseR.grip;
-      drawStick(gripR, [gripR[0] - 12 * scale, H + 12], 2.2 * scale, '#4a2a12');
+      // 1. Lengan Belakang (Tangan Kanan R) beserta tudingnya
+      const drawBackArm = () => {
+        drawPart(loadedImgs.upperR, poseR.upperM);
+        drawPart(loadedImgs.foreR, poseR.foreM);
+        drawPart(loadedImgs.handR, poseR.handM);
+        const gripR = poseR.grip;
+        drawStick(gripR, [gripR[0] - 12 * scale, H + 12], 2.2 * scale, '#4a2a12');
+      };
+      if (!charDef.armsInFront) drawBackArm();
 
       // 2. Badan Utama Wayang (Torso & Kepala)
       drawPart(loadedImgs.body, B);
@@ -249,6 +250,8 @@ const WayangPuppetThumbnail = React.memo(function WayangPuppetThumbnail({
         ctx.arc(tiePos[0], tiePos[1], 2.5 * scale, 0, Math.PI * 2);
         ctx.fill();
       });
+
+      if (charDef.armsInFront) drawBackArm();
 
       // 3. Lengan Depan (Tangan Kiri L)
       drawPart(loadedImgs.upperL, poseL.upperM);

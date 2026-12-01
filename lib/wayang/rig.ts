@@ -174,6 +174,25 @@ const GATOTKACA_BODY: BodyConfig = {
   ties: [480, 980, 1320],
 };
 
+// Arjuna gagrag Solo: lengan dan tangan satu lembar, jadi pergelangan terkunci.
+const ARJUNA_PARTS: Record<string, PartConfig> = {
+  body: { src: 'assets/arjuna/body.png', size: [847, 1414] },
+  upperL: { src: 'assets/arjuna/upper-arm-1.png', size: [104, 396], prox: [77.7, 25.9], dist: [28.7, 364.7] },
+  foreL: { src: 'assets/arjuna/forearm-1.png', size: [105, 438], prox: [77.7, 27.3], dist: [9.1, 410.9] },
+  handL: { src: 'assets/arjuna/hand-1.png', size: [150, 87], prox: [133.7, 27.3], grip: [86.1, 38.5] },
+  upperR: { src: 'assets/arjuna/upper-arm-r.png', size: [108, 399], prox: [25.9, 26.6], dist: [80.5, 371.7] },
+  foreR: { src: 'assets/arjuna/forearm-r.png', size: [357, 255], prox: [329.7, 25.9], dist: [17.5, 234.5] },
+  handR: { src: 'assets/arjuna/hand-r.png', size: [174, 102], prox: [156.1, 81.9], grip: [98.7, 60.9] },
+};
+
+const ARJUNA_BODY: BodyConfig = {
+  anchor: [412.3, 836.5],
+  shoulder: { L: [237.3, 427.7], R: [745.5, 424.2] },
+  stickTop: [412.3, 423.5],
+  stickFoot: [482.3, 1389.5],
+  ties: [542, 766, 1130],
+};
+
 export interface CharacterConfig {
   id: string;
   name: string;
@@ -181,6 +200,14 @@ export interface CharacterConfig {
   parts: Record<string, PartConfig>;
   body: BodyConfig;
   rest: Record<'L' | 'R', [number, number]>;
+  /** Kedua lengan digambar di depan badan dan gapit. */
+  armsInFront?: boolean;
+  /** Tangan menyatu dengan lengan bawah (tanpa sendi pergelangan). */
+  rigidWrist?: boolean;
+  /** Arah tekuk siku di ruang lokal; tetap saat wayang balik badan. */
+  elbowBend?: Record<'L' | 'R', 1 | -1>;
+  /** Kekuatan relief emas di renderer (bawaan 5.5). */
+  bump?: number;
 }
 
 export const CHARACTERS: Record<string, CharacterConfig> = {
@@ -188,9 +215,16 @@ export const CHARACTERS: Record<string, CharacterConfig> = {
     id: 'arjuna',
     name: 'Arjuna',
     javaneseName: 'ꦗꦤꦏ',
-    parts: PARTS,
-    body: BODY,
-    rest: REST,
+    parts: ARJUNA_PARTS,
+    body: ARJUNA_BODY,
+    rest: {
+      L: [-150, 690],
+      R: [110, 560],
+    },
+    armsInFront: true,
+    rigidWrist: true,
+    elbowBend: { L: -1, R: -1 },
+    bump: 2.5,
   },
   gatotkaca: {
     id: 'gatotkaca',
@@ -281,6 +315,7 @@ export interface RenderItemPart {
   key: string;
   m: AffineMatrix;
   tilt: [number, number];
+  bump?: number;
   alpha?: number;
 }
 
@@ -330,7 +365,7 @@ export class Arm {
     const f = add(sub(this.fore.dist!, this.fore.prox!), sub(this.hand.grip!, this.hand.prox!));
     this.Lf = len(f);
     this.restF = ang(f);
-    this.bend = side === 'L' ? 1 : -1;
+    this.bend = char.elbowBend?.[side] ?? (side === 'L' ? 1 : -1);
 
     this.rotU = new Spring(0, 260, 0.34);
     this.rotF = new Spring(0, 210, 0.26);
@@ -344,7 +379,7 @@ export class Arm {
     const a = ang(d);
     const dist = clamp(len(d), Math.abs(this.Lu - this.Lf) + 40, this.Lu + this.Lf - 0.5);
     const cosA = clamp((this.Lu * this.Lu + dist * dist - this.Lf * this.Lf) / (2 * this.Lu * dist), -1, 1);
-    const effectiveBend = this.bend * flipSign;
+    const effectiveBend = this.char.elbowBend ? this.bend : this.bend * flipSign;
     const thU = a + effectiveBend * Math.acos(cosA);
     const elbow: [number, number] = [S[0] + this.Lu * Math.cos(thU), S[1] + this.Lu * Math.sin(thU)];
     const reach: [number, number] = [S[0] + dist * Math.cos(a), S[1] + dist * Math.sin(a)];
@@ -651,6 +686,7 @@ export class Puppet {
       rodLimit(arm.rotU, arm.solution.rotU, 0.7);
       rodLimit(arm.rotF, arm.solution.rotF, 0.9);
       rodLimit(arm.rotH, arm.rotF.x, 0.8);
+      if (this.char.rigidWrist) arm.rotH.snap(arm.rotF.x);
 
       const restRod = arm.target!.x + (this.pos.x - arm.target!.x) * 0.3;
       const rodTarget = lerp(spec?.rodX ?? restRod, restRod, w);
@@ -669,10 +705,11 @@ export class Puppet {
     const poses = { L: this.arms.L.pose(B), R: this.arms.R.pose(B) };
 
     const tilt = this.surfaceTilt;
+    const surface = this.char.bump === undefined ? { tilt } : { tilt, bump: this.char.bump };
     const armItems = (side: 'L' | 'R'): RenderItemPart[] => [
-      { kind: 'part', id: 'upper' + side, key: `${this.charId}_upper${side}`, m: poses[side].upperM, tilt },
-      { kind: 'part', id: 'fore' + side, key: `${this.charId}_fore${side}`, m: poses[side].foreM, tilt },
-      { kind: 'part', id: 'hand' + side, key: `${this.charId}_hand${side}`, m: poses[side].handM, tilt },
+      { kind: 'part', id: 'upper' + side, key: `${this.charId}_upper${side}`, m: poses[side].upperM, ...surface },
+      { kind: 'part', id: 'fore' + side, key: `${this.charId}_fore${side}`, m: poses[side].foreM, ...surface },
+      { kind: 'part', id: 'hand' + side, key: `${this.charId}_hand${side}`, m: poses[side].handM, ...surface },
     ];
 
     const top = Affine.apply(B, ...this.char.body.stickTop);
@@ -721,10 +758,12 @@ export class Puppet {
 
     const back = this.flipX >= 0 ? 'R' : 'L';
     const front = back === 'R' ? 'L' : 'R';
-    const items: RenderItem[] = [
-      ...armItems(back),
-      { kind: 'part', id: 'body', key: `${this.charId}_body`, m: B, tilt },
+    const bodyItems: RenderItem[] = [
+      { kind: 'part', id: 'body', key: `${this.charId}_body`, m: B, ...surface },
       gapit,
+    ];
+    const items: RenderItem[] = [
+      ...(this.char.armsInFront ? [...bodyItems, ...armItems(back)] : [...armItems(back), ...bodyItems]),
       ...armItems(front),
       ...rods,
     ];

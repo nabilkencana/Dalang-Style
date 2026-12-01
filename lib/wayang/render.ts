@@ -572,7 +572,7 @@ export class Renderer {
     if (lit) {
       gl.uniform2f(prog.u('uTexel'), 1 / t.w, 1 / t.h);
       gl.uniform2f(prog.u('uTilt'), ...(item.tilt ?? [0, 0]));
-      gl.uniform1f(prog.u('uBump'), 5.5);
+      gl.uniform1f(prog.u('uBump'), item.bump ?? 5.5);
     } else {
       gl.uniform1f(prog.u('uTint'), 0.22);
     }

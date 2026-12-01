@@ -1,0 +1,105 @@
+# Wayang gagrag Solo di stage: rancangan
+
+Status: disetujui; tahap 1 (Arjuna) dikerjakan di `feat/wayang-solo-arjuna`, belum digabung.
+
+## Tujuan
+
+Sanggar budaya menilai tokoh di stage banyak yang salah dan menyarankan gagrag
+Solo, supaya lebih pakem dan diterima masyarakat luas. Kelima tokoh stage
+(Arjuna, Gatotkaca, Semar, Petruk, Bagong) diganti total, Arjuna lebih dulu.
+
+**Berhasil bila:** sanggar menyetujui rupa dan gerak Arjuna, gestur kamera tetap
+jalan, dan tokoh yang belum diganti tidak berubah perilakunya.
+
+**Gagal walau secara teknis jalan bila:** rupanya pakem tetapi geraknya janggal,
+ornamennya karangan AI, atau fotonya dipakai tanpa izin.
+
+## Cakupan
+
+- Tahap 1: pengaturan per tokoh di rig dan renderer, plus Arjuna.
+- Tahap 2: empat tokoh lain, satu per satu, memakai pengaturan yang sama.
+- Di luar cakupan: gapit melengkung, gambar katalog/detail/cerita, perubahan
+  koreografi tari dan sistem gestur.
+
+## Pendekatan
+
+1. Ganti gambar + koordinat: cepat, tetapi tangan tertutup kain, siku melintasi
+   wajah, pergelangan goyang.
+2. **Pengaturan per tokoh (dipilih pengguna).** Perubahan kecil, dan tokoh lama
+   tetap memakai nilai bawaan.
+3. Nomor 2 + gapit melengkung: paling mirip asli, tetapi perlu titik lengkung
+   tiap tokoh. Bisa menyusul bila diminta sanggar.
+
+## Rancangan
+
+Field opsional baru di `CharacterConfig` (`lib/wayang/rig.ts`). Bila kosong,
+perilaku sama persis dengan sekarang.
+
+| Field | Arti | Arjuna | Bawaan |
+|---|---|---|---|
+| `armsInFront` | kedua lengan digambar di depan badan dan gapit | `true` | `false` |
+| `rigidWrist` | tangan mengikuti lengan bawah tanpa goyang | `true` | `false` |
+| `elbowBend` | arah siku L/R di ruang lokal, tidak berubah saat balik badan | `{L:-1,R:-1}` | rumus sekarang |
+| `bump` | kekuatan relief emas | `2.5` | `5.5` |
+
+- `Arm.solve`: bila `elbowBend` ada, pakai nilainya tanpa dikali `flipSign`.
+- `Puppet.update`: bila `rigidWrist`, samakan `rotH.x` dengan `rotF.x` setelah
+  pegas dihitung, lalu nolkan `rotH.v`.
+- `Puppet.frame`: bila `armsInFront`, urutannya badan, gapit, lengan belakang,
+  lengan depan, tuding.
+- `bump` ikut di `RenderItemPart`, lalu dipakai `render.ts` menggantikan 5.5.
+- `WayangPuppetThumbnail` di `WayangStage.tsx` punya urutan gambar sendiri, jadi
+  harus ikut menghormati `armsInFront`.
+
+### Aset Arjuna
+
+- Folder baru `public/assets/arjuna/`: 7 PNG dengan pola nama yang sama seperti
+  Gatotkaca (kiri dan kanan terpisah). Nama baru juga menghindari cache lama.
+- Badan dari hasil prompt A + retouch manual; kedua lengan dari gambar induk.
+- Menghadap kiri; tinggi badan sekitar 1400 px. Sendi diukur dari aset final,
+  bukan disalin dari percobaan.
+- Titik awal pose diam: `L [-150, 690]`, `R [110, 560]`.
+- `thumb-arjuna.png` diganti.
+- `PARTS`, `BODY`, dan `REST` dipakai sebagai cadangan umum oleh kode. Arjuna
+  mendapat konstanta sendiri; aset dan konstanta cadangan tetap dibiarkan.
+
+### Nama
+
+Di daftar stage dan `rig.ts`, "Kyai Bagong (Bawor)" menjadi "Kyai Bagong" saat
+Bagong diganti (tahap 2), karena Bawor adalah sebutan Banyumasan.
+
+## Syarat sebelum rilis
+
+1. Izin foto hadisukirno, atau diganti foto wayang milik sanggar.
+2. Sanggar memastikan: ini Arjuna gagrag Solo termasuk wajah hitamnya, motif dan
+   warna merah pinggang, keping emas di sanggul, tatahan rambut, arah siku.
+3. Cek aturan lomba soal penggunaan AI.
+
+Kode boleh dikerjakan dulu dengan aset sementara di branch terpisah, tetapi
+jangan digabung ke `main` atau di-deploy sebelum syarat ini terpenuhi.
+
+## Pengujian
+
+- `tsc`, lint, dan build lulus.
+- Arjuna: diam, menunjuk, ke atas, tekuk siku, sembah, balik arah, kiprah, pada
+  ukuran default. Tidak ada celah sendi, tangan bertolak pinggang terlihat, dan
+  pose balik arah merupakan cermin.
+- Empat tokoh lain: matriks pose dan urutan gambar sama sebelum dan sesudah.
+- Gestur kamera nyata: mode satu dan dua wayang, kedua gaya satu wayang
+  (avatar dan klasik), dan layar HP.
+- Thumbnail pemilih tokoh.
+
+## Hasil pengujian tahap 1
+
+- Lulus: empat tokoh lain identik dengan sebelumnya; pose cermin; pergelangan
+  terkunci; satu/dua wayang; avatar/klasik; kiprah; thumbnail; build.
+- Gestur diuji dengan titik tangan buatan, belum dengan kamera dan tangan nyata.
+- Di HP tegak, lengan yang direntangkan penuh terpotong tepi layar, dan dua
+  wayang saling menutupi karena lengan Arjuna panjang.
+- Retouch hanya pada pita dan lengkung bekas gapit di kepala. Garis leher
+  dibiarkan karena tampak seperti gambar asli; tanyakan ke sanggar.
+- Saat tangan depan diangkat tinggi, lengan atas melintas di dekat dagu.
+
+## Diserahkan ke pelaksana
+
+Nilai halus `bump` dan `rest`, alat pemotongan, dan cara membuat tes matriks.
