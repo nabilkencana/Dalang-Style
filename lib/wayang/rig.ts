@@ -129,34 +129,23 @@ const BAGONG_BODY: BodyConfig = {
   ties: [482, 746, 1032],
 };
 
-const GATOTKACA_LEFT: { upper: PartConfig; fore: PartConfig; hand: PartConfig } = {
-  upper: { src: 'assets/gatotkaca/upper-arm-1.png', size: [340, 103], prox: [309.9, 70.8], dist: [26.9, 42.0] },
-  fore: { src: 'assets/gatotkaca/forearm-1.png', size: [350, 106], prox: [313.7, 36.8], dist: [29.3, 72.0] },
-  hand: { src: 'assets/gatotkaca/hand-1.png', size: [240, 167], prox: [218.8, 142.8], grip: [64.2, 13.7] },
-};
-
-const GATOTKACA_RIGHT: { upper: PartConfig; fore: PartConfig; hand: PartConfig } = {
-  upper: { src: 'assets/gatotkaca/upper-arm-r.png', size: [340, 83], prox: [29.3, 37.7], dist: [311.4, 33.6] },
-  fore: { src: 'assets/gatotkaca/forearm-r.png', size: [350, 87], prox: [34.3, 43.5], dist: [321.2, 44.4] },
-  hand: { src: 'assets/gatotkaca/hand-r.png', size: [240, 183], prox: [23.4, 26.0], grip: [188.7, 170.1] },
-};
-
+// Gatotkaca gagrag Solo: bahu belakang (pundak) bagian dari badan.
 const GATOTKACA_PARTS: Record<string, PartConfig> = {
-  body: { src: 'assets/gatotkaca/body.png', size: [710, 1500] },
-  upperL: GATOTKACA_LEFT.upper,
-  foreL: GATOTKACA_LEFT.fore,
-  handL: GATOTKACA_LEFT.hand,
-  upperR: GATOTKACA_RIGHT.upper,
-  foreR: GATOTKACA_RIGHT.fore,
-  handR: GATOTKACA_RIGHT.hand,
+  body: { src: 'assets/gatotkaca-solo/body.png', size: [921, 1464] },
+  upperL: { src: 'assets/gatotkaca-solo/upper-arm-1.png', size: [157, 416], prox: [123.9, 32.9], dist: [49.7, 382.9] },
+  foreL: { src: 'assets/gatotkaca-solo/forearm-1.png', size: [146, 329], prox: [116.9, 28.7], dist: [18.9, 346.5] },
+  handL: { src: 'assets/gatotkaca-solo/hand-1.png', size: [241, 132], prox: [182.7, 65.1], grip: [105.7, 93.1] },
+  upperR: { src: 'assets/gatotkaca-solo/upper-arm-r.png', size: [168, 434], prox: [95.9, 32.9], dist: [37.1, 396.9] },
+  foreR: { src: 'assets/gatotkaca-solo/forearm-r.png', size: [302, 154], prox: [263.9, 38.5], dist: [-6.3, 126.7] },
+  handR: { src: 'assets/gatotkaca-solo/hand-r.png', size: [213, 165], prox: [153.3, 107.1], grip: [83.3, 86.1] },
 };
 
 const GATOTKACA_BODY: BodyConfig = {
-  anchor: [355, 780],
-  shoulder: { L: [190.0, 492.9], R: [481.3, 493.1] },
-  stickTop: [355, 180],
-  stickFoot: [355, 1460],
-  ties: [480, 980, 1320],
+  anchor: [515.9, 801.5],
+  shoulder: { L: [345.1, 462.7], R: [844.9, 594.3] },
+  stickTop: [515.9, 367.5],
+  stickFoot: [515.9, 1431.5],
+  ties: [536, 886, 1236],
 };
 
 // Arjuna gagrag Solo: lengan dan tangan satu lembar, jadi pergelangan terkunci.
@@ -218,9 +207,13 @@ export const CHARACTERS: Record<string, CharacterConfig> = {
     parts: GATOTKACA_PARTS,
     body: GATOTKACA_BODY,
     rest: {
-      L: [-160, 240],
-      R: [90, 280],
+      L: [-249, 696],
+      R: [-399, 431],
     },
+    armsInFront: true,
+    rigidWrist: true,
+    elbowBend: { L: -1, R: -1 },
+    bump: 2.5,
   },
   semar: {
     id: 'semar',

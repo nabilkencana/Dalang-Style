@@ -169,6 +169,34 @@ jangan digabung ke `main` atau di-deploy sebelum syarat ini terpenuhi.
   (di foto keabu-abuan), serta kain dan sampur di balik kedua tangan dan ujung kanan kain
   (rekaan Gemini). Detail halus juga rekaan, karena foto diperbesar sekitar 2,1 kali.
 
+## Gatotkaca
+
+- Aset di `public/assets/gatotkaca-solo/`; aset lama `public/assets/gatotkaca/` tetap ada.
+- Sumber: foto Gatotkaca 1024x1024 berlatar abu dengan tanda air sini.id (perlu izin pemilik).
+  Gemini membuat gambar dengan lengan, lalu gambar itu disunting dua kali (hapus lengan, lalu
+  hapus tangan) agar tetap pas. Lengan diambil dari selisih kedua gambar. Foto hampir seukuran
+  hasil Gemini, jadi detailnya lebih sedikit yang dikarang dibanding tokoh lain.
+- Badan diambil dari gambar dengan lengan yang lebih tajam; gambar tanpa lengan hanya dipakai
+  untuk daerah bekas lengan, tangan, dan garis gapit di leher.
+- Bahu belakang (pundak) menonjol mendatar dan menjadi bagian badan; lengan atas belakang
+  berporos di paku ujungnya. Pundak itu aslinya menumpuk di atas lengan atas, jadi paku bahu
+  dipindah ke lengan atas. Bahu depan berporos di paku ujung atas lengan atas depan.
+- Pengaturan: lengan di depan, pergelangan terkunci, relief 2.5, skala aset 1.4. Siku
+  `{L:-1,R:-1}` mereproduksi pose foto (galat 0,0 px). Lengan atas belakang menumpuk di atas
+  lengan bawahnya, jadi cakram siku dan pakunya dipindah ke lengan bawah seperti Semar.
+- Tangan dan gelang ditelusuri manual karena menempel di celana dan kain. Kelat bahu ikut
+  lengan atas.
+- Lengan bawah diteruskan sampai ke dalam gelang. Di gambar asli bagian itu tertutup badan,
+  sehingga saat lengan bergerak tangan tampak terlepas. Lengan dibangun sebagai batang bertepi
+  rapi: piksel asli yang terlihat dipakai apa adanya, bagian yang tertutup diisi dari emas
+  lengan itu sendiri.
+- Bahu depan (lempeng dari leher ke paku bahu) ikut terhapus Gemini dan dibuat ulang di badan,
+  agar lengan depan tidak tampak melayang.
+- Rambut ikal dibuat Gemini kehijauan dan bentrok dengan latar hijau. Latar dipisah berdasarkan
+  jarak warna, lalu rambut diwarnai ulang menjadi hitam kebiruan seperti foto.
+- Perlu dicek sanggar: hiasan kaki depan dan kain pinggang di balik kedua tangan (rekaan
+  Gemini), warna rambut, dan bahu belakang sebagai bagian badan.
+
 ## Diserahkan ke pelaksana
 
 Nilai halus `bump` dan `rest`, alat pemotongan, dan cara membuat tes matriks.
