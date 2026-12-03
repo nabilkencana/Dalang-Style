@@ -322,6 +322,13 @@ const ACKNOWLEDGEMENTS = [
     href: 'https://www.youtube.com/watch?v=pAL2uul0hI0',
     image: '/images/articles/antara-ki-manteb-full.webp',
   },
+  {
+    institution: 'Album Wayang Indonesia - Mpu Heri Purwa',
+    detail: 'Foto rujukan "BAGONG solo B 04" (koleksi pribadi, 2013), dasar tokoh Kyai Bagong gagrag Surakarta di panggung digital.',
+    category: 'Rujukan Wayang',
+    href: 'https://tokohwayangpurwa.blogspot.com/2013/04/bagong-gaya-surakarta.html',
+    image: '/assets/thumb-bagong.png',
+  },
 ];
 
 const SUPER_HOVER_ITEMS: SuperHoverListItem[] = ACKNOWLEDGEMENTS.map((item, idx) => ({

@@ -94,7 +94,7 @@ const CHARACTER_LIST = [
   },
   {
     id: 'bagong',
-    name: 'Kyai Bagong (Bawor)',
+    name: 'Kyai Bagong',
     javanese: 'ꦧꦒꦺꦴꦁ',
     role: 'Punakawan Kritis & Jujur',
     desc: 'Bertubuh bulat pendek dengan mata melotot, ceplas-ceplos, lugu, jenaka, berani bersuara jujur menyuarakan rakyat.',

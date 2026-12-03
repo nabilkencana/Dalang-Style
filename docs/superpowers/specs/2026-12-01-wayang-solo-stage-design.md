@@ -100,6 +100,33 @@ jangan digabung ke `main` atau di-deploy sebelum syarat ini terpenuhi.
   dibiarkan karena tampak seperti gambar asli; tanyakan ke sanggar.
 - Saat tangan depan diangkat tinggi, lengan atas melintas di dekat dagu.
 
+## Bagong
+
+- Aset di `public/assets/bagong-solo/`; aset lama `public/assets/bagong/` tetap ada.
+- Sumber: foto "BAGONG solo B 04" (461x527, berlatar merah) dari blog Album Wayang Indonesia,
+  "Bagong -- gaya Surakarta", 22 April 2013, penyusun Mpu Heri Purwa
+  (https://tokohwayangpurwa.blogspot.com/2013/04/bagong-gaya-surakarta.html). Blog hanya
+  menulis "koleksi pribadi" dan "Copyright © Album Wayang Indonesia"; tidak ada lisensi
+  terbuka dan fotografer tidak disebut, jadi perlu izin penyusun. Foto ini diolah Gemini
+  menjadi dua gambar 896x1200 berlatar hijau: dengan lengan dan tanpa lengan. Keduanya pas
+  satu sama lain, jadi lengan diambil dari selisih kedua gambar. Gambar dicerminkan agar
+  menghadap kiri.
+- Pengaturan sama dengan Arjuna: lengan di depan, pergelangan terkunci, siku `{L:-1,R:-1}`,
+  relief 2.5. Pose diam diambil dari foto (galat siku 0,1 px).
+- Kedua lengan berporos pada paku bahu yang sama.
+- Pada wayang asli, lengan atas belakang menumpuk di atas lengan bawahnya. Rig selalu
+  menggambar lengan bawah di atas, jadi ujung siku lengan bawah belakang disintesis.
+- Warna disamakan dengan Arjuna: emas diberi rona tembaga Arjuna (196, 150, 90) dengan
+  sorotan dipadatkan, wajah abu kebiruan dijadikan putih gading, lalu dipertajam ringan.
+  Detail tetap terbatas oleh foto sumber yang kecil.
+- Dihapus dari badan: tanduk gapit yang melengkung dari leher, lewat rambut, ke anting
+  (panggung menggambar gapit sendiri), dan kilau lampu kilat di dada.
+- Tebakan Gemini, perlu dicek sanggar: medalion dan corak merah di balik tangan depan, serta
+  hiasan hijau beruas di punggung. Detail halus seperti tatahan juga rekaan, karena foto
+  diperbesar sekitar 2,3 kali.
+- Nama di stage menjadi "Kyai Bagong". Glosarium dan halaman tokoh masih menyebut "Bawor"
+  (di luar cakupan).
+
 ## Diserahkan ke pelaksana
 
 Nilai halus `bump` dan `rest`, alat pemotongan, dan cara membuat tes matriks.

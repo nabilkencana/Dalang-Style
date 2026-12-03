@@ -120,28 +120,23 @@ const PETRUK_BODY: BodyConfig = {
   ties: [480, 1020, 1380],
 };
 
-const BAGONG_LEFT: { upper: PartConfig; fore: PartConfig; hand: PartConfig } = {
-  upper: { src: 'assets/bagong/upper-arm-1.png', size: [340, 120], prox: [316, 96], dist: [21, 58] },
-  fore: { src: 'assets/bagong/forearm-1.png', size: [340, 75], prox: [317, 41], dist: [33, 42] },
-  hand: { src: 'assets/bagong/hand-1.png', size: [240, 120], prox: [218, 94], grip: [22, 35] },
-};
-
+// Bagong gagrag Solo: kedua lengan berporos pada paku bahu yang sama.
 const BAGONG_PARTS: Record<string, PartConfig> = {
-  body: { src: 'assets/bagong/body.png', size: [699, 1497] },
-  upperL: BAGONG_LEFT.upper,
-  foreL: BAGONG_LEFT.fore,
-  handL: BAGONG_LEFT.hand,
-  upperR: mirrorPiece(BAGONG_LEFT.upper, 'assets/bagong/upper-arm-r.png'),
-  foreR: mirrorPiece(BAGONG_LEFT.fore, 'assets/bagong/forearm-r.png'),
-  handR: mirrorPiece(BAGONG_LEFT.hand, 'assets/bagong/hand-r.png'),
+  body: { src: 'assets/bagong-solo/body.png', size: [869, 1219] },
+  upperL: { src: 'assets/bagong-solo/upper-arm-1.png', size: [305, 239], prox: [56.6, 56.6], dist: [248, 182] },
+  foreL: { src: 'assets/bagong-solo/forearm-1.png', size: [226, 265], prox: [170, 61], dist: [18.2, 252.4] },
+  handL: { src: 'assets/bagong-solo/hand-1.png', size: [307, 179], prox: [252.4, 66.6], grip: [139.2, 108.4] },
+  upperR: { src: 'assets/bagong-solo/upper-arm-r.png', size: [342, 140], prox: [56.6, 83.1], dist: [283.2, 58.8] },
+  foreR: { src: 'assets/bagong-solo/forearm-r.png', size: [168, 352], prox: [56.6, 56.6], dist: [135.9, 331.7] },
+  handR: { src: 'assets/bagong-solo/hand-r.png', size: [234, 260], prox: [174.4, 65.4], grip: [164.5, 156.8] },
 };
 
 const BAGONG_BODY: BodyConfig = {
-  anchor: [340, 750],
-  shoulder: { L: [182, 434], R: [524, 427] },
-  stickTop: [340, 260],
-  stickFoot: [340, 1420],
-  ties: [470, 960, 1260],
+  anchor: [505.4, 724.4],
+  shoulder: { L: [603.4, 354.8], R: [601.2, 347] },
+  stickTop: [505.4, 317.4],
+  stickFoot: [505.4, 1164.4],
+  ties: [482, 746, 1032],
 };
 
 const GATOTKACA_LEFT: { upper: PartConfig; fore: PartConfig; hand: PartConfig } = {
@@ -261,14 +256,18 @@ export const CHARACTERS: Record<string, CharacterConfig> = {
   },
   bagong: {
     id: 'bagong',
-    name: 'Kyai Bagong (Bawor)',
+    name: 'Kyai Bagong',
     javaneseName: 'ꦧꦒꦺꦴꦁ',
     parts: BAGONG_PARTS,
     body: BAGONG_BODY,
     rest: {
-      L: [-180, 420],
-      R: [140, 460],
+      L: [-74, 359],
+      R: [296, 342],
     },
+    armsInFront: true,
+    rigidWrist: true,
+    elbowBend: { L: -1, R: -1 },
+    bump: 2.5,
   },
 };
 
