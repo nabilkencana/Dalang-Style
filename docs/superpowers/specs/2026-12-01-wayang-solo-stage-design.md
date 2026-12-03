@@ -127,6 +127,24 @@ jangan digabung ke `main` atau di-deploy sebelum syarat ini terpenuhi.
 - Nama di stage menjadi "Kyai Bagong". Glosarium dan halaman tokoh masih menyebut "Bawor"
   (di luar cakupan).
 
+## Petruk
+
+- Aset di `public/assets/petruk-solo/`; aset lama `public/assets/petruk/` tetap ada.
+- Sumber: foto Petruk 526x699 berlatar merah (sumber dan izin belum dicatat), diolah Gemini
+  menjadi dua gambar 896x1200 berlatar hijau, dengan dan tanpa lengan. Keduanya pas satu
+  sama lain, dan lengan diambil dari selisihnya. Gambar sudah menghadap kiri.
+- Dua ubahan Gemini dikembalikan ke foto: jenggot hitam panjang ditempel dari foto asli
+  (foto disejajarkan, skala 1,63) menggantikan kumis abu rekaan, dan gelung rambut rekaan
+  dihapus.
+- Pengaturan: lengan di depan, pergelangan terkunci, relief 2.5, skala aset 1.3. Siku
+  `{L:1,R:-1}` mereproduksi pose foto (galat 0,3 dan 0,1 px).
+- Lengan belakang aslinya bertumpuk dengan lengan atas di atas. Cakram sendi beserta pakunya
+  dipindah ke lengan bawah, dan bagian yang tertutup diisi tekstur dari lengan itu sendiri.
+- Warna emas disamakan dengan Arjuna. Wajah tidak diputihkan, karena wajah Petruk emas dan
+  sampur birunya harus tetap biru.
+- Perlu dicek sanggar: celana kotak-kotak hitam putih dan warna wajah emas. Detail halus
+  rekaan Gemini, karena foto diperbesar sekitar 1,7 kali.
+
 ## Diserahkan ke pelaksana
 
 Nilai halus `bump` dan `rest`, alat pemotongan, dan cara membuat tes matriks.

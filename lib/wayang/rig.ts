@@ -96,28 +96,23 @@ const SEMAR_BODY: BodyConfig = {
   ties: [480, 950, 1200],
 };
 
-const PETRUK_LEFT: { upper: PartConfig; fore: PartConfig; hand: PartConfig } = {
-  upper: { src: 'assets/petruk/upper-arm-1.png', size: [340, 105], prox: [305, 65], dist: [29, 31] },
-  fore: { src: 'assets/petruk/forearm-1.png', size: [360, 73], prox: [328, 38], dist: [30, 35] },
-  hand: { src: 'assets/petruk/hand-1.png', size: [160, 210], prox: [137, 19], grip: [81, 130] },
-};
-
+// Petruk gagrag Solo: lengan dan tangan satu lembar, jadi pergelangan terkunci.
 const PETRUK_PARTS: Record<string, PartConfig> = {
-  body: { src: 'assets/petruk/body.png', size: [706, 1530] },
-  upperL: PETRUK_LEFT.upper,
-  foreL: PETRUK_LEFT.fore,
-  handL: PETRUK_LEFT.hand,
-  upperR: mirrorPiece(PETRUK_LEFT.upper, 'assets/petruk/upper-arm-r.png'),
-  foreR: mirrorPiece(PETRUK_LEFT.fore, 'assets/petruk/forearm-r.png'),
-  handR: mirrorPiece(PETRUK_LEFT.hand, 'assets/petruk/hand-r.png'),
+  body: { src: 'assets/petruk-solo/body.png', size: [952, 1529] },
+  upperL: { src: 'assets/petruk-solo/upper-arm-1.png', size: [217, 411], prox: [164.5, 54], dist: [34.4, 376.4] },
+  foreL: { src: 'assets/petruk-solo/forearm-1.png', size: [164, 315], prox: [124.2, 37.1], dist: [8.5, 346.4] },
+  handL: { src: 'assets/petruk-solo/hand-1.png', size: [118, 320], prox: [54, 63], grip: [64.4, 173.6] },
+  upperR: { src: 'assets/petruk-solo/upper-arm-r.png', size: [465, 239], prox: [18.8, 29.2], dist: [434.8, 182.6] },
+  foreR: { src: 'assets/petruk-solo/forearm-r.png', size: [225, 360], prox: [194.4, 42.2], dist: [-13.6, 399.8] },
+  handR: { src: 'assets/petruk-solo/hand-r.png', size: [247, 147], prox: [186.6, 77.4], grip: [106, 106] },
 };
 
 const PETRUK_BODY: BodyConfig = {
-  anchor: [260, 780],
-  shoulder: { L: [306, 424], R: [532, 423] },
-  stickTop: [260, 280],
-  stickFoot: [260, 1480],
-  ties: [480, 1020, 1380],
+  anchor: [601.2, 904.2],
+  shoulder: { L: [355.6, 428.4], R: [707.8, 315.2] },
+  stickTop: [601.2, 423.2],
+  stickFoot: [601.2, 1489.2],
+  ties: [644, 982, 1320],
 };
 
 // Bagong gagrag Solo: kedua lengan berporos pada paku bahu yang sama.
@@ -250,9 +245,13 @@ export const CHARACTERS: Record<string, CharacterConfig> = {
     parts: PETRUK_PARTS,
     body: PETRUK_BODY,
     rest: {
-      L: [-160, 220],
-      R: [100, 280],
+      L: [-235, 742],
+      R: [127, 540],
     },
+    armsInFront: true,
+    rigidWrist: true,
+    elbowBend: { L: 1, R: -1 },
+    bump: 2.5,
   },
   bagong: {
     id: 'bagong',
