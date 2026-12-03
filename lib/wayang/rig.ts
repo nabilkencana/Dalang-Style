@@ -72,28 +72,23 @@ export const REST: Record<'L' | 'R', [number, number]> = {
   R: [70, 330],
 };
 
-const SEMAR_LEFT: { upper: PartConfig; fore: PartConfig; hand: PartConfig } = {
-  upper: { src: 'assets/semar/upper-arm-1.png', size: [420, 145], prox: [380, 117], dist: [63, 48] },
-  fore: { src: 'assets/semar/forearm-1.png', size: [350, 221], prox: [299, 179], dist: [66, 36] },
-  hand: { src: 'assets/semar/hand-1.png', size: [220, 185], prox: [196, 30], grip: [46, 81] },
-};
-
+// Semar gagrag Solo: kedua lengan berporos pada paku bahu yang sama.
 const SEMAR_PARTS: Record<string, PartConfig> = {
-  body: { src: 'assets/semar/body.png', size: [993, 1302] },
-  upperL: SEMAR_LEFT.upper,
-  foreL: SEMAR_LEFT.fore,
-  handL: SEMAR_LEFT.hand,
-  upperR: mirrorPiece(SEMAR_LEFT.upper, 'assets/semar/upper-arm-r.png'),
-  foreR: mirrorPiece(SEMAR_LEFT.fore, 'assets/semar/forearm-r.png'),
-  handR: mirrorPiece(SEMAR_LEFT.hand, 'assets/semar/hand-r.png'),
+  body: { src: 'assets/semar-solo/body.png', size: [1004, 1283] },
+  upperL: { src: 'assets/semar-solo/upper-arm-1.png', size: [255, 337], prox: [51.2, 51.2], dist: [204.1, 285.8] },
+  foreL: { src: 'assets/semar-solo/forearm-1.png', size: [324, 208], prox: [262.8, 51.2], dist: [-23.6, 165] },
+  handL: { src: 'assets/semar-solo/hand-1.png', size: [192, 313], prox: [112.1, 68.4], grip: [60.4, 223.7] },
+  upperR: { src: 'assets/semar-solo/upper-arm-r.png', size: [345, 227], prox: [50, 176.5], dist: [289.2, 55.8] },
+  foreR: { src: 'assets/semar-solo/forearm-r.png', size: [139, 345], prox: [59.2, 58.1], dist: [97.2, 366.3] },
+  handR: { src: 'assets/semar-solo/hand-r.png', size: [285, 223], prox: [71.9, 43.1], grip: [184.6, 140.9] },
 };
 
 const SEMAR_BODY: BodyConfig = {
-  anchor: [456, 761],
-  shoulder: { L: [275, 500], R: [541, 409] },
-  stickTop: [456, 250],
-  stickFoot: [456, 1260],
-  ties: [480, 950, 1200],
+  anchor: [420.3, 774.5],
+  shoulder: { L: [507.7, 357.1], R: [507.7, 357.1] },
+  stickTop: [420.3, 395],
+  stickFoot: [420.3, 1257.5],
+  ties: [510, 798, 1074],
 };
 
 // Petruk gagrag Solo: lengan dan tangan satu lembar, jadi pergelangan terkunci.
@@ -234,9 +229,13 @@ export const CHARACTERS: Record<string, CharacterConfig> = {
     parts: SEMAR_PARTS,
     body: SEMAR_BODY,
     rest: {
-      L: [-140, 200],
-      R: [90, 260],
+      L: [-185, 504],
+      R: [390, 285],
     },
+    armsInFront: true,
+    rigidWrist: true,
+    elbowBend: { L: -1, R: -1 },
+    bump: 2.5,
   },
   petruk: {
     id: 'petruk',

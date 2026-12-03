@@ -145,6 +145,30 @@ jangan digabung ke `main` atau di-deploy sebelum syarat ini terpenuhi.
 - Perlu dicek sanggar: celana kotak-kotak hitam putih dan warna wajah emas. Detail halus
   rekaan Gemini, karena foto diperbesar sekitar 1,7 kali.
 
+## Semar
+
+- Aset di `public/assets/semar-solo/`; aset lama `public/assets/semar/` tetap ada.
+- Sumber: foto Semar 443x528 berlatar merah (sumber dan izin belum dicatat), diolah Gemini
+  menjadi dua gambar 896x1200 berlatar hijau, dengan dan tanpa lengan. Keduanya pas satu sama
+  lain, dan lengan diambil dari selisihnya. Gambar sudah menghadap kiri. Kepala dicocokkan
+  dengan foto (skala 2,08) dan bentuknya sama.
+- Pengaturan: lengan di depan, pergelangan terkunci, relief 2.5, skala aset 1.15. Siku
+  `{L:-1,R:-1}` mereproduksi pose foto (galat 0,0 dan 0,1 px). Kedua lengan berporos pada paku
+  bahu yang sama.
+- Tangan dan lengan atas depan menempel di badan emas (emas di atas emas), jadi tepinya
+  ditelusuri manual. Ujung siku lengan atas depan, yang tertutup lengan bawah, diisi tekstur
+  lengan itu sendiri.
+- Lengan belakang aslinya bertumpuk dengan lengan atas di atas, dan lengan atasnya melebar ke
+  arah siku. Cakram sendi beserta pakunya dipindah ke lengan bawah, seperti Petruk.
+- Dihapus dari badan: ujung atas gapit (lengkung di rambut dan garis lewat telinga ke leher)
+  dan ikatan merah berumbai di leher. Garis dagu di bawah ikatan digambar ulang.
+- Warna emas disamakan dengan Arjuna. Emas Semar lebih kuning kehijauan dan banyak sorot
+  putih, jadi batas rona dilebarkan. Muka abu kebiruan dijadikan putih gading hanya di daerah
+  kepala, agar sampur biru di kain tetap biru.
+- Perlu dicek sanggar: hiasan berumbai di leher (dianggap tali gapit dan dihapus), kuncung hitam
+  (di foto keabu-abuan), serta kain dan sampur di balik kedua tangan dan ujung kanan kain
+  (rekaan Gemini). Detail halus juga rekaan, karena foto diperbesar sekitar 2,1 kali.
+
 ## Diserahkan ke pelaksana
 
 Nilai halus `bump` dan `rest`, alat pemotongan, dan cara membuat tes matriks.
